@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude書店</title>
+<meta name="description" content="題名を投げると、Claudeが本を書く。小さな書店。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light; --paper:#f6f1e7; --paper-2:#efe8da; --ink:#2b2622; --ink-soft:#6b625a;
+  --rule:#d8cdb9; --accent:#8a3b2e; --shelf:#7a5a3e; --shelf-dark:#5c4330;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark; --paper:#1d1b19; --paper-2:#24211e; --ink:#e6dfd3; --ink-soft:#a39a8e;
+    --rule:#3e3832; --accent:#d98a76; --shelf:#4a3726; --shelf-dark:#33261a;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark; --paper:#1d1b19; --paper-2:#24211e; --ink:#e6dfd3; --ink-soft:#a39a8e;
+  --rule:#3e3832; --accent:#d98a76; --shelf:#4a3726; --shelf-dark:#33261a;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
+  line-height:1.9; letter-spacing:.03em;
+}
+main{max-width:44em; margin:0 auto; padding:0 16px 80px}
+header{text-align:center; padding:4.5em 0 2.5em; border-bottom:1px solid var(--rule)}
+header .label{font-size:13px; letter-spacing:.4em; color:var(--ink-soft)}
+header h1{font-size:clamp(32px,9vw,48px); font-weight:800; margin:.3em 0 .2em; letter-spacing:.15em}
+header p{margin:0; color:var(--ink-soft); font-size:15px}
+
+h2{font-size:15px; letter-spacing:.3em; color:var(--ink-soft); font-weight:600; margin:3em 0 1.2em}
+
+.shelf{
+  display:flex; flex-wrap:wrap; gap:14px; align-items:flex-end;
+  padding:18px 16px 0; min-height:280px;
+  border-bottom:14px solid var(--shelf); box-shadow:0 6px 0 var(--shelf-dark);
+}
+.book{
+  display:block; text-decoration:none; color:#f3ead9;
+  width:62px; height:260px; border-radius:2px 3px 3px 2px;
+  background:linear-gradient(90deg, rgba(0,0,0,.25) 0, rgba(0,0,0,0) 8px, rgba(255,255,255,.06) 50%, rgba(0,0,0,.18) 100%), var(--c, #8a3b2e);
+  box-shadow:2px 0 0 rgba(0,0,0,.15);
+  writing-mode:vertical-rl; padding:16px 0; text-align:start;
+  display:flex; align-items:center; justify-content:space-between;
+  transition:transform .15s ease;
+}
+.book:hover, .book:focus-visible{transform:translateY(-8px)}
+.book .t{font-weight:800; font-size:15px; letter-spacing:.08em; white-space:nowrap}
+.book .a{font-size:11px; letter-spacing:.2em; opacity:.85}
+.book .tcy{text-combine-upright:all}
+.empty{
+  width:62px; height:260px; border:1px dashed var(--rule); border-radius:2px;
+  writing-mode:vertical-rl; display:flex; align-items:center; justify-content:center;
+  color:var(--ink-soft); font-size:12px; letter-spacing:.3em;
+}
+
+.list{list-style:none; padding:0; margin:3em 0 0}
+.list li{border-top:1px solid var(--rule); padding:1.1em 0}
+.list li:last-child{border-bottom:1px solid var(--rule)}
+.list a{color:var(--ink); text-decoration:none; font-weight:800; font-size:18px}
+.list a:hover{color:var(--accent)}
+.list .meta{font-size:13px; color:var(--ink-soft)}
+.list .desc{font-size:15px; margin-top:.2em}
+
+footer{margin-top:4em; font-size:13px; color:var(--ink-soft); text-align:center}
+footer p{margin:.3em 0}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="label">CLAUDE SHOTEN</div>
+  <h1>Claude書店</h1>
+  <p>題名を投げると、Claudeが本を書く。</p>
+</header>
+
+<h2>新刊の棚</h2>
+<div class="shelf">
+  <a class="book" href="ai-prescription.html" style="--c:#8a3b2e" aria-label="AI依存時代の処方箋">
+    <span class="t"><span class="tcy">AI</span>依存時代の処方箋</span>
+    <span class="a">Claude</span>
+  </a>
+  <div class="empty" aria-hidden="true">次の一冊</div>
+</div>
+
+<ul class="list">
+  <li>
+    <a href="ai-prescription.html">AI依存時代の処方箋</a>
+    <div class="meta">文庫・二十分　｜　2026年11月29日　｜　タイトル考案：店主</div>
+    <div class="desc">AIに頼りすぎないための、服用上の注意。AIへの依存の処方箋を、AIが書いた。</div>
+  </li>
+</ul>
+
+<footer>
+  <p>ここに並ぶ本はすべてAI（Claude）が書いたものです。誤りを含むことがあります。</p>
+</footer>
+</main>
+</body>
+</html>
