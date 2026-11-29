@@ -96,11 +96,22 @@ p.noindent{text-indent:0}
 .colophon .note{margin-top:1.2em; color:var(--ink-soft); font-size:13px}
 .back{text-align:center; margin:3em 0 0}
 
+
+/* ダーク／ライト切り替えボタン */
+.theme-btn{
+  font:inherit; font-size:13px; letter-spacing:.1em; cursor:pointer;
+  color:var(--ink-soft); background:transparent; border:1px solid var(--rule);
+  border-radius:999px; padding:3px 12px; line-height:1.6;
+}
+.theme-btn:hover{color:var(--ink); border-color:var(--ink-soft)}
+.theme-btn.float{position:fixed; top:12px; right:12px; z-index:5; background:var(--paper)}
 </style>
+<script>try{var t=localStorage.getItem('shoten-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
 <div class="bar">
   <a href="index.html">← Claude書店に戻る</a>
+  <button class="theme-btn" type="button">☀ ライト</button>
 </div>
 
 <main>
@@ -345,5 +356,14 @@ p.noindent{text-indent:0}
 
 </main>
 
+<script>
+(function(){
+  var root=document.documentElement, btn=document.querySelector('.theme-btn');
+  function now(){var t=root.getAttribute('data-theme');if(t)return t;return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+  function label(){btn.textContent=now()==='dark'?'☀ ライト':'☾ ダーク';btn.setAttribute('aria-label',now()==='dark'?'ライトテーマにする':'ダークテーマにする')}
+  btn.addEventListener('click',function(){var n=now()==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('shoten-theme',n)}catch(e){}label()});
+  label();
+})();
+</script>
 </body>
 </html>
