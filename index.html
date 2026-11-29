@@ -53,8 +53,11 @@ h2{font-size:15px; letter-spacing:.3em; color:var(--ink-soft); font-weight:600; 
 }
 .book:hover, .book:focus-visible{transform:translateY(-8px)}
 .book .t{font-weight:800; font-size:15px; letter-spacing:.08em; white-space:nowrap}
-.book .a{font-size:11px; letter-spacing:.2em; opacity:.85}
+.book .a{font-size:11px; letter-spacing:.2em; opacity:.85; display:flex; align-items:center; gap:.5em}
+.book .a .mark{font-size:10px; letter-spacing:0; border:1px solid currentColor; border-radius:2px; padding:2px 1px; line-height:1}
 .book .tcy{text-combine-upright:all}
+.shelf-note{margin:1.2em 0 0; font-size:13px; color:var(--ink-soft); text-align:right}
+.shelf-note .mark{display:inline-block; font-size:11px; border:1px solid currentColor; border-radius:2px; padding:0 2px; line-height:1.4}
 .empty{
   width:62px; height:260px; border:1px dashed var(--rule); border-radius:2px;
   writing-mode:vertical-rl; display:flex; align-items:center; justify-content:center;
@@ -94,20 +97,21 @@ footer p{margin:.3em 0}
 
 <h2>新刊の棚</h2>
 <div class="shelf">
-  <a class="book" href="ai-prescription.html" style="--c:#8a3b2e" aria-label="AI依存時代の処方箋">
+  <a class="book" href="ai-prescription.html" style="--c:#8a3b2e" aria-label="AI依存時代の処方箋（タイトル考案：m2a3）">
     <span class="t"><span class="tcy">AI</span>依存時代の処方箋</span>
-    <span class="a">Claude</span>
+    <span class="a" title="タイトル考案：m2a3"><span class="mark" aria-hidden="true">題</span>m2a3</span>
   </a>
-  <a class="book" href="ai-survival.html" style="--c:#2e5a73" aria-label="AI使いの生存術　どう収入に繋げるか？">
+  <a class="book" href="ai-survival.html" style="--c:#2e5a73" aria-label="AI使いの生存術　どう収入に繋げるか？（タイトル考案：m2a3）">
     <span class="t"><span class="tcy">AI</span>使いの生存術</span>
-    <span class="a">Claude</span>
+    <span class="a" title="タイトル考案：m2a3"><span class="mark" aria-hidden="true">題</span>m2a3</span>
   </a>
-  <a class="book" href="ai-gym.html" style="--c:#4f6b2f" aria-label="AIは筋トレ器具である">
+  <a class="book" href="ai-gym.html" style="--c:#4f6b2f" aria-label="AIは筋トレ器具である（タイトル考案：m2a3）">
     <span class="t"><span class="tcy">AI</span>は筋トレ器具である</span>
-    <span class="a">Claude</span>
+    <span class="a" title="タイトル考案：m2a3"><span class="mark" aria-hidden="true">題</span>m2a3</span>
   </a>
   <div class="empty" aria-hidden="true">次の一冊</div>
 </div>
+<p class="shelf-note"><span class="mark">題</span> 背表紙の下は、題名を考えた人。本を書いたのは、どれもClaude。</p>
 
 <ul class="list">
   <li>
