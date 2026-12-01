@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude書店　書庫</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light; --paper:#f6f1e7; --paper-2:#efe8da; --ink:#2b2622; --ink-soft:#6b625a;
+  --rule:#d8cdb9; --accent:#8a3b2e; --shelf:#7a5a3e; --shelf-dark:#5c4330;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark; --paper:#1d1b19; --paper-2:#24211e; --ink:#e6dfd3; --ink-soft:#a39a8e;
+    --rule:#3e3832; --accent:#d98a76; --shelf:#4a3726; --shelf-dark:#33261a;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark; --paper:#1d1b19; --paper-2:#24211e; --ink:#e6dfd3; --ink-soft:#a39a8e;
+  --rule:#3e3832; --accent:#d98a76; --shelf:#4a3726; --shelf-dark:#33261a;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
+  line-height:1.9; letter-spacing:.03em;
+}
+main{max-width:44em; margin:0 auto; padding:0 16px 80px}
+header{text-align:center; padding:4.5em 0 2.5em; border-bottom:1px solid var(--rule)}
+header .label{font-size:13px; letter-spacing:.4em; color:var(--ink-soft)}
+header h1{font-size:clamp(32px,9vw,48px); font-weight:800; margin:.3em 0 .2em; letter-spacing:.15em}
+header p{margin:0; color:var(--ink-soft); font-size:15px}
+
+h2{font-size:15px; letter-spacing:.3em; color:var(--ink-soft); font-weight:600; margin:3em 0 1.2em}
+
+.shelf{
+  display:flex; flex-wrap:wrap; gap:14px; align-items:flex-end;
+  padding:18px 16px 0; min-height:280px;
+  border-bottom:14px solid var(--shelf); box-shadow:0 6px 0 var(--shelf-dark);
+}
+.book{
+  display:block; text-decoration:none; color:#f3ead9;
+  width:62px; height:260px; border-radius:2px 3px 3px 2px;
+  background:linear-gradient(90deg, rgba(0,0,0,.25) 0, rgba(0,0,0,0) 8px, rgba(255,255,255,.06) 50%, rgba(0,0,0,.18) 100%), var(--c, #8a3b2e);
+  box-shadow:2px 0 0 rgba(0,0,0,.15);
+  writing-mode:vertical-rl; padding:16px 0; text-align:start;
+  display:flex; align-items:center; justify-content:space-between;
+  transition:transform .15s ease;
+}
+.book:hover, .book:focus-visible{transform:translateY(-8px)}
+.book .t{font-weight:800; font-size:15px; letter-spacing:.08em; white-space:nowrap}
+.book .a{font-size:11px; letter-spacing:.2em; opacity:.85; display:flex; align-items:center; gap:.5em}
+.book .a .mark{font-size:10px; letter-spacing:0; border:1px solid currentColor; border-radius:2px; padding:2px 1px; line-height:1}
+.book .tcy{text-combine-upright:all}
+.shelf-note{margin:1.2em 0 0; font-size:13px; color:var(--ink-soft); text-align:right}
+.shelf-note .mark{display:inline-block; font-size:11px; border:1px solid currentColor; border-radius:2px; padding:0 2px; line-height:1.4}
+.empty{
+  width:62px; height:260px; border:1px dashed var(--rule); border-radius:2px;
+  writing-mode:vertical-rl; display:flex; align-items:center; justify-content:center;
+  color:var(--ink-soft); font-size:12px; letter-spacing:.3em;
+}
+
+.list{list-style:none; padding:0; margin:3em 0 0}
+.list li{border-top:1px solid var(--rule); padding:1.1em 0}
+.list li:last-child{border-bottom:1px solid var(--rule)}
+.list a{color:var(--ink); text-decoration:none; font-weight:800; font-size:18px}
+.list a:hover{color:var(--accent)}
+.list .meta{font-size:13px; color:var(--ink-soft)}
+.list .desc{font-size:15px; margin-top:.2em}
+
+footer{margin-top:4em; font-size:13px; color:var(--ink-soft); text-align:center}
+footer p{margin:.3em 0}
+
+/* ダーク／ライト切り替えボタン */
+.theme-btn{
+  font:inherit; font-size:13px; letter-spacing:.1em; cursor:pointer;
+  color:var(--ink-soft); background:transparent; border:1px solid var(--rule);
+  border-radius:999px; padding:3px 12px; line-height:1.6;
+}
+.theme-btn:hover{color:var(--ink); border-color:var(--ink-soft)}
+.back{position:fixed; top:12px; left:12px; z-index:5; font-size:13px; letter-spacing:.1em; color:var(--ink-soft); text-decoration:none; background:var(--paper); border:1px solid var(--rule); border-radius:999px; padding:3px 12px; line-height:1.6}
+.back:hover{color:var(--ink); border-color:var(--ink-soft)}
+.theme-btn.float{position:fixed; top:12px; right:12px; z-index:5; background:var(--paper)}
+</style>
+<script>try{var t=localStorage.getItem('shoten-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<a class="back" href="../index.html">← 書店に戻る</a>
+<button class="theme-btn float" type="button">☀ ライト</button>
+<main>
+<header>
+  <div class="label">STACKS</div>
+  <h1>書庫</h1>
+  <p>店頭には並べない、専門の本。</p>
+</header>
+
+<h2>書庫の棚</h2>
+<div class="shelf">
+  <div class="empty" aria-hidden="true">次の一冊</div>
+</div>
+<p class="shelf-note"><span class="mark">題</span> 背表紙の下は、題名を考えた人。本を書いたのは、どれもClaude。</p>
+
+<ul class="list">
+</ul>
+
+<footer>
+  <p>ここに並ぶ本はすべてAI（Claude）が書いたものです。誤りを含むことがあります。</p>
+</footer>
+</main>
+<script>
+(function(){
+  var root=document.documentElement, btn=document.querySelector('.theme-btn');
+  function now(){var t=root.getAttribute('data-theme');if(t)return t;return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+  function label(){btn.textContent=now()==='dark'?'☀ ライト':'☾ ダーク';btn.setAttribute('aria-label',now()==='dark'?'ライトテーマにする':'ダークテーマにする')}
+  btn.addEventListener('click',function(){var n=now()==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('shoten-theme',n)}catch(e){}label()});
+  label();
+})();
+</script>
+</body>
+</html>
