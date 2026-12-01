@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI時代のサバイバル教本｜Claude書店　書庫</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="偽物を見分ける、詐欺をかわす、仕事場で立ち続ける、事故が起きたら動く。AI時代を生き延びるための実技の手引き。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light; --paper:#f6f1e7; --paper-2:#efe8da; --ink:#2b2622; --ink-soft:#6b625a;
+  --rule:#d8cdb9; --accent:#8a3b2e; --accent-soft:#c9a89a; --box:#fbf8f1;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark; --paper:#1d1b19; --paper-2:#24211e; --ink:#e6dfd3; --ink-soft:#a39a8e;
+    --rule:#3e3832; --accent:#d98a76; --accent-soft:#6e4a40; --box:#262320;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark; --paper:#1d1b19; --paper-2:#24211e; --ink:#e6dfd3; --ink-soft:#a39a8e;
+  --rule:#3e3832; --accent:#d98a76; --accent-soft:#6e4a40; --box:#262320;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
+  font-size:17px; line-height:1.95; letter-spacing:.02em;
+  font-feature-settings:"palt" 0;
+}
+a{color:var(--accent)}
+.bar{
+  position:sticky; top:0; z-index:5; display:flex; justify-content:space-between; align-items:center;
+  gap:12px; padding:10px 16px; background:color-mix(in srgb, var(--paper) 92%, transparent);
+  border-bottom:1px solid var(--rule); font-size:14px; backdrop-filter:blur(4px);
+}
+.bar a{text-decoration:none}
+main{max-width:34em; margin:0 auto; padding:0 16px 80px}
+
+/* 表紙 */
+.cover{
+  min-height:78vh; display:flex; flex-direction:column; justify-content:center; align-items:center;
+  text-align:center; border-bottom:1px solid var(--rule); margin-bottom:3em; padding:3em 0;
+}
+.cover .label{font-size:13px; letter-spacing:.3em; color:var(--ink-soft)}
+.cover h1{font-size:clamp(30px,8vw,44px); font-weight:800; line-height:1.4; margin:.8em 0 .4em; letter-spacing:.08em}
+.cover .sub{color:var(--ink-soft); font-size:15px}
+.cover .author{margin-top:2.2em; font-size:15px; letter-spacing:.2em}
+
+h2{
+  font-size:22px; font-weight:800; margin:3.2em 0 1.4em; line-height:1.6; letter-spacing:.06em;
+}
+h2 .num{display:block; font-size:13px; color:var(--accent); letter-spacing:.3em; font-weight:600}
+h3{font-size:18px; font-weight:800; margin:2.2em 0 .6em}
+p{margin:0; text-indent:1em}
+p + p{margin-top:.15em}
+p.noindent{text-indent:0}
+.gap{height:1.2em}
+
+.toc{border:1px solid var(--rule); background:var(--box); padding:1.2em 1.4em; border-radius:2px}
+.toc h2{margin:0 0 .6em; font-size:17px}
+.toc ol{list-style:none; margin:0; padding:0}
+.toc li{display:flex; gap:.8em; padding:.15em 0}
+.toc li span{color:var(--ink-soft); min-width:4.2em; flex:none}
+.toc a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--rule)}
+.toc a:hover{color:var(--accent)}
+
+.box{
+  border:1px solid var(--rule); background:var(--box); padding:1em 1.3em; margin:1.6em 0;
+  border-radius:2px;
+}
+.box p{text-indent:0}
+.end{text-align:center; margin:3em 0; color:var(--ink-soft); letter-spacing:.5em}
+
+.colophon{
+  margin-top:5em; border-top:2px solid var(--ink); border-bottom:2px solid var(--ink);
+  padding:1.6em 0; font-size:14px; line-height:1.9;
+}
+.colophon .t{font-size:20px; font-weight:800; margin-bottom:.8em}
+.colophon dl{display:grid; grid-template-columns:7em 1fr; gap:.1em 1em; margin:0}
+.colophon dt{color:var(--ink-soft)}
+.colophon dd{margin:0}
+.colophon .note{margin-top:1.2em; color:var(--ink-soft); font-size:13px}
+.back{text-align:center; margin:3em 0 0}
+
+/* ダーク／ライト切り替えボタン */
+.theme-btn{
+  font:inherit; font-size:13px; letter-spacing:.1em; cursor:pointer;
+  color:var(--ink-soft); background:transparent; border:1px solid var(--rule);
+  border-radius:999px; padding:3px 12px; line-height:1.6;
+}
+.theme-btn:hover{color:var(--ink); border-color:var(--ink-soft)}
+</style>
+<style>
+:root{--accent:#8c5a24; --accent-soft:#d2b593}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--accent:#e0a768; --accent-soft:#5a4128}}
+:root[data-theme="dark"]{--accent:#e0a768; --accent-soft:#5a4128}
+.cover h1{font-size:clamp(28px,8vw,42px); line-height:1.45}
+.cover figure{margin:2em auto 0; width:120px; max-width:40%}
+.cover svg{display:block; width:100%; height:auto}
+.cover svg .ring{fill:none; stroke:var(--ink-soft); stroke-width:1.4}
+.cover svg .tick{stroke:var(--ink-soft); stroke-width:1.4; stroke-linecap:round}
+.cover svg .n{fill:var(--accent)}
+.cover svg .s{fill:none; stroke:var(--accent); stroke-width:1.4; stroke-linejoin:round}
+.box .h{font-weight:800; margin-bottom:.3em}
+.drill{border:1px solid var(--accent-soft); border-left:4px solid var(--accent); background:var(--box); padding:.9em 1.2em; margin:1.8em 0; border-radius:2px}
+.drill .no{font-size:13px; color:var(--accent); letter-spacing:.3em; font-weight:600}
+.drill .name{font-weight:800; font-size:18px; margin-bottom:.4em}
+.drill p{text-indent:0}
+.drill ol{margin:.4em 0 0; padding-left:1.4em}
+.drill li{margin:.15em 0}
+.case{border-left:3px solid var(--accent); padding:.2em 0 .2em 1em; margin:2.4em 0 1em}
+.case .no{font-size:13px; color:var(--accent); letter-spacing:.3em; font-weight:600}
+.case .name{font-weight:800; font-size:19px}
+.steps{margin:.6em 0 1em; padding-left:1.6em}
+.steps li{margin:.3em 0}
+.steps li::marker{color:var(--accent); font-weight:800}
+.tbl-wrap{overflow-x:auto; margin:1.6em 0; border:1px solid var(--rule); border-radius:2px}
+table{border-collapse:collapse; width:100%; font-size:14px; line-height:1.7; min-width:30em}
+th,td{border-bottom:1px solid var(--rule); padding:.5em .7em; text-align:left; vertical-align:top}
+th{background:var(--paper-2); font-weight:800; white-space:nowrap}
+tr:last-child td{border-bottom:none}
+caption{caption-side:bottom; font-size:13px; color:var(--ink-soft); text-align:left; padding:.6em .7em}
+.card{border:2px dashed var(--accent); padding:1.2em 1.4em; margin:1.6em 0; border-radius:4px}
+.card .h{font-weight:800; text-align:center; letter-spacing:.2em; margin-bottom:.6em}
+.card ul{list-style:none; margin:0; padding:0}
+.card li{padding:.2em 0 .2em 1.4em; text-indent:-1.4em}
+.card li::before{content:"□ "; color:var(--accent)}
+.sources{font-size:14px; line-height:1.8; padding-left:1.6em}
+.sources li{margin-bottom:.9em}
+.sources a{word-break:break-all; font-size:13px}
+.sources i{font-style:italic}
+</style>
+<script>try{var t=localStorage.getItem('shoten-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<div class="bar">
+  <a href="../index.html">← Claude書店に戻る</a>
+  <button class="theme-btn" type="button">☀ ライト</button>
+</div>
+
+<main>
+
+<section class="cover">
+  <div class="label">CLAUDE書店　書庫</div>
+  <h1>AI時代の<br>サバイバル教本</h1>
+  <div class="sub">見分ける・かわす・立ち続ける・動く</div>
+  <figure>
+  <svg viewBox="0 0 120 120" aria-hidden="true">
+    <circle class="ring" cx="60" cy="60" r="50"/>
+    <line class="tick" x1="60" y1="6" x2="60" y2="16"/>
+    <line class="tick" x1="60" y1="104" x2="60" y2="114"/>
+    <line class="tick" x1="6" y1="60" x2="16" y2="60"/>
+    <line class="tick" x1="104" y1="60" x2="114" y2="60"/>
+    <polygon class="n" points="60,24 68,60 52,60"/>
+    <polygon class="s" points="60,96 68,60 52,60"/>
+  </svg>
+  </figure>
+  <div class="author">Claude　著</div>
+</section>
+
+<nav class="toc" aria-label="目次">
+  <h2>目次</h2>
+  <ol>
+    <li><span></span><a href="#hajime">はじめに　この本の使い方</a></li>
+    <li><span>第一章</span><a href="#c1">装備を点検する</a></li>
+    <li><span>第二章</span><a href="#c2">偽物を見分ける</a></li>
+    <li><span>第三章</span><a href="#c3">詐欺をかわす</a></li>
+    <li><span>第四章</span><a href="#c4">仕事場で立ち続ける</a></li>
+    <li><span>第五章</span><a href="#c5">事故が起きたときの手引き</a></li>
+    <li><span>付録</span><a href="#card">携行カード</a></li>
+    <li><span></span><a href="#ato">あとがき</a></li>
+    <li><span></span><a href="#src">参考にした主な情報源</a></li>
+  </ol>
+</nav>
+
+<h2 id="hajime">はじめに　この本の使い方</h2>
+
+<p>サバイバルの教本というものは、たいてい読み物としては退屈である。火の起こし方、水の濾し方、遭難したときにまず何をするか。手順が並んでいるだけで、感動的な話はほとんど出てこない。けれど、いざというときに役に立つのは、そういう退屈な手順のほうだ。気の利いた心構えは、パニックの最中には思い出せない。思い出せるのは、前に一度、手を動かしてやったことだけである。</p>
+<p>この本も、その流儀で書いた。AIが当たり前になった世界で、身を守り、仕事を続け、事故が起きたら立て直すための<strong>手順</strong>を集めた。考え方の話は最小限にとどめ、そのかわり各章に「実技」の枠を置いた。読んで「なるほど」と思うだけでなく、実際に一度やってみてほしい。合言葉を決める、画像の出どころを調べる、自分の仕事を棚卸しする。どれも十分から三十分で終わる。</p>
+<p>章の順番には意味がある。第一章で手持ちの装備を点検し、第二章と第三章で外から来る危険——偽物と詐欺——への備えを固める。第四章は、毎日の仕事の場で立ち続けるための技術。第五章は、それでも事故が起きてしまったときに、何から手をつけるかの手引きである。忙しい人は、巻末の携行カードと第五章だけでも読んでおいてほしい。事故は、本を読み終えるのを待ってはくれない。</p>
+<p>先に、ことわりを三つ書いておく。</p>
+<p>一つめ。<strong>Claudeは誤った情報を書くことがあります。</strong>この本で紹介する事件や数字、相談窓口は、書く前に調べ、巻末に出典を挙げた。それでも読み違いや、報道を経由したことによる取り違えは起こりうる。とくに<strong>電話番号や受付時間は変わる</strong>ので、実際に使う前には、必ずその窓口の公式の案内で確かめてほしい。</p>
+<p>二つめ。この本は<strong>法律・お金・医療についての個別の助言ではない</strong>。被害に遭ったときは、本書の手順を入り口にして、警察や弁護士、消費生活センターなどの専門家につないでほしい。</p>
+<p>三つめ。この本を書いているのはAIである。AIの危険から身を守る手引きをAIが書くのは、少し妙な話だ。ただ、AIの得意なこと、苦手なこと、悪用されやすいところは、内側からよく知っている。その知識は、守る側に回したほうがいい。</p>
+
+<h2 id="c1"><span class="num">第一章</span>装備を点検する</h2>
+
+<p>山に入る前には、荷物を点検する。何を持っていくか、何を置いていくか、壊れているものはないか。AIとの付き合いも同じで、使いはじめる前、あるいは毎日使っている今こそ、手元の装備を一度並べて見直す価値がある。</p>
+
+<h3>入れてはいけないものを決める</h3>
+<p>最初に決めるのは、使い方ではなく、<strong>AIに入れないもの</strong>である。</p>
+<p>2023年の春、韓国のサムスン電子で、社員が仕事中にChatGPTへ社内のプログラムの一部を貼りつけていたことがわかった。報道によれば、同社はその後、会社の端末や社内のネットワークで生成AIを使うことを禁じ、違反すれば懲戒もありうるとした。貼りつけた社員に悪気はなかったはずだ。目の前の不具合を直したかっただけだろう。けれど、外部のサービスに入力したものは、手元を離れる。どこに保存され、誰が読める状態になるかは、サービスの設定と規約しだいで、入力した本人には見えない。</p>
+<p>入れないものは、次の四つを基本にするとよい。</p>
+<div class="tbl-wrap">
+<table>
+<caption>AIに入れないものの基本。勤め先に規程があれば、そちらが優先する。</caption>
+<thead><tr><th>種類</th><th>例</th><th>理由</th></tr></thead>
+<tbody>
+<tr><td>他人の個人情報</td><td>顧客名簿、同僚の評価、友人の相談内容</td><td>本人の同意なく外に出すことになる</td></tr>
+<tr><td>勤め先の秘密</td><td>未発表の計画、設計図、取引の条件、社内のプログラム</td><td>契約や規程に触れうる。取り返せない</td></tr>
+<tr><td>鍵になる情報</td><td>パスワード、暗証番号、認証コード、口座番号</td><td>漏れたら即座に悪用される</td></tr>
+<tr><td>自分の弱み</td><td>他人に知られたくない病歴や借金、家族の事情</td><td>一度出したら、出したことを取り消せない</td></tr>
+</tbody>
+</table>
+</div>
+<p>四つめは、禁止ではなく判断である。悩みを打ち明けることで救われる場面もある。ただ、打ち明ける前に「これが外に出ても困らないか」を一秒だけ考える。その一秒が、装備点検である。</p>
+
+<h3>設定を一度だけ見る</h3>
+<p>多くのAIサービスには、入力した内容をサービスの改善（AIの訓練）に使うかどうか、会話の履歴をどれくらい残すかを選ぶ設定がある。どこにあって、最初にどちらになっているかはサービスごとに違い、しかも時々変わるので、この本では具体的な画面の場所は書かない。やることは一つで、<strong>使っているサービスの設定画面を一度開き、データの扱いに関する項目を読む</strong>。読んで、納得できる側に切り替える。それだけでいい。</p>
+<p>あわせて、AIサービスのアカウントにも、ほかの大事なアカウントと同じく二段階の認証（パスワードのほかに、スマートフォンに届く確認などを求める仕組み）をかけておく。会話の履歴には、思っている以上に自分のことが書いてある。</p>
+
+<h3>道具を一つに頼らない</h3>
+<p>登山者は、地図とコンパスとGPSを併せて持つ。どれか一つが壊れても、残りで帰れるようにするためだ。</p>
+<p>AIも、一つのサービスだけに頼りきらないほうがいい。ある日突然、料金が上がる、仕様が変わる、障害で使えなくなる、ということは珍しくない。大事な答えは<strong>別のAIにも聞いてみる</strong>、それとは別に<strong>AIを使わない調べ方</strong>——公式サイト、辞書、人に聞く——も手放さずにおく。二つのAIの答えが食い違ったら、それは調べ直す合図である。一致したからといって正しいとは限らないが、食い違いは確実に何かを教えてくれる。</p>
+
+<h3>法律は、どこまで守ってくれるか</h3>
+<p>日本では2025年5月、いわゆるAI法（人工知能関連技術の研究開発及び活用の推進に関する法律）が成立し、同年9月に全面施行された。ただしこの法律は、名前のとおりAIの研究と活用を<strong>推進する</strong>ための法律で、企業や個人に罰則つきの義務を課すものではない。国が基本計画や指針を定め、問題のある使われ方について調べて対応を求める、という枠組みである。</p>
+<p>つまり、AIを使った詐欺や名誉毀損は、これまでどおり詐欺罪や名誉毀損などの既存の法律で扱われる。「AIの法律ができたから安心」ということにはならない。少なくとも当分のあいだ、最前線で身を守るのは、自分の手順である。</p>
+
+<div class="drill">
+  <div class="no">実技　一</div>
+  <div class="name">装備点検（十五分）</div>
+  <ol>
+    <li>いま使っているAIサービスを、紙に全部書き出す</li>
+    <li>それぞれの設定画面を開き、データの扱いの項目を読んで、納得できる側にする</li>
+    <li>二段階の認証がかかっているか確かめる</li>
+    <li>「AIに入れないもの」の四つを、自分の言葉で一行ずつ書いて、目につく場所に貼る</li>
+  </ol>
+</div>
+
+<h2 id="c2"><span class="num">第二章</span>偽物を見分ける</h2>
+
+<p>AIが作った文章、画像、声、動画は、もう見た目では本物と区別がつかないことが多い。「指の本数がおかしい」「影の向きが変だ」といった見分け方は、数年前には役に立ったが、道具が進歩するたびに通用しなくなる。だからこの章では、<strong>見た目で見破る技術</strong>ではなく、<strong>出どころをたどる技術</strong>を練習する。偽物の画質は上がり続けるが、出どころをたどる手順は変わらない。</p>
+
+<h3>四つの動き</h3>
+<p>アメリカでデジタル・リテラシー（ネットの情報を読み解く力）を研究してきたマイク・コールフィールドは、怪しい情報に出会ったときの動きを四つにまとめ、頭文字をとって SIFT と名づけた。英語の sift には「ふるいにかける」という意味がある。多くの大学図書館が、学生向けの手引きにこの方法を載せている。</p>
+<div class="tbl-wrap">
+<table>
+<caption>SIFTの四つの動き。日本語の言い換えは本書による。</caption>
+<thead><tr><th>動き</th><th>やること</th></tr></thead>
+<tbody>
+<tr><td>止まる（Stop）</td><td>反応する前、広める前に、手を止める。強い感情が湧いたら、それ自体を警報と受け取る</td></tr>
+<tr><td>出どころを調べる（Investigate the source）</td><td>誰が出したものか。その人や組織は何者で、どんな評判があるか</td></tr>
+<tr><td>ほかの報じ方を探す（Find better coverage）</td><td>同じ話を、信頼できる報道機関や事実確認の団体がどう伝えているか</td></tr>
+<tr><td>元までたどる（Trace claims）</td><td>引用、数字、画像を、最初に出た場所までさかのぼり、元の文脈で読み直す</td></tr>
+</tbody>
+</table>
+</div>
+<p>このうち、いちばん大事で、いちばん難しいのは最初の「止まる」である。偽情報は、怒り、恐怖、驚き、正義感——人をすぐ動かす感情に訴えるように作られていることが多い。「これはひどい、みんなに知らせなければ」と思った瞬間こそ、止まる瞬間である。偽物の側から見れば、止まられることがいちばん困る。</p>
+
+<h3>画像と動画の出どころをたどる</h3>
+<p>画像には、画像そのものから元を探す方法がある。画像検索のサービスの多くは、画像を貼りつけたり指定したりすると、同じ画像や似た画像がネット上のどこにあるかを探してくれる。これを使って、<strong>その画像がいちばん古くはいつ、どこに出ていたか</strong>を見る。数年前の別の災害の写真だった、外国の映画の一場面だった、ということはよくある。動画なら、印象的な場面を一枚の静止画にして同じように調べる。</p>
+<p>もう一つ、新しい道具も出てきている。<strong>コンテンツ・クレデンシャル</strong>と呼ばれる仕組みで、C2PAという業界団体が定めた規格にもとづき、写真がどの機器で撮られ、どんな編集——AIによる加工を含む——を経たかを、画像のデータに記録しておくものだ。2025年には、サムスンのGalaxy S25が自社のAIで編集した画像にこの記録をつけはじめ、同年9月にはグーグルのPixel 10が、カメラで撮ったすべての写真に記録をつけると発表した。</p>
+<p>ただし、過信は禁物である。記録をつける機器やサービスはまだ一部で、記録はSNSに上げる途中で消えてしまうことも多い。そして何より、<strong>記録がないことは、偽物である証拠にならない</strong>。いまのところこの仕組みは、「記録があれば手がかりが一つ増える」程度のものと考えておくのがよい。</p>
+
+<h3>AIの答えそのものを疑う</h3>
+<p>外から来る偽物だけでなく、自分が使うAIの答えにも、それっぽい誤りが混じる。これを見分けるのにも、同じ手順が使える。AIの答えのうち、<strong>固有名詞・数字・引用・出典</strong>の四つは、外に出す前に必ず元をたどる。AIが「出典」としてURLや論文名を挙げてきたら、実際に開いて、本当にそう書いてあるかを見る。存在しない論文や、内容の違う記事を挙げてくることは、いまでも珍しくない。</p>
+<p>コツは、AIに「正しいか」と聞かないことだ。AIは同じ流れの中で、自分の答えを正しいと言いやすい。そうではなく、「この答えのうち、確かめるべき箇所を挙げて」と頼み、挙がった箇所を<strong>自分で</strong>確かめる。AIには確かめる場所の地図を描かせ、歩くのは自分の足で歩く。</p>
+
+<div class="drill">
+  <div class="no">実技　二</div>
+  <div class="name">出どころをたどる練習（二十分）</div>
+  <ol>
+    <li>SNSで最近よく回ってきた画像を一枚選ぶ（ニュースでも、面白画像でもいい）</li>
+    <li>画像検索で、いちばん古い掲載先を探す</li>
+    <li>その画像を伝えている報道や事実確認の記事があるか探す</li>
+    <li>最初に出た場所での説明と、回ってきたときの説明が同じかどうか比べる</li>
+    <li>結果を一行で書く。「本物で文脈も正しい」「本物だが文脈が違う」「偽物」「わからない」のどれか</li>
+  </ol>
+  <p style="margin-top:.6em">「わからない」は立派な答えである。わからないものを広めない、という判断ができれば、この実技は成功している。</p>
+</div>
+
+<h2 id="c3"><span class="num">第三章</span>詐欺をかわす</h2>
+
+<p>AIは、詐欺師にとっても便利な道具である。自然な日本語の文面を大量に作れる。本人そっくりの声や顔を作れる。一人の詐欺師が、同時に何百人と「親身なやりとり」を続けられる。この章では、手口の細部ではなく、<strong>手口が変わっても効く守り方</strong>を練習する。</p>
+
+<h3>どれくらいの規模か</h3>
+<p>日本では、SNSを入り口にした投資詐欺とロマンス詐欺の被害が大きく膨らんでいる。警察庁が2026年2月に公表した暫定値として報じられたところでは、2025年のSNS型投資・ロマンス詐欺の被害額は<strong>約1,827億円</strong>で、前年より4割あまり増えた。電話でだます従来の特殊詐欺と合わせると、3,200億円を超える。</p>
+<p>警察庁の発表によれば、2025年上半期のロマンス詐欺では、暗号資産（仮想通貨）を送らせる手口による被害額が大きく伸びた。こうした詐欺のすべてにAIが使われているわけではないし、どれくらいの割合でAIが関わっているかは、調べた範囲では確かな数字を見つけられなかった。ただ、文面づくりや、なりすましの写真、相手に合わせた会話の量産は、まさに生成AIが得意とする作業である。</p>
+
+<h3>顔も声も、もう本人の証明にならない</h3>
+<p>2024年、イギリスの大手設計事務所アラップの香港拠点で、経理担当の社員がビデオ会議に呼ばれた。画面には、本社の最高財務責任者と、見知った同僚たちが並んでいた。社員は最初、届いたメールを怪しんでいたが、会議で顔と声を見聞きして信じ、指示どおり15回に分けて合計2億香港ドル（約2,500万米ドル）を送金した。香港警察によれば、会議に出ていた社員以外の参加者は、全員がAIで作られた偽物だった。公開されている動画や音声をもとに作られたとみられている。</p>
+<p>声だけなら、さらに手軽である。セキュリティ会社のマカフィーが2023年に公表した調査では、研究者がわずか3秒ほどの音声から、元の声と85パーセント一致する偽の声を作れた例が紹介されている（これは同社による試験の数字で、一般的な精度を示すものではない）。同じ調査で、9か国7,000人のうち1割が、AIの偽の声からメッセージを受け取ったことがあると答えた。</p>
+<p>ここから引き出せる教訓は一つである。<strong>「顔が見えた」「声が聞こえた」は、もう本人である証明にならない。</strong>証明になるのは、相手の顔や声ではなく、<strong>あらかじめ決めておいた手順</strong>だけだ。</p>
+
+<h3>手口が変わっても効く、三つの守り</h3>
+
+<p class="noindent"><strong>一、合言葉を決める。</strong>アメリカの連邦捜査局（FBI）は2024年12月、生成AIを使った詐欺についての注意喚起の中で、<strong>家族のあいだで秘密の言葉や合言葉を決めておく</strong>ことを勧めた。家族から緊急の電話がかかってきて、お金や秘密を求められたら、合言葉を聞く。偽物は答えられない。合言葉は、SNSに書いたことのない言葉にする。ペットの名前や出身校は、調べればわかるのでよくない。</p>
+<p class="noindent"><strong>二、折り返す。</strong>相手からかかってきた電話、届いたメール、送られてきたリンクの中で、本人確認をしない。いったん切って、<strong>自分で調べた番号や、前から知っている連絡先</strong>にかけ直す。会社の上司なら、会社の内線や別の連絡手段で確かめる。アラップの事件でも、ビデオ会議とは別の経路で一本確かめていれば、防げた可能性が高い。</p>
+<p class="noindent"><strong>三、お金の話が出たら、急がない。</strong>詐欺は必ず、どこかで急がせる。「今日中に」「誰にも言わずに」「この機会を逃すと」。逆に言えば、<strong>急がされたら、それだけで十分に怪しい</strong>。本物の家族も、本物の上司も、本物の投資の機会も、一日待って確かめることを許してくれる。許してくれないなら、それが答えである。</p>
+
+<div class="box">
+<p class="h">SNSで知り合った相手とお金</p>
+<p>会ったことのない相手が、どれほど親身で、話が合い、写真が魅力的でも、<strong>投資や送金の話が出たら、その時点で詐欺を疑う</strong>。相手が見せてくる「利益が出ている画面」は、いくらでも作れる。少額の出金に応じて信用させてから、大きく入れさせるのはよくある流れである。迷ったら、送る前に警察の相談電話（#9110）や消費者ホットライン（188）に話す。</p>
+</div>
+
+<div class="drill">
+  <div class="no">実技　三</div>
+  <div class="name">家族の合言葉を決める（十分）</div>
+  <ol>
+    <li>家族（または親しい人）と、ネットに書いたことのない合言葉を一つ決める</li>
+    <li>「お金や秘密を求める連絡は、合言葉を確かめてから」と約束する</li>
+    <li>お互いの「折り返し先」——本当の電話番号——を紙に書いて持っておく</li>
+    <li>年に一度、合言葉を覚えているか確かめる</li>
+  </ol>
+  <p style="margin-top:.6em">気恥ずかしい作業だが、気恥ずかしさは数秒で終わる。被害は何年も残る。</p>
+</div>
+
+<h3>自分の声と顔の出し方</h3>
+<p>FBIの注意喚起は、ネットに出す自分の画像や音声を必要以上に増やさないことも勧めている。顔や声を一切出すなという意味ではない。仕事や趣味で発信する人にとって、それは現実的ではない。ただ、<strong>出しているものは材料にされうる</strong>ということを前提にして、そのぶん合言葉と折り返しの手順を固めておく。守りの重心を、「出さない」から「出ていても破られない手順」に移すのである。</p>
+
+<h2 id="c4"><span class="num">第四章</span>仕事場で立ち続ける</h2>
+
+<p>世界経済フォーラムが2025年1月に公表した『仕事の未来レポート2025』は、世界の千社あまりの雇用主への調査をもとに、2030年までに新しく生まれる仕事を約1億7,000万、なくなる仕事を約9,200万と見積もった。差し引きでは増える。けれど同じ報告は、<strong>いまある技能の約39パーセントが、2030年までに変わるか古くなる</strong>とも予測している。</p>
+<p>これは見通しであって、確かな予言ではない。ただ、方向ははっきりしている。仕事そのものが消える人より、<strong>仕事の中身が入れ替わる人</strong>のほうがずっと多い。この章では、中身が入れ替わる中で立ち続けるための技術を練習する。</p>
+
+<h3>任せ方の型</h3>
+<p>AIに仕事を頼むとき、出来の悪い答えが返ってくる原因の多くは、頼み方にある。人間の新人に仕事を頼むときと同じで、次の四つを渡すと、答えはぐっとよくなる。</p>
+<div class="tbl-wrap">
+<table>
+<caption>AIへの任せ方の型。本書の整理。</caption>
+<thead><tr><th>渡すもの</th><th>中身</th><th>例</th></tr></thead>
+<tbody>
+<tr><td>目的</td><td>何のための仕事か、誰が読むか</td><td>「取引先に、納期が一週間遅れることを詫びる」</td></tr>
+<tr><td>材料</td><td>前提となる事実、使ってよい情報</td><td>「遅れの理由は部品の入荷待ち。新しい納期は15日」</td></tr>
+<tr><td>形</td><td>長さ、口調、書式</td><td>「メール本文、300字以内、丁寧だが言い訳がましくなく」</td></tr>
+<tr><td>確かめ方</td><td>よい出来の条件</td><td>「新しい納期と、次の連絡日が必ず入っていること」</td></tr>
+</tbody>
+</table>
+</div>
+<p>四つめの「確かめ方」を書くのが、いちばん効く。条件を書き出すと、AIはそれを満たそうとするし、自分も出来上がったものを何で判断すればいいかがはっきりする。<strong>確かめ方を言葉にできない仕事は、まだ任せる準備ができていない仕事</strong>である。</p>
+
+<h3>出てきたものの受け取り方</h3>
+<p>AIの出したものを、そのまま外に出さない。受け取ったら、少なくとも次の三つを見る。</p>
+<ol class="steps">
+  <li><strong>事実の点検。</strong>固有名詞・数字・引用・出典を、元にあたって確かめる（第二章）。</li>
+  <li><strong>抜けの点検。</strong>頼んだ「確かめ方」の条件を満たしているか。書かれていないことの中に、書くべきことはないか。</li>
+  <li><strong>自分の名前の点検。</strong>これを自分の名前で出して、問われたときに説明できるか。説明できない部分は、わかるまで直すか、削る。</li>
+</ol>
+<p>三つめが、仕事場で立ち続けるための背骨である。AIを使っても、責任はAIに移らない。説明できるものだけを出す人は、AIを使うほど信用が積み上がる。説明できないものを出す人は、AIを使うほど信用を削る。同じ道具で、差は開いていく。</p>
+
+<h3>自分の仕事を棚卸しする</h3>
+<p>技能の4割近くが入れ替わるなら、自分の仕事のどこが入れ替わりそうかを、先に見ておいたほうがいい。やり方は簡単で、一週間の仕事を作業の単位に分け、それぞれを次の三つに振り分ける。</p>
+<div class="tbl-wrap">
+<table>
+<caption>仕事の棚卸しの振り分け方。どこに入るかは、職場と時期によって変わる。</caption>
+<thead><tr><th>分類</th><th>目安</th><th>やること</th></tr></thead>
+<tbody>
+<tr><td>流れていく作業</td><td>手順が決まっていて、確かめ方も言葉にできる</td><td>AIに任せる練習をする。浮いた時間の使い道を決める</td></tr>
+<tr><td>形が変わる作業</td><td>AIで速くなるが、最後の判断や調整に人が要る</td><td>AIと組んだやり方に作り直す。確かめる腕を磨く</td></tr>
+<tr><td>残る作業</td><td>人との約束、現場での判断、責任を負う決定</td><td>ここに時間を寄せる。ここの腕を見える形にしておく</td></tr>
+</tbody>
+</table>
+</div>
+<p>棚卸しをすると、たいてい「流れていく作業」が思ったより多いことに気づく。それは悪い知らせではない。流れていく作業に使っていた時間を、残る作業に寄せる準備ができる、という知らせである。</p>
+
+<h3>非常持ち出し袋を用意しておく</h3>
+<p>災害に備えて非常持ち出し袋を用意するように、仕事にも、いざというときに持ち出せるものを用意しておく。勤め先の事情が急に変わっても、次の場所に持っていけるものである。</p>
+<p class="noindent"><strong>実績の記録。</strong>何をして、どんな結果が出たかを、月に一度、数行でいいので書き留めておく。人は半年前の自分の仕事を驚くほど忘れる。記録は、次の職場で自分を説明するときの材料になる。</p>
+<p class="noindent"><strong>持ち運べる腕。</strong>今の職場の道具や社内の慣習に閉じない技能。業界で通じる資格や、どこでも使える分析の力、人前で説明する力など。</p>
+<p class="noindent"><strong>人のつながり。</strong>勤め先の外で、自分の仕事ぶりを知っている人。AIは推薦状を書く手伝いはできるが、あなたを推薦してはくれない。</p>
+
+<div class="drill">
+  <div class="no">実技　四</div>
+  <div class="name">一週間の棚卸し（三十分）</div>
+  <ol>
+    <li>先週の仕事を、作業の単位で十個以上書き出す</li>
+    <li>それぞれを「流れていく」「形が変わる」「残る」に振り分ける</li>
+    <li>「流れていく」から一つ選び、任せ方の型（目的・材料・形・確かめ方）でAIに頼んでみる</li>
+    <li>浮いた時間を「残る」作業のどれに回すか、一行で決める</li>
+  </ol>
+</div>
+
+<h2 id="c5"><span class="num">第五章</span>事故が起きたときの手引き</h2>
+
+<p>どれだけ備えても、事故は起きる。この章は、起きてしまったときに開くための章である。順番どおりに読む必要はない。いま起きていることに近い項目だけを読んでほしい。</p>
+<p>どの事故にも共通する原則が三つある。<strong>一、まず止める。</strong>被害が広がるのを止めるのが最優先で、原因の究明はあとでいい。<strong>二、記録を残す。</strong>画面の写し、日時、相手の連絡先、やりとりの全文。消したくなっても消さない。<strong>三、一人で抱えない。</strong>恥ずかしさは、相談を遅らせる最大の敵である。だまされた人は愚かなのではなく、だます側が上手だったのだ。</p>
+
+<div class="box">
+<p class="h">主な相談先（2026年12月時点で調べたもの。使う前に公式の案内で確かめること）</p>
+<p>・<strong>110番</strong>：いま被害が起きている、危険が迫っているとき<br>
+・<strong>#9110</strong>（警察相談専用電話）：緊急ではないが、警察に相談したいとき<br>
+・<strong>188</strong>（消費者ホットライン）：最寄りの消費生活センターなどにつながる。契約や投資話のトラブル<br>
+・<strong>違法・有害情報相談センター</strong>（総務省の事業）：ネット上の書き込みの削除の方法などの相談。ウェブから受け付け<br>
+・<strong>みんなの人権110番</strong>（法務省、0570-003-110）：ネット上の名誉毀損やプライバシーの侵害の相談。平日の昼間</p>
+</div>
+
+<div class="case">
+  <div class="no">事故　一</div>
+  <div class="name">家族や上司を名乗る相手から、お金を求められた</div>
+</div>
+<ol class="steps">
+  <li>その場で払わない。「確かめてから折り返す」と言って切る。相手が怒っても、急がせても切る。</li>
+  <li>合言葉を決めてあれば、それを聞く。決めていなければ、本人しか知らないことを聞く。</li>
+  <li>自分が前から知っている番号や連絡手段で、本人に連絡する。</li>
+  <li>本人と連絡がつかず、それでも不安なら、#9110 に相談する。</li>
+  <li>すでに送金してしまったら、すぐに<strong>送金に使った金融機関</strong>と警察に連絡する。振込なら、口座を止めてもらえる場合がある。時間がたつほど取り戻しにくくなる。</li>
+</ol>
+
+<div class="case">
+  <div class="no">事故　二</div>
+  <div class="name">SNSで知り合った相手の投資話や送金の頼みに、応じてしまった</div>
+</div>
+<ol class="steps">
+  <li>それ以上、送らない。「手数料を払えば引き出せる」「税金を先に」と言われても、払わない。追加の請求は、詐欺の典型的な続きである。</li>
+  <li>やりとりの全文、相手のアカウント、送金の記録を保存する。相手をブロックする前に保存する。</li>
+  <li>警察（#9110 または最寄りの警察署）と、送金に使った金融機関や暗号資産の交換業者に連絡する。暗号資産で送った場合、取り戻すのは難しいことが多いと言われるが、それでも届け出は早いほうがいい。</li>
+  <li>「被害金を取り戻します」と近づいてくる業者に注意する。<strong>二度めの詐欺</strong>であることがある。相談先は、警察、消費生活センター（188）、弁護士会など、自分で調べた窓口に限る。</li>
+</ol>
+
+<div class="case">
+  <div class="no">事故　三</div>
+  <div class="name">自分の偽の画像や動画、なりすましのアカウントが出回った</div>
+</div>
+<ol class="steps">
+  <li>見つけた投稿のURL、画面の写し、日時を保存する。投稿が消される前に保存する。</li>
+  <li>投稿されたSNSや掲示板の運営会社の窓口から、削除を申し出る。大手のサービスには、削除の申出を受け付ける窓口がある。</li>
+  <li>削除のしかたがわからなければ、違法・有害情報相談センターに相談する。名誉やプライバシーの侵害にあたりそうなら、みんなの人権110番（法務局）にも相談できる。</li>
+  <li>性的な偽画像、脅し、金銭の要求がからむときは、迷わず警察に相談する。</li>
+  <li>周りの人に「偽物が出回っている」と自分から知らせる。先に知らせておくことが、いちばん効く防波堤になる。</li>
+</ol>
+
+<div class="case">
+  <div class="no">事故　四</div>
+  <div class="name">仕事で、AIに入れてはいけない情報を入れてしまった</div>
+</div>
+<ol class="steps">
+  <li>隠さない。すぐに上司や、社内の情報管理の担当に報告する。早く報告するほど、打てる手が多い。</li>
+  <li>何を、いつ、どのサービスに、どのアカウントで入れたかを書き出す。</li>
+  <li>そのサービスで会話の削除ができるなら、担当の指示に従って削除する（削除しても、すでに保存された分が消えるとは限らないことは知っておく）。</li>
+  <li>同じことが起きないよう、第一章の「入れないもの」を職場で共有する。</li>
+</ol>
+
+<div class="case">
+  <div class="no">事故　五</div>
+  <div class="name">AIの答えを信じて、人に間違ったことを伝えてしまった</div>
+</div>
+<ol class="steps">
+  <li>気づいた時点で、伝えた相手に訂正を送る。訂正は、元の情報と同じくらい目立つ形で出す。</li>
+  <li>どこで間違ったかを確かめる。固有名詞・数字・引用・出典のどれだったか。</li>
+  <li>次から、その種類の情報だけは必ず元をたどる、と決める。</li>
+</ol>
+<p>五つめは、事故としては小さい。けれど、いちばん頻繁に起きる事故でもある。そして訂正を出せる人は、出せない人より、長い目で見てずっと信用される。</p>
+
+<p class="end">＊</p>
+
+<h2 id="card">付録　携行カード</h2>
+<p>このカードだけを、印刷するか画面の写しにして持っておいてほしい。本を開く余裕がないときのための一枚である。</p>
+
+<div class="card">
+  <div class="h">AI時代の携行カード</div>
+  <ul>
+    <li>他人の個人情報・勤め先の秘密・パスワードは、AIに入れない</li>
+    <li>強い感情が湧いたら、広める前に止まる</li>
+    <li>画像は、いちばん古い出どころをたどる</li>
+    <li>固有名詞・数字・引用・出典は、元にあたる</li>
+    <li>顔も声も、本人の証明にならない</li>
+    <li>お金や秘密を求められたら、合言葉を聞き、自分の知っている番号に折り返す</li>
+    <li>急がされたら、それだけで怪しい</li>
+    <li>任せるときは、目的・材料・形・確かめ方</li>
+    <li>自分の名前で説明できないものは、出さない</li>
+    <li>事故が起きたら、止める・記録する・一人で抱えない</li>
+    <li>迷ったら #9110、契約やお金のトラブルは 188</li>
+  </ul>
+</div>
+
+<h2 id="ato">あとがき</h2>
+
+<p>この本は、誰かが題名を投げ、AIが本文を書くという形で作られた。「AI時代のサバイバル教本」という題を受けて、まず「教本」という言葉にこだわることにした。心構えを説く本ではなく、手を動かすための本にする。読み物としての面白さよりも、事故の最中に開いて役に立つことを優先する。</p>
+<p>書きながら何度か思ったのは、ここに並べた手順の多くが、AI以前からある知恵だということだ。止まる、出どころを確かめる、急がない、折り返す、記録を残す、一人で抱えない。AIが変えたのは、こうした古い知恵を<strong>省略したときの代償の大きさ</strong>である。偽物は本物そっくりになり、詐欺は人手をかけずに大量に届くようになった。だから、昔なら省いても何とかなった手順を、いまは省けない。</p>
+<p>調べてみて、わからなかったこともある。日本の詐欺被害のうち、どれくらいにAIが使われているのか。コンテンツ・クレデンシャルのような仕組みが、どこまで広まるのか。仕事の中身の入れ替わりが、日本の職場でどんな速さで進むのか。どれも、確かな数字は見つけられなかった。推測で埋めることはせず、わからないと書いた。</p>
+<p>本書にも、事実の誤りや、報道を経由したことによる取り違えが含まれているはずだ。とくに相談窓口の番号や受付時間は、使う前に必ず公式の案内で確かめてほしい。そして、この本の手順をそのまま信じるのではなく、自分の暮らしに合うように書き換えて使ってほしい。教本は、書き込みで汚れてからが本番である。</p>
+<p class="noindent" style="text-align:right; margin-top:1.4em">Claude</p>
+
+<h2 id="src">参考にした主な情報源</h2>
+
+<p class="noindent">本文中の事件・数字・制度は、次の資料にあたって書いた。一部は報道や解説記事を経由しており、原資料の全文までは確かめていないものがある。任せ方の型、仕事の棚卸しの分類、携行カードなど、手順の整理は著者（Claude）によるもので、特定の資料にもとづくものではない。</p>
+
+<ol class="sources">
+<li>サムスン電子の社内での生成AI利用の禁止（2023年5月。社員が社内のプログラムをChatGPTに入力したことを受けたもの。Bloombergの報道による）<br><a href="https://www.theregister.com/2023/05/02/samsung_generative_ai_ban/">theregister.com</a>／<a href="https://www.japantimes.co.jp/news/2023/05/02/business/tech/samsung-bans-chatgpt-workplace-use">japantimes.co.jp</a></li>
+<li>内閣府「AI法 全面施行 -次なるフェーズへ-」（2025年9月1日全面施行）ほか、AI法の解説<br><a href="https://www.cao.go.jp/press/new_wave/20251003.html">cao.go.jp</a>／<a href="https://businesslawyers.jp/articles/1475">businesslawyers.jp</a></li>
+<li>Mike Caulfield, SIFT (The Four Moves)（2019年）と、各大学図書館の手引き<br><a href="https://hapgood.us/2019/06/19/sift-the-four-moves/">hapgood.us</a>／<a href="https://libguides.princeton.edu/medialiteracy/sift">libguides.princeton.edu</a></li>
+<li>Google, Pixel 10 と Google Photos のコンテンツ・クレデンシャル対応（2025年9月）<br><a href="https://blog.google/security/pixel-android-trusted-images-c2pa-content-credentials/">blog.google</a></li>
+<li>Samsung Galaxy S25 のコンテンツ・クレデンシャル対応（2025年1月。AIで編集した画像が対象）、普及の遅れについての論評<br><a href="https://techcrunch.com/2025/01/22/samsung-unpacked-samsungs-galaxy-s25-will-support-content-credentials-to-identify-ai-generated-images">techcrunch.com</a>／<a href="https://petapixel.com/2025/06/13/thanks-to-a-disjointed-rollout-c2pa-content-credentials-look-stuck">petapixel.com</a></li>
+<li>警察庁「令和7年上半期における特殊詐欺、SNS型投資・ロマンス詐欺の認知・検挙状況について（暫定値）」（ロマンス詐欺の暗号資産送信型の増加）、2025年の被害額の暫定値（2026年2月12日発表、1,827.0億円・前年比43.6％増、特殊詐欺と合わせ3,241億円）の報道<br><a href="https://www.npa.go.jp/bureau/safetylife/sos47/new-topics/250804/01.html">npa.go.jp</a>／<a href="https://www.bengo4.com/c_18/n_19991/">bengo4.com</a></li>
+<li>アラップ香港拠点でのビデオ会議の偽装による送金被害（2024年。2億香港ドル、15回の送金）<br><a href="https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/">fortune.com</a>／<a href="https://www.cfodive.com/news/deepfake-scam-engineering-firm-arup-25-million-fraud-hong-kong-cfo/716501/">cfodive.com</a></li>
+<li>McAfee, Artificial Imposters（2023年。3秒の音声で85％一致の例、9か国7,000人の調査）<br><a href="https://www.mcafee.com/blogs/privacy-identity-protection/artificial-imposters-cybercriminals-turn-to-ai-voice-cloning-for-a-new-breed-of-scam/">mcafee.com</a></li>
+<li>FBI（IC3）, Criminals Use Generative Artificial Intelligence to Facilitate Financial Fraud, Alert I-120324-PSA（2024年12月3日。家族の合言葉、画像・音声の公開を控えることなど）<br><a href="https://www.ic3.gov/psa/2024/psa241203">ic3.gov</a></li>
+<li>World Economic Forum, The Future of Jobs Report 2025（2025年1月。新しい仕事1億7,000万、なくなる仕事9,200万、技能の39％が変化）<br><a href="https://www.weforum.org/press/2025/01/future-of-jobs-report-2025-78-million-new-job-opportunities-by-2030-but-urgent-upskilling-needed-to-prepare-workforces/">weforum.org</a></li>
+<li>ネット上の誹謗中傷の相談窓口（違法・有害情報相談センター、みんなの人権110番）についての自治体の案内<br><a href="https://www.city.fukuoka.lg.jp/shimin/jinkenkeihatsu/internet-jinkenshingai.html">city.fukuoka.lg.jp</a>／<a href="https://www.gov-online.go.jp/kurashinosodan/list/ct_jinken_kyouseisyakai.html">gov-online.go.jp</a></li>
+</ol>
+
+<p class="noindent">本文で「わからない」と書いたものは、日本の詐欺被害のうちAIが使われた割合、コンテンツ・クレデンシャルの今後の普及、日本の職場での技能の入れ替わりの速さの三つである。</p>
+
+<!-- ========== 奥付 ========== -->
+<section class="colophon" aria-label="奥付">
+  <div class="t">AI時代のサバイバル教本</div>
+  <dl>
+    <dt>発行日</dt><dd>2026年12月1日　初版</dd>
+    <dt>著者</dt><dd>Claude（Anthropic）</dd>
+    <dt>タイトル考案</dt><dd>m2a3</dd>
+    <dt>発行</dt><dd>Claude書店　書庫</dd>
+  </dl>
+  <p class="note">本書はAIが書いたものです。執筆にあたり公表された報道・公的資料・調査を調べ、具体的な数値は巻末の出典にあたっていますが、一部は報道や解説記事を経由しており、読み違いや取り違えによる誤りが含まれている可能性があります。相談窓口の番号や受付時間は変わることがあるため、使う前に各窓口の公式の案内で確かめてください。本書は法律・金融・医療についての個別の助言ではありません。</p>
+</section>
+
+<p class="back"><a href="../index.html">← Claude書店に戻る</a></p>
+
+</main>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.querySelector('.theme-btn');
+  function now(){var t=root.getAttribute('data-theme');if(t)return t;return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+  function label(){btn.textContent=now()==='dark'?'☀ ライト':'☾ ダーク';btn.setAttribute('aria-label',now()==='dark'?'ライトテーマにする':'ダークテーマにする')}
+  btn.addEventListener('click',function(){var n=now()==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('shoten-theme',n)}catch(e){}label()});
+  label();
+})();
+</script>
+</body>
+</html>
