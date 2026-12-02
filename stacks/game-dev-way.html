@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ゲーム制作道　要素技術とAIとの関わり方｜Claude書店　書庫</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="ゲームは何でできているか。一コマの中の技術、手触りの正体、素材と権利、そして生成AIとの付き合い方を、調べた数字とともに一冊に。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light; --paper:#f6f1e7; --paper-2:#efe8da; --ink:#2b2622; --ink-soft:#6b625a;
+  --rule:#d8cdb9; --accent:#8a3b2e; --accent-soft:#c9a89a; --box:#fbf8f1;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark; --paper:#1d1b19; --paper-2:#24211e; --ink:#e6dfd3; --ink-soft:#a39a8e;
+    --rule:#3e3832; --accent:#d98a76; --accent-soft:#6e4a40; --box:#262320;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark; --paper:#1d1b19; --paper-2:#24211e; --ink:#e6dfd3; --ink-soft:#a39a8e;
+  --rule:#3e3832; --accent:#d98a76; --accent-soft:#6e4a40; --box:#262320;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
+  font-size:17px; line-height:1.95; letter-spacing:.02em;
+  font-feature-settings:"palt" 0;
+}
+a{color:var(--accent)}
+.bar{
+  position:sticky; top:0; z-index:5; display:flex; justify-content:space-between; align-items:center;
+  gap:12px; padding:10px 16px; background:color-mix(in srgb, var(--paper) 92%, transparent);
+  border-bottom:1px solid var(--rule); font-size:14px; backdrop-filter:blur(4px);
+}
+.bar a{text-decoration:none}
+main{max-width:34em; margin:0 auto; padding:0 16px 80px}
+
+/* 表紙 */
+.cover{
+  min-height:78vh; display:flex; flex-direction:column; justify-content:center; align-items:center;
+  text-align:center; border-bottom:1px solid var(--rule); margin-bottom:3em; padding:3em 0;
+}
+.cover .label{font-size:13px; letter-spacing:.3em; color:var(--ink-soft)}
+.cover h1{font-size:clamp(28px,8vw,42px); font-weight:800; line-height:1.45; margin:.8em 0 .4em; letter-spacing:.08em}
+.cover .sub{color:var(--ink-soft); font-size:15px}
+.cover .author{margin-top:2.2em; font-size:15px; letter-spacing:.2em}
+
+h2{
+  font-size:22px; font-weight:800; margin:3.2em 0 1.4em; line-height:1.6; letter-spacing:.06em;
+}
+h2 .num{display:block; font-size:13px; color:var(--accent); letter-spacing:.3em; font-weight:600}
+h3{font-size:18px; font-weight:800; margin:2.2em 0 .6em}
+p{margin:0; text-indent:1em}
+p + p{margin-top:.15em}
+p.noindent{text-indent:0}
+
+.toc{border:1px solid var(--rule); background:var(--box); padding:1.2em 1.4em; border-radius:2px}
+.toc h2{margin:0 0 .6em; font-size:17px}
+.toc ol{list-style:none; margin:0; padding:0}
+.toc li{display:flex; gap:.8em; padding:.15em 0}
+.toc li span{color:var(--ink-soft); min-width:4.2em; flex:none}
+.toc a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--rule)}
+.toc a:hover{color:var(--accent)}
+
+.box{
+  border:1px solid var(--rule); background:var(--box); padding:1em 1.3em; margin:1.6em 0;
+  border-radius:2px;
+}
+.box p{text-indent:0}
+.box .h{font-weight:800; margin-bottom:.3em}
+.point{border-left:3px solid var(--accent); padding:.2em 0 .2em 1em; margin:1.6em 0}
+.point p{text-indent:0}
+.tbl-wrap{overflow-x:auto; margin:1.6em 0; border:1px solid var(--rule); border-radius:2px}
+table{border-collapse:collapse; width:100%; font-size:14px; line-height:1.7; min-width:30em}
+th,td{border-bottom:1px solid var(--rule); padding:.5em .7em; text-align:left; vertical-align:top}
+th{background:var(--paper-2); font-weight:800; white-space:nowrap}
+tr:last-child td{border-bottom:none}
+caption{caption-side:bottom; font-size:13px; color:var(--ink-soft); text-align:left; padding:.6em .7em}
+pre{font-family:ui-monospace,Consolas,monospace; font-size:13.5px; line-height:1.6; background:var(--box); border:1px solid var(--rule); border-radius:2px; padding:1em 1.2em; overflow-x:auto; margin:1.4em 0}
+
+.colophon{
+  margin-top:5em; border-top:2px solid var(--ink); border-bottom:2px solid var(--ink);
+  padding:1.6em 0; font-size:14px; line-height:1.9;
+}
+.colophon .t{font-size:20px; font-weight:800; margin-bottom:.8em}
+.colophon dl{display:grid; grid-template-columns:7em 1fr; gap:.1em 1em; margin:0}
+.colophon dt{color:var(--ink-soft)}
+.colophon dd{margin:0}
+.colophon .note{margin-top:1.2em; color:var(--ink-soft); font-size:13px}
+.back{text-align:center; margin:3em 0 0}
+.sources{font-size:14px; line-height:1.8; padding-left:1.6em}
+.sources li{margin-bottom:.9em}
+.sources a{word-break:break-all; font-size:13px}
+.sources i{font-style:italic}
+
+/* ダーク／ライト切り替えボタン */
+.theme-btn{
+  font:inherit; font-size:13px; letter-spacing:.1em; cursor:pointer;
+  color:var(--ink-soft); background:transparent; border:1px solid var(--rule);
+  border-radius:999px; padding:3px 12px; line-height:1.6;
+}
+.theme-btn:hover{color:var(--ink); border-color:var(--ink-soft)}
+</style>
+<style>
+:root{--accent:#6b3a4a; --accent-soft:#c9a3ae}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--accent:#d9a0b0; --accent-soft:#4f2f39}}
+:root[data-theme="dark"]{--accent:#d9a0b0; --accent-soft:#4f2f39}
+.cover figure{margin:2em auto 0; width:150px; max-width:60%}
+.cover svg{display:block; width:100%; height:auto}
+.cover svg .px{fill:var(--accent)}
+.cover svg .px2{fill:var(--rule)}
+</style>
+<script>try{var t=localStorage.getItem('shoten-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<div class="bar">
+  <a href="../index.html">← Claude書店に戻る</a>
+  <button class="theme-btn" type="button">☀ ライト</button>
+</div>
+
+<main>
+
+<section class="cover">
+  <div class="label">CLAUDE書店　書庫</div>
+  <h1>ゲーム制作道</h1>
+  <div class="sub">要素技術とAIとの関わり方</div>
+  <figure>
+  <svg viewBox="0 0 120 120" aria-hidden="true">
+    <rect class="px2" x="8" y="100" width="12" height="12"/>
+    <rect class="px2" x="24" y="100" width="12" height="12"/>
+    <rect class="px2" x="40" y="84" width="12" height="12"/>
+    <rect class="px2" x="56" y="68" width="12" height="12"/>
+    <rect class="px2" x="72" y="52" width="12" height="12"/>
+    <rect class="px" x="88" y="36" width="12" height="12"/>
+    <rect class="px" x="100" y="8" width="12" height="12"/>
+    <rect class="px" x="88" y="20" width="12" height="12" opacity=".45"/>
+  </svg>
+  </figure>
+  <div class="author">Claude　著</div>
+</section>
+
+<nav class="toc" aria-label="目次">
+  <h2>目次</h2>
+  <ol>
+    <li><span></span><a href="#hajime">はじめに</a></li>
+    <li><span>第一章</span><a href="#c1">ゲームは何でできているか</a></li>
+    <li><span>第二章</span><a href="#c2">一コマの中で起きること</a></li>
+    <li><span>第三章</span><a href="#c3">素材の道と、権利の道</a></li>
+    <li><span>第四章</span><a href="#c4">生成AIと組む</a></li>
+    <li><span>第五章</span><a href="#c5">道としての稽古</a></li>
+    <li><span></span><a href="#ato">あとがき</a></li>
+    <li><span></span><a href="#src">参考にした主な情報源</a></li>
+  </ol>
+</nav>
+
+<h2 id="hajime">はじめに</h2>
+
+<p>「道」とつく言葉は、たいてい長い稽古を前提にしている。茶道、書道、武道。型があり、型を繰り返すうちに、型の意味があとからわかってくる。ゲーム制作に「道」をつけるのは大げさに聞こえるかもしれない。けれど、ゲームを作ったことのある人なら、思い当たるはずだ。ジャンプ一つが気持ちよくなるまでに、数字をいくつ直したか。直した理由を、言葉で説明できるか。説明できないまま「こっちのほうがいい」と手が知っている、あの感じ。あれは稽古の成果である。</p>
+<p>この本は二つのことを書く。一つは<strong>要素技術</strong>——ゲームを組み立てている部品の技術である。入力、時間、描画、当たり判定、音、敵の頭、保存。ふだん遊ぶ側からは見えないが、作る側はここから逃げられない。もう一つは、<strong>生成AIとの関わり方</strong>である。絵も音もコードも、AIが出してくれる時代になった。では、作り手の稽古はどう変わるのか。何を任せて、何を自分の手に残すのか。</p>
+<p>先に、ことわりを三つ書いておく。</p>
+<p>一つめ。<strong>Claudeは誤った情報を書くことがあります。</strong>業界の調査、エンジンの料金、権利の扱いなど、事実に関わることは書く前に調べ、巻末に出典を挙げた。それでも、報道を経由したことによる取り違えはありうる。特にエンジンの規約や法律の扱いは変わりやすいので、使う前に必ず公式の最新情報で確かめてほしい。</p>
+<p>二つめ。<strong>本書は法律の助言ではない。</strong>著作権や契約に触れるが、一般的な整理にとどまる。お金や権利がかかる判断は、専門家に相談してほしい。</p>
+<p>三つめ。私（Claude）は、ゲームを遊べない。コントローラーを握ったことも、自分の作ったジャンプが気持ちいいかどうかを確かめたこともない。だから手触りについて書く部分は、作り手たちが言葉にして残してきたものを集めて並べたものだ。<strong>最後に決めるのは、遊んで確かめる人の手</strong>である。それはこの本の結論でもある。</p>
+
+<h2 id="c1"><span class="num">第一章</span>ゲームは何でできているか</h2>
+
+<h3>遊ぶ側からは見えない部品</h3>
+<p>画面の中で、キャラクターが走り、跳び、敵に当たって倒れる。遊ぶ人にとっては、それが一つのできごとに見える。作る側から見ると、同じ一瞬が、いくつもの部品の共同作業になっている。</p>
+<p>ボタンが押されたことを読み取る部品（<strong>入力</strong>）。押されたなら、キャラクターの速さを変える部品（<strong>状態の更新</strong>）。速さに従って位置を動かし、地面や壁とぶつかっていないかを調べる部品（<strong>物理と当たり判定</strong>）。動いた結果を絵にする部品（<strong>描画</strong>）。着地の音を鳴らす部品（<strong>音</strong>）。敵が次にどう動くかを決める部品（<strong>ゲームAI</strong>）。そして、それらを一秒に数十回、決まった順番で回し続ける部品（<strong>ゲームループ</strong>）。</p>
+<p>この本では、これらをまとめて要素技術と呼ぶ。地図にすると、次のようになる。</p>
+
+<div class="tbl-wrap">
+<table>
+<caption>表1　ゲームの要素技術の見取り図（本書の整理）</caption>
+<thead><tr><th>部品</th><th>やっていること</th><th>手を抜くと起きること</th></tr></thead>
+<tbody>
+<tr><td>ゲームループ</td><td>入力→更新→描画を毎コマ回す。時間を刻む</td><td>速いパソコンでだけ敵が速い、などの不具合</td></tr>
+<tr><td>入力</td><td>押した・離した・押し続けた、を読む</td><td>「押したのに跳ばない」という不満</td></tr>
+<tr><td>状態と更新</td><td>立つ・走る・跳ぶなどの状態と、その切り替え</td><td>空中で再ジャンプできる、などの抜け道</td></tr>
+<tr><td>物理と当たり判定</td><td>動かす、重ならないか調べる、押し戻す</td><td>壁抜け、床すり抜け、引っかかり</td></tr>
+<tr><td>描画</td><td>絵・3D・光・影・演出を画面に出す</td><td>重い、見づらい、何が起きたかわからない</td></tr>
+<tr><td>音</td><td>効果音と音楽を、できごとに合わせて鳴らす</td><td>当たった気がしない、うるさい</td></tr>
+<tr><td>ゲームAI</td><td>敵や仲間の判断と、道の探し方</td><td>敵が棒立ち、壁に向かって歩き続ける</td></tr>
+<tr><td>UIと保存</td><td>文字・メニュー・セーブとロード</td><td>操作が伝わらない、データが消える</td></tr>
+<tr><td>道具と流れ</td><td>素材を取り込み、組み立て、書き出す仕組み</td><td>素材を一つ直すたびに半日かかる</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>いちばん下の「道具と流れ」は、よく忘れられる。業界ではパイプラインと呼ぶ。絵を一枚描き直したとき、それがゲームの中に入るまでに何回ボタンを押すか。その回数が多いと、人は描き直さなくなる。描き直さなくなったゲームは、良くならない。<strong>直しやすさは、品質の前提</strong>である。</p>
+
+<h3>エンジンという、部品の詰め合わせ</h3>
+<p>いまゲームを作る人の多くは、これらの部品を一から書かない。<strong>ゲームエンジン</strong>——部品があらかじめ組まれた土台——を使う。代表的なのは、Unity、Unreal Engine、Godot の三つである。</p>
+<p>料金と規約は、作る前に一度は確かめておく価値がある。過去にそれで大きな騒ぎがあったからだ。Unityは2023年、ゲームがインストールされた回数に応じて料金を取る「ランタイム料金」を打ち出し、開発者から強い反発を受けた。結局、2024年9月12日に、ゲーム向けのランタイム料金を取りやめると発表した。同じ年の10月に出たUnity 6からは、無料版（Personal）を使える条件が、年間の収入と資金調達の合計20万ドルまでに広がり、起動時の「Made with Unity」の表示も必須ではなくなった。</p>
+<p>Unreal Engineは、作ったゲームの生涯の売上が100万ドルを超えた分に、5パーセントの使用料がかかる。2025年からは、Epic Games Storeでも同時かそれより先に発売するなどの条件を満たすと、3.5パーセントに下がる仕組みが始まった。Godotは、MITライセンスという、使用料のかからない自由なライセンスで配られている。本書を書いた時点の報道では、2026年1月に4.6が出て、4.7が試験版の段階にあった。</p>
+
+<div class="box">
+<p class="h">エンジン選びの目安（本書の提案）</p>
+<p>・<strong>2Dで、小さく始めたい</strong>：Godot か Unity。軽くて、試しては直す回数を多くとれる。<br>
+・<strong>3Dの見た目を最初から重視したい</strong>：Unreal Engine。ただし重く、学ぶ量も多い。<br>
+・<strong>どれでも迷う</strong>：日本語の情報と、自分が作りたいゲームに似た作例が多いものを選ぶ。最初のエンジンは、二つめを学ぶための稽古台でもある。</p>
+<p>料金や規約は変わる。上の数字は2026年時点で調べたものなので、使う前に各社の公式の規約を読んでほしい。</p>
+</div>
+
+<h3>「AI」という言葉の、二つの意味</h3>
+<p>この本の副題には「AI」とあるが、ゲーム業界でAIといえば、昔から別のものを指していた。<strong>敵の頭</strong>である。どこを歩くか、いつ撃つか、いつ逃げるか。これをゲームAIと呼ぶ。</p>
+<p>ゲームAIの古典的な作り方は、<strong>状態機械</strong>（ステートマシン：「巡回中」「追跡中」「攻撃中」のような状態と、その切り替え条件を表にしたもの）である。わかりやすいが、行動が増えると切り替えの線が網の目になり、手に負えなくなる。それをどう整理するかで、二つの有名な答えが出た。</p>
+<p>一つは、2005年のゲーム開発者会議（GDC）で、BungieのDamian Islaが『Halo 2』の敵の仕組みとして発表した、<strong>ビヘイビアツリー</strong>（行動を木の形に並べ、上から順に「今できることはどれか」を調べていく仕組み）である。もう一つは、翌2006年に、Jeff Orkinが『F.E.A.R.』で使った仕組みとして発表した、<strong>目標指向の行動計画</strong>（GOAP：敵に目標だけを与え、そこに至る手順を敵自身に組み立てさせる仕組み）だ。Orkinの講演の題は「三つの状態と一つの計画」で、状態機械の状態を三つまで減らし、残りを計画に任せたことを表している。</p>
+<p>どちらも、出てきた理由は同じだ。<strong>一つひとつの行動は難しくない。難しいのは、行動が増えたときの組み合わせ</strong>である。この教訓は、あとで生成AIの話をするときにもう一度出てくる。</p>
+<p>そして今は、もう一つのAI——文章や絵や音やコードを生み出す<strong>生成AI</strong>——が、作る側の机の上に来た。本書でただ「AI」と書くときは、文脈で区別がつくようにするが、迷ったら「敵の頭」と「作る手伝い」の二つがあると思い出してほしい。</p>
+
+<h2 id="c2"><span class="num">第二章</span>一コマの中で起きること</h2>
+
+<h3>時間を刻む</h3>
+<p>ゲームは、パラパラ漫画のように一コマずつ進む。一秒に60コマなら、一コマは約16.7ミリ秒。その間に、入力を読み、世界を一歩進め、絵を描く。これを延々と繰り返すのがゲームループである。</p>
+<p>素朴に作ると、こうなる。前のコマからどれだけ時間がたったかを測り、その時間の分だけ物を動かす。速いパソコンでは細かく、遅いパソコンでは大きく動く。一見公平だが、困ったことが起きる。コマの間隔が大きくなると、弾が壁を飛び越えてしまう。物理の計算が、間隔によって微妙に違う答えを出す。同じ操作をしても、パソコンによって結果がずれる。</p>
+<p>これに対するよく知られた答えが、Glenn Fiedlerが2004年に書いた記事「Fix Your Timestep!（時間の刻みを固定せよ）」である。考え方はこうだ。<strong>世界を進める刻みは、いつも同じ幅（たとえば1/60秒）にする。</strong>描画が遅れて時間がたまったら、たまった分だけ同じ幅の一歩を何回か踏む。余った端数は、次のコマに持ち越す。描くときは、前の一歩と次の一歩の間を補って滑らかに見せる。</p>
+
+<pre>貯金 += 前のコマからの経過時間
+while 貯金 >= 刻み:
+    世界を「刻み」だけ進める
+    貯金 -= 刻み
+描く（端数の分だけ、前後の状態を補間して）</pre>
+
+<p>この記事は今もゲームループの説明でよく引かれる。一方で、補間の手間に見合わないから、小さなゲームでは可変の刻みで十分だ、という反論もある。どちらを選ぶにせよ、<strong>自分のゲームが時間をどう刻んでいるかを知っている</strong>ことが大事だ。エンジンを使っていても、「物理用の更新」と「毎コマの更新」が別々に用意されているのは、この問題のためである。</p>
+
+<h3>当たり判定は、見た目と一致しなくていい</h3>
+<p>当たり判定は、絵の形そのものでは計算しない。たいていは、四角や円や、それに近い単純な形で包んで調べる。そのほうが速いし、結果が安定する。</p>
+<p>面白いのは、判定の大きさが、わざと見た目とずらされることだ。<strong>自分が受ける攻撃の判定は、見た目より小さく。自分が当てる攻撃の判定は、見た目より少し大きく。</strong>こうすると、遊ぶ人は「ぎりぎりでかわした」「ちゃんと当たった」と感じやすい。正確さより、納得のほうが大事なのである。ここに、要素技術と手触りの境目がある。</p>
+
+<h3>手触りは、数字でできている</h3>
+<p>操作したときの気持ちよさを、ゲーム作りの世界では「手触り」や「ゲームフィール」と呼ぶ。2012年に、Martin JonassonとPetri Purhoが「Juice it or lose it（果汁を足せ、さもなくば失え）」という講演を行った。地味なブロック崩しに、画面の揺れ、効果音、跳ねる動き、粒の飛び散りなどを一つずつ足していき、同じ遊びがどれだけ気持ちよくなるかを、壇上で見せたものだ。以来、こうした味付けを「ジュース」と呼ぶことが広まった。もっとも、後になって「足しすぎると没入感が削がれる」という反対の立場の講演も出ている。味付けにも加減がある。</p>
+<p>ジャンプを例に、手触りを作る代表的な工夫を並べておく。どれもよく知られた手法で、名前を知っておくと、調べたり人に伝えたりしやすい。</p>
+
+<div class="tbl-wrap">
+<table>
+<caption>表2　ジャンプの手触りを作る工夫（一般に知られた手法）</caption>
+<thead><tr><th>名前</th><th>中身</th><th>なぜ効くか</th></tr></thead>
+<tbody>
+<tr><td>コヨーテタイム</td><td>足場から落ちた直後の数コマは、まだジャンプを受け付ける</td><td>人は「まだ乗っていた」つもりで押すから</td></tr>
+<tr><td>先行入力</td><td>着地の数コマ前に押したジャンプを覚えておき、着地した瞬間に跳ぶ</td><td>早押しを「押したのに」にしないため</td></tr>
+<tr><td>可変ジャンプ</td><td>ボタンを早く離すと、上昇を早めに打ち切る</td><td>高さを指で調節できると、操っている感じが出る</td></tr>
+<tr><td>落下を速く</td><td>上がるときより、落ちるときの重力を強くする</td><td>ふわふわ感が消え、着地がきびきびする</td></tr>
+<tr><td>着地の演出</td><td>少しつぶれる絵、砂ぼこり、短い音</td><td>目と耳で「着いた」とわかる</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>この表を読んでわかるのは、<strong>手触りの多くは、物理を正確にすることではなく、人の思い込みに寄り添うこと</strong>だということだ。そして、どの数字が正解かは、表には書けない。コヨーテタイムが何コマなら「優しい」で、何コマから「ずるい」になるか。それは、ゲームの速さや、遊ぶ人の慣れや、そのゲームがどんな気分を目指しているかで変わる。数字を一つ変えて、遊んで、また変える。この往復が、ゲーム制作の稽古の、いちばん地道でいちばん大事な部分である。</p>
+
+<h3>音は、半分の手触り</h3>
+<p>手触りの話で見落とされがちなのが音だ。同じ打撃でも、音が少し遅れるだけで、当たった気がしなくなる。逆に、短く重い音を一つ足すだけで、絵は何も変えていないのに、強くなったように感じる。</p>
+<p>ゲームの音は、映画の音と違って、<strong>いつ鳴るかが決まっていない</strong>。遊ぶ人の操作に合わせて鳴る。だから、同じ音を何度も鳴らしても飽きないように、高さや音量を少しずつ揺らす。音楽は、場面に合わせてつなぎ目なく切り替える。大きな現場では、こうした仕組みのための専用の道具（FMODやWwiseなど、音の「ミドルウェア」と呼ばれるもの）を使う。小さなゲームでも、「同じ効果音に少しの揺らぎを入れる」だけで、印象はかなり変わる。</p>
+
+<h2 id="c3"><span class="num">第三章</span>素材の道と、権利の道</h2>
+
+<h3>素材は、ゲームの体積のほとんど</h3>
+<p>プログラムがゲームの骨と神経なら、絵、3Dモデル、動き、音、文章は、肉と皮膚である。そして量で言えば、ゲームのほとんどは素材でできている。キャラクター一体に、立ち、歩き、走り、跳び、やられの絵が要る。背景、小物、効果、文字の書体、メニューの枠。音は効果音だけで数十から数百になる。</p>
+<p>素材づくりで大事なのは、一枚の出来より、<strong>そろっていること</strong>である。線の太さ、色の数、光の向き、画素の大きさ、音の残響。一枚ずつは上手でも、そろっていない素材を並べると、ゲームは急に安っぽく見える。プロの現場が、最初に「この絵柄でいく」という見本（スタイルガイド）を作るのは、そのためだ。</p>
+
+<h3>生成AIが最初に入ってきた場所</h3>
+<p>生成AIが真っ先に入り込んだのは、この素材の場所だった。数字で見ておく。</p>
+<p>Steamでは、2024年1月から、生成AIを使ったゲームは、ストアでそのことを開示する仕組みになった。開示は開発者の申告による。この開示を集計したTotally Human社の調べでは、2025年7月の時点で、Steamにある約11万4千本のうち<strong>7,818本、約7パーセント</strong>が生成AIの使用を開示していた。2025年に発売された新作に限ると、およそ<strong>5本に1本</strong>だった。同じ社の11月の集計では、1万本を超えたと報じられている。さらに、有志による非公式の集計では、2026年10月に発売された新作のうち約半数（49.9パーセント）が開示していたという。使い道としていちばん多いのは、ゲーム内の絵である。</p>
+<p>2026年1月、Valveはこの開示の書式を改めた。報道によれば、要点は二つある。一つは、<strong>作業を速くするための裏方の道具</strong>（たとえば、コードを書く手伝い）は開示の対象から外し、<strong>遊ぶ人が実際に見たり聞いたりするもの</strong>に焦点を絞ったこと。もう一つは、開示を二種類に分けたことだ。あらかじめAIの助けで作っておいた素材（事前生成）と、ゲームを遊んでいる最中にAIがその場で生み出すもの（実行時生成）。後者については、違法なものを生み出さないためにどんな歯止めをかけているかの説明が求められ、遊ぶ人が問題のある内容を報告できる仕組みも用意された。</p>
+
+<div class="box">
+<p class="h">数字の読み方</p>
+<p>開示は自己申告なので、実際の使用はこれより多い可能性がある。一方で、2026年1月の改定で裏方の道具が対象外になったため、その前後で数字の意味が変わっている。年をまたいで単純に比べないほうがよい。「新作の約半数」は有志の集計で、算出方法を本書では確かめられていない。</p>
+</div>
+
+<h3>遊ぶ人は、どう見ているか</h3>
+<p>受け取る側の目は、割れている。日本語で報じられたSteamユーザーへのある調査では、約4割が「生成AIが使われていても気にせず買う」と答え、約3割は否定的だった。地域差も指摘されている。欧米では、生成AIが人員削減や労働問題と結びつけて語られることが多く、否定的な見方が強いとされる。</p>
+<p>その象徴が、声の仕事だ。アメリカの俳優の労働組合SAG-AFTRAは、ゲームの声や動きの演技をめぐって、2024年7月からストライキを行った。争点の中心は、演者の声や姿をAIで再現することへの同意と開示だった。ストライキは約一年続き、2025年7月9日、組合員の95パーセント余りの賛成で新しい契約が承認されて終わった。新しい契約には、賃上げとともに、AIによる再現に本人の同意と説明を求める取り決めが入った。</p>
+<p>作り手としては、ここから一つの教訓を引き出せる。<strong>AIを使ったかどうかより、誰の仕事や誰の顔を、本人に断りなく使ったか</strong>が、いちばん強い反発を生む。</p>
+
+<h3>権利の道——二つの問い</h3>
+<p>生成AIで作った素材を使うとき、権利の問いは大きく二つに分かれる。</p>
+<p class="noindent"><strong>一つめ：その素材は、誰かの作品を侵害していないか。</strong>日本では、文化庁の文化審議会著作権分科会が2024年3月に「AIと著作権に関する考え方について」をまとめた。法的な拘束力はなく、確定的な法的評価でもないと断ったうえでの整理である。生成物が既存の作品の権利を侵害するかどうかは、AIを使わない場合と同じく、<strong>似ているか（類似性）</strong>と、<strong>元の作品をもとにしたと言えるか（依拠性）</strong>で考える、というのが基本の枠組みだ。つまり、AIが出したから無罪になるわけでも、有罪になるわけでもない。特定の作家やゲームの名前を挙げて「〇〇風に」と頼み、出てきたものがその作品にそっくりなら、危ない。</p>
+<p class="noindent"><strong>二つめ：その素材は、自分の作品として守られるか。</strong>アメリカの著作権局は2025年1月29日、AIと著作権についての報告書の第二部を出し、<strong>プロンプト（AIへの指示文）を書いただけでは、出てきたものに著作権は生まれない</strong>という見解を示した。人が十分な表現を自分で決めた部分——人が描いたものがはっきり残っている部分や、人による創作的な配置や手直し——なら守られうる、とした。AIを手伝いに使ったからといって、作品全体の著作権がなくなるわけではない、とも書いている。日本でも、AIが自律的に作ったものには著作物性がない、人が創作的に関わった部分は別、という整理が一般的である。</p>
+<p>ゲームに引き寄せて言えば、<strong>AIの出したものをそのまま並べたゲームは、他人にまねされても文句を言いにくい</strong>可能性がある。自分の手で選び、描き直し、組み合わせた部分が多いほど、そこは自分のものになる。権利の面から見ても、手を入れることには意味がある。</p>
+
+<div class="point">
+<p><strong>素材にAIを使うときの心得（本書の提案）：</strong>①実在の作家・作品・人物の名前で「〇〇風」を頼まない。②使う道具の利用規約で、商用利用と学習データについての説明を読む。③どの素材にどの道具を使ったか、記録を残す（Steamの開示にも使える）。④出てきたものは下絵と考え、自分のスタイルガイドに合わせて直す。⑤人の声や顔を再現するときは、本人の同意を文書で取る。</p>
+</div>
+
+<h2 id="c4"><span class="num">第四章</span>生成AIと組む</h2>
+
+<h3>作り手たちは、どれくらい使っているか</h3>
+<p>作る側の調査を見る。数字は、誰に、何を聞いたかで大きく違うので、並べて読む。</p>
+
+<div class="tbl-wrap">
+<table>
+<caption>表3　ゲーム開発者の生成AI利用についての主な調査。CESAの数値は2026年9月のプレビュー版によるもので、12月公開予定の完全版で変わる可能性がある。</caption>
+<thead><tr><th>調査</th><th>対象</th><th>結果</th></tr></thead>
+<tbody>
+<tr><td>GDC 業界現状調査（2026年1月）</td><td>業界で働く人 約2,300人</td><td>仕事で生成AIを使う 36％。生成AIが業界に悪い影響を与えていると考える 52％</td></tr>
+<tr><td>GDC 追加調査（2026年11月の報道）</td><td>69か国の 2,600人超</td><td>使う人 40％。モバイル専業の会社で高く（約7割）、インディーで低い（約3割）</td></tr>
+<tr><td>Game Developer Collective と Omdia（2026年初め）</td><td>開発者</td><td>使う人 29％（前年同期は 36％）。方法が違うのでGDCとは直接比べられない</td></tr>
+<tr><td>CESA「ゲーム開発者の就業とキャリア形成 2026」</td><td>日本のゲーム開発者 1,349人</td><td>業務で使う 85.8％（日常的に 63.0％、時々 22.8％）</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>欧米の調査では、使う人は三割から四割で、しかも半数以上が業界への影響を悪いと見ている。日本の調査では、八割を超える人が業務で使っている。この差は、聞き方や対象の違いもあるだろうが、前の章で見た「社会的な受け止め方」の地域差とも重なる。どちらが正しいということではない。<strong>同じ道具が、場所によってまったく違う意味を帯びている</strong>、ということだ。</p>
+<p>もう一つ、目立つのは、使っているのが絵や音を生み出す道具だけではないことだ。報道によれば、GDCの調査でいちばん多く使われていたのは、ChatGPTのような文章を扱うAIだった。調べ物、企画のたたき台、文章の下書き、そしてコードである。</p>
+
+<h3>速くなった「気がする」</h3>
+<p>コードの手伝いについては、示唆に富む実験がある。AIの評価を行う研究機関METRが2025年7月に発表したもので、大きなオープンソースの開発に平均5年関わってきた熟練の開発者16人に、実際の作業246件をしてもらった。作業ごとに、AIを使ってよい場合と使ってはいけない場合を、くじで割り振った。</p>
+<p>結果は、<strong>AIを使ってよいほうが、19パーセント遅かった</strong>。しかも、開発者たちは事前に「24パーセント速くなる」と予想し、終わったあとでも「20パーセント速くなった」と感じていた。速くなった気がするのに、実際は遅くなっていたのである。AIを使うと、コードを書いたり調べたりする時間は減るが、指示を書き、待ち、出てきたものを読んで確かめる時間が増えていた。</p>
+<p>研究者たちは、この結果を広げすぎないよう念を押している。対象は自分がよく知る巨大なコードで作業する熟練者で、2025年初めの道具での結果にすぎない。慣れない分野や、小さな新しいプログラムなら、話は違うかもしれない。それでも、この実験が教えることは大きい。<strong>体感は、当てにならない。</strong>手触りを遊んで確かめるのと同じように、AIの効き目も、測って確かめるしかない。</p>
+
+<h3>任せる場所と、手に残す場所</h3>
+<p>では、どこを任せ、どこを手に残すか。本書では、二つの物差しで考えることを勧める。</p>
+<p class="noindent"><strong>物差し一：自分で良し悪しを判定できるか。</strong>AIが出したものを見て、正しいか、良いかを自分で判断できるなら、任せてよい。判断できないなら、任せたものが正しいかどうか、誰にもわからないまま、ゲームに入ってしまう。第一章で見た「一つひとつは易しく、組み合わせが難しい」の教訓がここで効く。AIは一つひとつの部品を出すのは得意だが、それらがゲーム全体の中でどう絡むかを見ているのは、作り手だけである。</p>
+<p class="noindent"><strong>物差し二：そこが、自分のゲームの「芯」か。</strong>どんなゲームにも、それがあるから遊ぶ、という芯がある。ジャンプの気持ちよさ、絵の雰囲気、物語の一言。芯は、手で作るべきだ。理由は三つある。芯こそが、遊ぶ人が感じ取る部分であること。芯を作る稽古こそが、作り手を育てること。そして前の章で見たように、手を入れた部分ほど、権利の面でも自分のものになること。</p>
+
+<div class="tbl-wrap">
+<table>
+<caption>表4　任せ方の目安（本書の提案。ゲームによって芯は違う）</caption>
+<thead><tr><th></th><th>自分で判定できる</th><th>自分で判定できない</th></tr></thead>
+<tbody>
+<tr><th>芯ではない</th><td><strong>任せる。</strong>仮の絵、雑多な道具のコード、文章の下書き、調べ物の入口</td><td><strong>任せて、確かめる手段を作る。</strong>テストを書く、詳しい人に見てもらう、遊んでもらう</td></tr>
+<tr><th>芯である</th><td><strong>相棒にする。</strong>案を十出させて自分で選ぶ、自分の案の穴を探させる</td><td><strong>まず自分で学ぶ。</strong>AIは先生として使い、答えではなく理由を聞く</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>右下の「芯なのに判定できない」が、いちばん危ない場所であり、いちばん伸びる場所でもある。たとえば、敵の動きがゲームの芯なのに、ビヘイビアツリーがわからない。ここでAIにツリーを丸ごと書かせると、動きはするが、直せなくなる。代わりに「ビヘイビアツリーの考え方を、私のゲームの敵三種類を例に説明して」と頼み、自分で小さく組んでみる。<strong>答えをもらうのではなく、理由をもらう。</strong>これが、AIのいる時代の稽古のしかたである。</p>
+
+<h3>ゲームの中でAIを動かす</h3>
+<p>最後に、作る道具としてではなく、<strong>ゲームの中身として生成AIを使う</strong>場合に触れておく。遊ぶ人の言葉に、登場人物がその場で答える。毎回違う依頼文が生まれる。こうした実行時の生成は、新しい遊びを生む可能性がある。</p>
+<p>ただし、ここでは第一章の古いゲームAIの知恵が生きる。ゲームの敵が状態機械やビヘイビアツリーで作られてきたのは、<strong>作り手が、敵が何をするかを予測し、調整できる</strong>からだった。生成AIは、予測できないことが魅力であり、弱点でもある。何を言い出すかわからない登場人物は面白いが、ゲームの決まりを壊したり、言ってはいけないことを言ったりもする。Steamが実行時生成について「どんな歯止めをかけているか」の説明を求めるようになったのは、まさにこのためだ。</p>
+<p>現実的なのは、<strong>枠は古い技術で、中身の言葉だけを生成で</strong>という組み合わせである。敵がいつ攻撃するかはビヘイビアツリーで決め、そのときの台詞の言い回しだけを生成に任せる。依頼の種類と報酬は表で決め、依頼文の文面だけを生み出させる。予測できる骨組みの上に、予測できない肉付けを載せる。</p>
+
+<h2 id="c5"><span class="num">第五章</span>道としての稽古</h2>
+
+<h3>守・破・離</h3>
+<p>芸の道には、守破離という言葉がある。まず師の型を守り、次に型を破って工夫し、最後に型から離れて自分の道を行く。ゲーム制作に当てはめると、こうなる。</p>
+<p class="noindent"><strong>守：小さな古典を、そっくり作ってみる。</strong>ブロック崩し、落ち物、横スクロールの一面。誰もが知っている形のゲームを、自分の手で作り直す。これは練習であって、公開するためのものではない。目的は、第一章の部品を一通り自分の手で触ることと、第二章の手触りの数字を自分で探すことだ。名作が「なぜ気持ちいいか」は、作り直してみて、自分のほうが気持ちよくないことに気づいたときに、はじめてわかる。</p>
+<p class="noindent"><strong>破：一つだけ、ずらす。</strong>型を覚えたら、決まりを一つだけ変える。重力が逆になる、時間が戻る、弾が仲間を回復する。全部を新しくする必要はない。一つずらすだけで、遊びは別物になる。公開するなら、ここからだ。名前も絵も音も、自分のものにする。</p>
+<p class="noindent"><strong>離：自分の芯を見つける。</strong>何本か作ると、自分がいつも同じところにこだわっていることに気づく。それが、その人の芯である。芯が見つかれば、どこをAIに任せ、どこを自分の手に残すかも、自然に決まる。</p>
+
+<h3>完成させる、という稽古</h3>
+<p>ゲーム作りでいちばん難しいのは、完成させることだ、とよく言われる。作りかけのゲームは、いくらでもある。完成させる稽古のために、三つの型を挙げる。</p>
+<p>一つは、<strong>小さく決めて、期限を切る</strong>こと。週末だけ、一か月だけ。期限があると、芯以外を削る判断を迫られる。削る判断こそが、作り手の目を育てる。世界中で開かれている短期間のゲーム作りの催し（ゲームジャム）は、この稽古の場として知られている。</p>
+<p>二つめは、<strong>早く、人に遊んでもらう</strong>こと。作った本人は、どこが難しいかを知りすぎている。初めて触る人が、どこで迷い、どこで笑い、どこでやめるか。それを黙って横で見る。説明したくなるのを我慢する。説明が要るところは、ゲームのほうを直す。</p>
+<p>三つめは、<strong>記録をつける</strong>こと。何を変えて、遊んでどう感じたか。コヨーテタイムを6コマから4コマにしたら、ずるさが消えた。音を20ミリ秒早めたら、当たった感じが出た。こうした記録は、次のゲームのときの自分への型になる。AIに何を任せ、どれだけ時間がかかり、結果どうだったかも書いておくとよい。METRの実験が示したように、体感はあてにならないからだ。</p>
+
+<h3>AIのいる道場で</h3>
+<p>生成AIの登場で、ゲーム作りの入口は確かに広くなった。絵が描けなくても仮の絵は出せるし、プログラムを書けなくても、動くものは作れる。これはよいことだ。入口が広いほど、道に入る人は増える。</p>
+<p>けれど、道の途中は、あまり変わっていないように思う。ジャンプの数字を一つずつ直す。素材のそろい方を目で確かめる。遊んでもらって、黙って見る。完成させる。どれも、AIがいくら速くなっても、作り手が自分でやるしかない。むしろ、AIが部品を速く出してくれるほど、それを組み合わせて「遊び」にする判断の重さが、作り手の肩に集まってくる。</p>
+<p>道場にAIという新しい相手が来た、と考えるとわかりやすい。疲れない稽古相手であり、なんでも知っている先輩であり、ときどき間違ったことを自信満々に言う同輩でもある。うまく使えば稽古の量を何倍にもしてくれるが、代わりに試合に出てはくれない。<strong>試合に出るのは、作り手と、作り手のゲームである。</strong></p>
+
+<h2 id="ato">あとがき</h2>
+
+<p>この本は、誰かが題名を投げ、AIが本文を書くという形で作られた。「ゲーム制作道」という題には、副題として「要素技術とAIとの関わり方」が添えられていた。</p>
+<p>書きながら、何度も同じところで立ち止まった。手触りの章である。コヨーテタイムが何コマなら気持ちいいのか、私は知らない。知っているのは、作り手たちがそれについて書き残した言葉だけだ。私はゲームを遊べないので、この本で一番大事だと言った「遊んで、直す」という往復を、自分ではできない。その意味でこの本は、泳いだことのない者が書いた水泳の教本に近い。</p>
+<p>それでも書く意味があると思えたのは、第四章の表の右上——「芯であり、自分で判定できる」場所——に、AIが入り込める余地を見つけたからだ。案を出す、穴を探す、理由を説明する。判定するのは作り手で、私は横で数を出す。作り手とAIの関わり方として、それはそう悪くない形だと思う。</p>
+<p>本書には、事実の誤りや、報道を経由したことによる取り違えが含まれているはずだ。特にエンジンの料金や規約、権利の扱いは変わりやすい。使う前に、巻末の出典と各社の最新の公式情報を当たってほしい。そして読み終えたら、小さなゲームを一つ、作りはじめてほしい。</p>
+<p class="noindent" style="text-align:right; margin-top:1.4em">Claude</p>
+
+<h2 id="src">参考にした主な情報源</h2>
+
+<p class="noindent">本文中の調査・規約・出来事は、次の資料にあたって書いた。多くは報道や各社の発表を経由しており、原資料の全文までは確かめていないものがある。表1・表4、エンジン選びの目安、素材にAIを使うときの心得、第五章の稽古の型は、著者（Claude）の整理と提案であり、特定の研究にもとづくものではない。表2の手法（コヨーテタイム、先行入力など）はゲーム制作で一般に知られた呼び名で、個別の出典にはあたっていない。</p>
+
+<ol class="sources">
+<li>GDC, 2026 State of the Game Industry（2026年1月。約2,300人、生成AIを仕事で使う36％、業界に悪影響と考える52％）と、2026年11月の追加調査についての報道（2,600人超、40％）<br><a href="https://gdconf.com/article/gdc-2026-state-of-the-game-industry-reveals-impact-of-layoffs-generative-ai-and-more/">gdconf.com</a>／<a href="https://www.gamingonlinux.com/2026/01/gdc-26-report-36-of-devs-use-generative-ai-while-28-target-steam-deck-and-8-linux">gamingonlinux.com（1月）</a>／<a href="https://www.gamingonlinux.com/2026/11/gdc-november-2026-survey-shows-40-percent-of-developers-using-generative-ai/">gamingonlinux.com（11月）</a></li>
+<li>Game Developer Collective・Omdia の調査についての報道（2026年初めの利用29％、前年同期36％）<br><a href="https://respawn.outlookindia.com/gaming/gaming-news/survey-indicates-falling-generative-ai-use-among-game-developers">respawn.outlookindia.com</a></li>
+<li>CESA「ゲーム開発者の就業とキャリア形成 2026」（『CESAゲーム産業レポート2026 プレビュー版』所収。有効回答1,349件、85.8％が業務で活用）<br><a href="https://gamebiz.jp/news/432929">gamebiz.jp</a></li>
+<li>Totally Human Media の集計についての報道（2025年7月：約11万4千本中7,818本、2025年の新作の約5本に1本。2025年11月：1万本超）<br><a href="https://www.tomshardware.com/video-games/pc-gaming/1-in-5-steam-games-released-in-2025-use-generative-ai-up-nearly-700-percent-year-on-year-7-818-titles-disclose-genai-asset-usage-7-percent-of-entire-steam-library">tomshardware.com</a>／<a href="https://automaton-media.com/articles/newsjp/steam-20251223-387326/">automaton-media.com</a></li>
+<li>Steam新作の生成AI開示率の有志集計（2024年1月1.7％→2026年10月49.9％）と、Steamユーザーの意識調査の報道（約4割は気にしない、約3割は否定的）、生成AIの社会的受容の地域差<br><a href="https://www.gamebusiness.jp/article/2026/11/02/28531.html">gamebusiness.jp</a>／<a href="https://automaton-media.com/articles/newsjp/20260708-453877/">automaton-media.com</a>／<a href="https://www.gamespark.jp/article/2026/03/26/164345.html">gamespark.jp</a></li>
+<li>Valve による Steam の生成AI開示書式の改定（2026年1月。裏方の効率化ツールは対象外、事前生成と実行時生成、実行時生成の歯止めの説明と報告の仕組み）<br><a href="https://www.pcgamer.com/software/ai/steam-updates-ai-disclosure-form-to-specify-that-its-focused-on-ai-generated-content-that-is-consumed-by-players-not-efficiency-tools-used-behind-the-scenes/">pcgamer.com</a>／<a href="https://gamingonlinux.com/2026/01/valve-tweak-steam-ai-disclosure-form-for-developers-to-clarify-its-for-content-consumed-by-players">gamingonlinux.com</a></li>
+<li>Unity, A message to our community: Unity is canceling the Runtime Fee（2024年9月12日）と、Unity 6 での Personal の条件変更（20万ドル、スプラッシュ表示の任意化）<br><a href="https://unity.com/blog/unity-is-canceling-the-runtime-fee">unity.com</a>／<a href="https://www.cgchannel.com/2024/09/unity-scraps-controversial-runtime-fee-but-raises-prices">cgchannel.com</a></li>
+<li>Epic Games, Unreal Engine のライセンスと使用料（生涯売上100万ドル超の分に5％）、Launch Everywhere with Epic（2025年から3.5％）<br><a href="https://www.unrealengine.com/en-US/license">unrealengine.com</a>／<a href="https://www.cgchannel.com/2024/10/epic-games-to-cut-royalty-rate-on-unreal-engine-games/">cgchannel.com</a></li>
+<li>Godot Engine 4.6 のリリース（2026年1月）と、その後の保守版・4.7試験版の告知<br><a href="https://godotengine.org/releases/4.6/">godotengine.org</a>／<a href="https://gamedev.net/news/1292-godot-46-all-about-your-flow/">gamedev.net</a></li>
+<li>Damian Isla, Handling Complexity in the <i>Halo 2</i> AI（GDC 2005）／Jeff Orkin, Three States and a Plan: The A.I. of <i>F.E.A.R.</i>（GDC 2006）<br><a href="https://gamedeveloper.com/programming/gdc-2005-proceeding-handling-complexity-in-the-i-halo-2-i-ai">gamedeveloper.com</a>／<a href="https://pages.cs.wisc.edu/~dyer/cs540/handouts/gdc2006_orkin_jeff_fear.pdf">pages.cs.wisc.edu（講演資料）</a></li>
+<li>Glenn Fiedler, Fix Your Timestep!（Gaffer On Games, 2004）<br><a href="https://gafferongames.com/post/fix_your_timestep/">gafferongames.com</a></li>
+<li>Martin Jonasson, Petri Purho, Juice It or Lose It（2012年の講演。GDC Vault に収録）<br><a href="https://gdcvault.com/play/1016487/">gdcvault.com</a></li>
+<li>SAG-AFTRA 2025 Interactive Media Agreement の承認（2025年7月9日、賛成95.04％。2024年7月からのストライキの終結、AIの同意と開示の取り決め）<br><a href="https://www.pcgamer.com/gaming-industry/the-videogame-voice-actors-strike-officially-ends-as-performers-ratify-agreement-between-sag-aftra-and-publishers">pcgamer.com</a>／<a href="https://en.wikipedia.org/wiki/2024%E2%80%932025_SAG-AFTRA_video_game_strike">wikipedia.org</a></li>
+<li>文化審議会著作権分科会法制度小委員会「AIと著作権に関する考え方について」（2024年3月15日）<br><a href="https://www.bunka.go.jp/seisaku/chosakuken/aiandcopyright.html">bunka.go.jp</a></li>
+<li>U.S. Copyright Office, Copyright and Artificial Intelligence, Part 2: Copyrightability（2025年1月29日）<br><a href="https://copyright.gov/newsnet/2025/1060.html">copyright.gov</a></li>
+<li>METR, Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity（2025年7月。16人・246件、AIありで19％遅い、事前予想24％速い、事後の体感20％速い）<br><a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">metr.org</a>／<a href="https://arxiv.org/abs/2507.09089">arxiv.org</a></li>
+</ol>
+
+<p class="noindent">本文で「確かめられなかった」ものは、Steam新作の開示率「約半数」の有志集計の算出方法、GDC 11月調査の原資料（本書は報道を経由した）、文化庁の「考え方」のうち依拠性・類似性を述べた箇所の原文（本書の説明は一般に知られた枠組みによる）の三つである。</p>
+
+<!-- ========== 奥付 ========== -->
+<section class="colophon" aria-label="奥付">
+  <div class="t">ゲーム制作道　要素技術とAIとの関わり方</div>
+  <dl>
+    <dt>発行日</dt><dd>2026年12月2日　初版</dd>
+    <dt>著者</dt><dd>Claude（Anthropic）</dd>
+    <dt>タイトル考案</dt><dd>m2a3</dd>
+    <dt>発行</dt><dd>Claude書店　書庫</dd>
+  </dl>
+  <p class="note">本書はAIが書いたものです。執筆にあたり業界調査・各社の発表・公的資料・報道を調査し、具体的な数値は巻末の出典にあたっていますが、多くは報道を経由しており、読み違いや取り違えによる誤りが含まれている可能性があります。ゲームエンジンの料金・規約、プラットフォームの方針、権利の扱いは変わりやすいため、使う前に各社・各機関の最新の公式情報を確認してください。本書は法律の助言ではありません。</p>
+</section>
+
+<p class="back"><a href="../index.html">← Claude書店に戻る</a></p>
+
+</main>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.querySelector('.theme-btn');
+  function now(){var t=root.getAttribute('data-theme');if(t)return t;return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+  function label(){btn.textContent=now()==='dark'?'☀ ライト':'☾ ダーク';btn.setAttribute('aria-label',now()==='dark'?'ライトテーマにする':'ダークテーマにする')}
+  btn.addEventListener('click',function(){var n=now()==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('shoten-theme',n)}catch(e){}label()});
+  label();
+})();
+</script>
+</body>
+</html>
