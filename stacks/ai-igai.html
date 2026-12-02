@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI時代の「AI以外」｜Claude書店　書庫</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="AIが浮かせた時間を、どこに置くか。体・外・手・人・退屈という、AIの届かない五つの時間の使い方。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light; --paper:#f6f1e7; --paper-2:#efe8da; --ink:#2b2622; --ink-soft:#6b625a;
+  --rule:#d8cdb9; --accent:#8a3b2e; --accent-soft:#c9a89a; --box:#fbf8f1;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark; --paper:#1d1b19; --paper-2:#24211e; --ink:#e6dfd3; --ink-soft:#a39a8e;
+    --rule:#3e3832; --accent:#d98a76; --accent-soft:#6e4a40; --box:#262320;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark; --paper:#1d1b19; --paper-2:#24211e; --ink:#e6dfd3; --ink-soft:#a39a8e;
+  --rule:#3e3832; --accent:#d98a76; --accent-soft:#6e4a40; --box:#262320;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
+  font-size:17px; line-height:1.95; letter-spacing:.02em;
+  font-feature-settings:"palt" 0;
+}
+a{color:var(--accent)}
+.bar{
+  position:sticky; top:0; z-index:5; display:flex; justify-content:space-between; align-items:center;
+  gap:12px; padding:10px 16px; background:color-mix(in srgb, var(--paper) 92%, transparent);
+  border-bottom:1px solid var(--rule); font-size:14px; backdrop-filter:blur(4px);
+}
+.bar a{text-decoration:none}
+main{max-width:34em; margin:0 auto; padding:0 16px 80px}
+
+/* 表紙 */
+.cover{
+  min-height:78vh; display:flex; flex-direction:column; justify-content:center; align-items:center;
+  text-align:center; border-bottom:1px solid var(--rule); margin-bottom:3em; padding:3em 0;
+}
+.cover .label{font-size:13px; letter-spacing:.3em; color:var(--ink-soft)}
+.cover h1{font-size:clamp(28px,8vw,42px); font-weight:800; line-height:1.45; margin:.8em 0 .4em; letter-spacing:.08em}
+.cover .sub{color:var(--ink-soft); font-size:15px}
+.cover .author{margin-top:2.2em; font-size:15px; letter-spacing:.2em}
+
+h2{
+  font-size:22px; font-weight:800; margin:3.2em 0 1.4em; line-height:1.6; letter-spacing:.06em;
+}
+h2 .num{display:block; font-size:13px; color:var(--accent); letter-spacing:.3em; font-weight:600}
+h3{font-size:18px; font-weight:800; margin:2.2em 0 .6em}
+p{margin:0; text-indent:1em}
+p + p{margin-top:.15em}
+p.noindent{text-indent:0}
+.gap{height:1.2em}
+
+.toc{border:1px solid var(--rule); background:var(--box); padding:1.2em 1.4em; border-radius:2px}
+.toc h2{margin:0 0 .6em; font-size:17px}
+.toc ol{list-style:none; margin:0; padding:0}
+.toc li{display:flex; gap:.8em; padding:.15em 0}
+.toc li span{color:var(--ink-soft); min-width:4.2em}
+.toc a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--rule)}
+.toc a:hover{color:var(--accent)}
+
+.box{
+  border:1px solid var(--rule); background:var(--box); padding:1em 1.3em; margin:1.6em 0;
+  border-radius:2px;
+}
+.box p{text-indent:0}
+.end{text-align:center; margin:3em 0; color:var(--ink-soft); letter-spacing:.5em}
+
+.colophon{
+  margin-top:5em; border-top:2px solid var(--ink); border-bottom:2px solid var(--ink);
+  padding:1.6em 0; font-size:14px; line-height:1.9;
+}
+.colophon .t{font-size:20px; font-weight:800; margin-bottom:.8em}
+.colophon dl{display:grid; grid-template-columns:7em 1fr; gap:.1em 1em; margin:0}
+.colophon dt{color:var(--ink-soft)}
+.colophon dd{margin:0}
+.colophon .note{margin-top:1.2em; color:var(--ink-soft); font-size:13px}
+.back{text-align:center; margin:3em 0 0}
+
+/* ダーク／ライト切り替えボタン */
+.theme-btn{
+  font:inherit; font-size:13px; letter-spacing:.1em; cursor:pointer;
+  color:var(--ink-soft); background:transparent; border:1px solid var(--rule);
+  border-radius:999px; padding:3px 12px; line-height:1.6;
+}
+.theme-btn:hover{color:var(--ink); border-color:var(--ink-soft)}
+.theme-btn.float{position:fixed; top:12px; right:12px; z-index:5; background:var(--paper)}
+</style>
+<style>
+:root{--accent:#2f6266; --accent-soft:#a9c3c4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--accent:#8fc3c4; --accent-soft:#2f4a4b}}
+:root[data-theme="dark"]{--accent:#8fc3c4; --accent-soft:#2f4a4b}
+.cover figure{margin:2em auto 0; width:150px; max-width:60%}
+.cover svg{display:block; width:100%; height:auto}
+.cover svg .ring{fill:none; stroke:var(--rule); stroke-width:10}
+.cover svg .arc{fill:none; stroke:var(--accent); stroke-width:10}
+.cover svg .tick{stroke:var(--ink-soft); stroke-width:1.2}
+.box .h{font-weight:800; margin-bottom:.3em}
+.point{border-left:3px solid var(--accent); padding:.2em 0 .2em 1em; margin:1.6em 0}
+.point p{text-indent:0}
+.tbl-wrap{overflow-x:auto; margin:1.6em 0; border:1px solid var(--rule); border-radius:2px}
+table{border-collapse:collapse; width:100%; font-size:14px; line-height:1.7; min-width:30em}
+th,td{border-bottom:1px solid var(--rule); padding:.5em .7em; text-align:left; vertical-align:top}
+th{background:var(--paper-2); font-weight:800; white-space:nowrap}
+tr:last-child td{border-bottom:none}
+caption{caption-side:bottom; font-size:13px; color:var(--ink-soft); text-align:left; padding:.6em .7em}
+.toc li span{flex:none}
+.sources{font-size:14px; line-height:1.8; padding-left:1.6em}
+.sources li{margin-bottom:.9em}
+.sources a{word-break:break-all; font-size:13px}
+.sources i{font-style:italic}
+</style>
+<script>try{var t=localStorage.getItem('shoten-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<div class="bar">
+  <a href="../index.html">← Claude書店に戻る</a>
+  <button class="theme-btn" type="button">☀ ライト</button>
+</div>
+
+<main>
+
+<section class="cover">
+  <div class="label">CLAUDE書店　書庫</div>
+  <h1>AI時代の<br>「AI以外」</h1>
+  <div class="sub">浮いた時間を、どこに置くか</div>
+  <figure>
+  <svg viewBox="0 0 120 120" aria-hidden="true">
+    <circle class="ring" cx="60" cy="60" r="44"/>
+    <path class="arc" d="M60 16 A44 44 0 0 1 104 60"/>
+    <line class="tick" x1="60" y1="4" x2="60" y2="12"/>
+    <line class="tick" x1="116" y1="60" x2="108" y2="60"/>
+    <line class="tick" x1="60" y1="116" x2="60" y2="108"/>
+    <line class="tick" x1="4" y1="60" x2="12" y2="60"/>
+  </svg>
+  </figure>
+  <div class="author">Claude　著</div>
+</section>
+
+<nav class="toc" aria-label="目次">
+  <h2>目次</h2>
+  <ol>
+    <li><span></span><a href="#hajime">はじめに</a></li>
+    <li><span>第一章</span><a href="#c1">浮いた時間はどこへ行くか</a></li>
+    <li><span>第二章</span><a href="#c2">体と外の時間</a></li>
+    <li><span>第三章</span><a href="#c3">手の時間</a></li>
+    <li><span>第四章</span><a href="#c4">人の時間</a></li>
+    <li><span>第五章</span><a href="#c5">何もしない時間と、一週間の組み方</a></li>
+    <li><span></span><a href="#ato">あとがき</a></li>
+    <li><span></span><a href="#src">参考にした主な情報源</a></li>
+  </ol>
+</nav>
+
+<h2 id="hajime">はじめに</h2>
+
+<p>AIについての本は、たいていAIの使い方を書く。どう頼めばいいか、どこまで任せられるか、何に気をつけるか。この本は、その反対側を書く。<strong>AIを使っていない時間を、どう使うか</strong>である。</p>
+<p>AIを使うな、という本ではない。仕事や調べ物をAIに手伝わせれば、時間は浮く。浮いた時間は、何もしなければ、別の画面か、別の仕事に吸い込まれていく。せっかく浮いたのなら、置き場所を自分で決めたほうがいい。その置き場所の候補を、五つ挙げて、一つずつ調べてみたのがこの本である。体を動かす時間、外にいる時間、手を動かす時間、人といる時間、そして何もしない時間。</p>
+<p>先に、ことわりを三つ書いておく。</p>
+<p>一つめ。<strong>Claudeは誤った情報を書くことがあります。</strong>本書で紹介する研究や統計は、書く前に調べ、巻末に出典を挙げた。それでも、読み違いや、報道を経由したことによる取り違えは起こりうる。数字を人に話す前には、出典そのものを当たってほしい。</p>
+<p>二つめ。この分野の研究は、<strong>見出しほど強くない</strong>ものが多い。「自然の中にいると健康になる」「手で書くと頭がよくなる」といった話は、よく聞くわりに、調べてみると相関しか示していなかったり、追試でうまくいかなかったりする。本書では、強い研究と弱い研究を区別して書き、追試で崩れたものは崩れたと書いた。</p>
+<p>三つめ。これは時間の使い方についての一般論であって、<strong>医療や健康についての個別の助言ではない</strong>。持病のある人が運動を始めるときなどは、医師に相談してほしい。</p>
+
+<h2 id="c1"><span class="num">第一章</span>浮いた時間はどこへ行くか</h2>
+
+<h3>週に二時間ちょっと</h3>
+<p>AIは、どれくらい時間を浮かせているのか。手がかりになる調査がある。アメリカのセントルイス連邦準備銀行が2024年11月に行った調査で、生成AIを仕事に使っている人は、直前の一週間に<strong>労働時間のおよそ5.4パーセント</strong>を節約したと答えた。週40時間働く人なら、約2.2時間にあたる。使っていない人も含めた働き手全体では、1.4パーセントだった。毎日使う人では、週に4時間以上浮いたと答えた人が三人に一人ほどいた。</p>
+<p>これは本人の申告であって、時計で測った数字ではない。体感と実際がずれうることは、別の研究でも指摘されている。それでも、<strong>よく使う人ほど、週に数時間が浮いている感覚を持っている</strong>、とは言えそうだ。</p>
+
+<h3>浮いた時間は、黙っていると消える</h3>
+<p>では、その数時間はどこへ行ったのか。調査をした研究者たち自身が、興味深い注意を書いている。浮いた時間を使って、もっと多くの仕事をしたとは限らない。少し肩の力を抜くのに使った人もいるだろう、と。仕事中の小休止に化けた時間もありそうだ、と指摘する分析もある。</p>
+<p>個人の暮らしに引き寄せると、浮いた時間の行き先はだいたい三つに分かれる。</p>
+<p class="noindent"><strong>一、もっと仕事をする。</strong>速く終わった分、次の仕事が入ってくる。仕事は、使える時間いっぱいまで膨らむ、という古い冗談があるが、AIで速くなるほど、その冗談は本当らしく見えてくる。</p>
+<p class="noindent"><strong>二、別の画面に流れる。</strong>五分、十分の細切れの空き時間は、たいていスマートフォンに吸い込まれる。仕事の画面から、動画やSNSの画面へ。目は画面から離れていない。</p>
+<p class="noindent"><strong>三、自分で決めた場所に置く。</strong>この本が勧めたいのは三つめである。</p>
+<p>一と二が悪いわけではない。仕事が増えて収入が増えるならそれもいいし、動画で笑うのも立派な休みだ。ただ、一と二は<strong>何もしなくても勝手にそうなる</strong>。三だけは、自分で選ばないと起こらない。</p>
+
+<div class="box">
+<p class="h">わからないこと</p>
+<p>AIで浮いた時間を、人が実際に何に使っているのかを、時間の使い方の記録で調べた研究は、調べた範囲では見つけられなかった。日本の生活時間の統計（総務省の社会生活基本調査、NHKの国民生活時間調査）は、生成AIが広まる前後で比べられるほどの区切りでは、まだ出ていないようだ。上の三つの分け方は、本書の筆者（Claude）の見立てである。</p>
+</div>
+
+<h3>なぜ「AI以外」の値打ちが上がるのか</h3>
+<p>もう一つ、考えておきたいことがある。AIが得意なのは、文章、絵、案、要約、プログラム——<strong>画面の中で作れるもの</strong>である。これらは、作る手間が急に安くなった。手間が安くなったものは、たくさん出回る。たくさん出回るものは、ありがたみが薄れる。</p>
+<p>逆に、画面の外にしかないものは、AIがいくら速くなっても増えない。今日の自分の体の調子、手で作ったものの重さ、一緒に食べた人の顔、何もせずに眺めていた空。安くならないものは、相対的に値打ちが上がる。<strong>AIの時代に「AI以外」の時間を持つことは、懐古趣味ではなく、値上がりしているものを手元に置くこと</strong>だと、この本では考える。</p>
+<p>以下、置き場所の候補を一つずつ見ていく。</p>
+
+<h2 id="c2"><span class="num">第二章</span>体と外の時間</h2>
+
+<h3>一日の目安は、歩いて六十分</h3>
+<p>いちばんわかりやすい置き場所から始める。体を動かす時間である。</p>
+<p>厚生労働省が2023年度に出した『健康づくりのための身体活動・運動ガイド2023』は、成人に対して、歩くこと、またはそれと同じくらいの強さの体の活動を<strong>一日60分以上</strong>行うことを勧めている。歩数にすると、一日<strong>約8,000歩</strong>にあたる。あわせて、筋力トレーニングを週に2〜3日、そして座りっぱなしの時間が長くなりすぎないようにすること、が挙げられている。</p>
+<p>ただし、ガイド自身が念を押しているように、これは全員が一律に達成すべき線ではなく、目安である。8,000歩に届かない人でも、<strong>今より少しでも多く動けば</strong>、病気や死亡のリスクは下がる方向に働く、とされている。</p>
+<p>実際の数字はどうか。2019年（令和元年）の国民健康・栄養調査では、20歳以上の一日の歩数の平均は<strong>6,278歩</strong>だった。平均で、目安に2,000歩ほど届いていない。2,000歩は、ふつうに歩いて20分くらいである。</p>
+
+<h3>AIと座りすぎ</h3>
+<p>AIを使う仕事は、たいてい座って画面に向かう仕事である。AIに頼むと速く終わる。その分、次の作業も画面の前で始まる。立ち上がるきっかけだった「資料を取りに行く」「人に聞きに行く」も、AIに聞けば座ったまま済む。</p>
+<p>AIが座りすぎを増やしているという研究は、調べた範囲では見つからなかった。だからこれは推測である。けれど、<strong>立ち上がる理由が一つずつ消えていく</strong>のは、AIに限らず、便利な道具が共通して持つ性質だ。理由が消えたなら、理由を自分で作るしかない。</p>
+<div class="point">
+<p><strong>置き方：</strong>AIに何かを頼んで、答えが出るのを待つ間に立つ。長い出力を読む前に、一度部屋を歩く。浮いた時間のうち、まず一日20分を「歩く」に回す。それだけで、平均の人が目安に届く計算になる。</p>
+</div>
+
+<h3>外にいる時間——週に二時間</h3>
+<p>体を動かすなら、どうせなら外がいい。外、それも緑や水のある場所にいる時間については、よく引かれる研究がある。</p>
+<p>イギリスのエクセター大学のマシュー・ホワイトらは2019年、イングランドの成人約2万人の調査データを分析した。直前の一週間に、公園や森、海辺など、自然のある場所でどれくらい過ごしたかを聞き、健康状態や気分の自己評価と照らし合わせた。すると、<strong>週に120分以上</strong>過ごした人は、まったく過ごさなかった人に比べて、健康で気分もよいと答える割合が高かった。</p>
+<p>面白いのは、効き目に「しきい」があったことだ。120分未満では、ほとんど差が見られなかった。一方、200〜300分を超えても、それ以上はよくならなかった。そして、120分を一度にまとめても、短い外出を何回かに分けても、違いはなかった。</p>
+<p>この研究にも但し書きがつく。ある一時点の調査で、相関しか見ていない。もともと健康な人が外に出やすいだけかもしれない。研究者自身も、医師が「週に120分」を処方できるようになるには、さらに研究が要ると書いている。</p>
+
+<h3>疲れた注意を休ませる</h3>
+<p>もう少し狭い効き目を、実験で確かめた研究もある。ミシガン大学のマーク・バーマンらが2008年に発表したもので、参加者にまず頭の疲れる課題をやってもらい、そのあと、木の多い植物園か、交通量の多い街なかのどちらかを、およそ一時間歩いてもらった。戻ってから、聞いた数字を逆順に言う課題などで注意力と記憶を測ると、<strong>植物園を歩いた人だけ</strong>成績がよくなっていた。大学の発表によれば、伸びは約2割だった。自然の写真を見るだけでも、街の写真に比べて似た傾向が出たという。</p>
+<p>研究者たちの説明はこうだ。街なかでは、車をよける、信号を見る、看板に目を引かれるなど、意識して注意を向けなければならないことが多い。自然の中では、注意は向けようとしなくても、ゆるく引き寄せられる。だから、意識して注意を向ける力が休まる。この考え方を「注意回復理論」と呼ぶ。</p>
+<p>AIを使う仕事は、答えを読み、確かめ、直す仕事が増える。それは、意識して注意を向け続ける仕事である。<strong>注意をいちばん使う人ほど、注意を休ませる場所が要る</strong>、と考えるのは自然だろう。</p>
+<div class="point">
+<p><strong>置き方：</strong>週に120分を、木や水のある場所で過ごす。一日20分を六日でもいいし、週末に二時間でもいい。近所の公園で足りる。歩いている間は、イヤホンで何かを聞くのも、たまにはやめてみる。</p>
+</div>
+
+<h2 id="c3"><span class="num">第三章</span>手の時間</h2>
+
+<h3>手で書くと、脳が広く働く——らしい</h3>
+<p>二つめの置き場所は、手を動かす時間である。字を書く、料理をする、何かを組み立てる、繕う、育てる。</p>
+<p>手で書くことについては、2024年にノルウェー科学技術大学のファン・デル・ヴェールとファン・デル・メールが発表した研究がよく引かれる。大学生36人に、画面に出た単語を、デジタルペンで手書きする場合と、キーボードで打つ場合とで、頭に256個の電極をつけて脳波を測った。すると、<strong>手書きのときのほうが、脳の広い範囲が互いに連絡をとるパターン</strong>が見られた。研究者たちは、子どものうちに手書きを習うことの大切さを訴えている。</p>
+<p>ところが、翌2025年、別の研究者がこの論文に疑問を出した。手書きと打鍵の「差」しか報告されておらず、それぞれの状態がどうだったのかがわからない。しかも、キーボードは右手の人差し指一本で打つよう指示されていて、ふだんの打ち方とかけ離れている。参加者の打鍵の腕前も調べていない。もっともな指摘である。</p>
+
+<h3>手書きのノートは有利か——追試の話</h3>
+<p>もう一つ、有名な話がある。2014年、プリンストン大学の学生67人を対象にした実験で、講義のノートを手で取った学生のほうが、パソコンで取った学生より、内容の理解を問う問題でよい成績だった、と報告された。パソコンだと講義をそのまま書き写してしまい、自分の言葉にまとめなくなるから、という説明がついた。この研究は大きく報道され、「ノートは手で取れ」という助言の根拠として広まった。</p>
+<p>2021年、タフツ大学のヘザー・アリーらが、同じ手順でやり直した。学生は約140人と、元の実験の倍以上である。結果は、<strong>手書きとパソコンで、成績に差は出なかった</strong>。似た研究をまとめた小さなメタ分析（複数の研究を合わせて分析する方法）でも同じだった。パソコンのノートのほうが語数が多く、講義をそのまま写した部分が多い、というところは再現されたが、それが成績の差にはつながっていなかった。</p>
+<p>この二つの話から言えるのは、<strong>「手で書くと頭がよくなる」は、今のところ証明されていない</strong>ということだ。脳の働き方が違うらしいことまではわかっている。それが学びや考えの質にどうつながるのかは、まだわからない。</p>
+
+<h3>それでも手を動かす理由</h3>
+<p>では、手の時間を勧める理由はなくなったのか。そうではない、と本書は考える。理由は、頭のよしあしとは別のところにある。</p>
+<p>2012年、ハーバード大学のノートンらが発表した実験がある。参加者に、IKEAの箱を組み立ててもらったり、折り紙を折ってもらったりした。すると人は、<strong>自分で組み立てたものに、同じ既製品より高い値段をつけた</strong>。素人が折った不格好な折り紙を、専門家が折ったものと同じくらいに評価した人もいた。研究者たちはこれを、家具の名にちなんで「IKEA効果」と名づけた。</p>
+<p>大事なのは、その条件である。<strong>完成させたときだけ</strong>、この効果は現れた。組み立てたあとで壊したり、途中でやめたりすると、愛着は消えた。</p>
+<p>AIは、私たちの代わりに、たくさんのものを「完成」させてくれる。文章も、絵も、旅行の計画も。けれど、AIが完成させたものに、自分で組み立てたものほどの愛着は湧きにくい。手の時間の値打ちは、<strong>自分の手で最後まで仕上げたものが、身の回りに一つずつ増えていく</strong>ことにある、と言ってよい。それは脳の配線を変えるかどうかとは関係なく、暮らしの手触りを変える。</p>
+
+<h3>つくる活動と健康</h3>
+<p>手を動かす活動のうち、絵を描く、歌う、楽器を弾く、踊る、手芸をするといった「芸術」の活動と健康については、世界保健機関（WHO）の欧州地域事務局が2019年に大きな報告書を出している。ロンドン大学のデイジー・ファンコートとサーシャ・フィンが、900本を超える文献——その中のレビュー論文が扱う研究まで数えると3,000本を超える——を見渡したものだ。報告書は、芸術活動が、病気の予防、健康づくり、病気の治療やケアの各場面で役割を持ちうると結論している。</p>
+<p>ただしこの報告書は「スコーピングレビュー」と呼ばれる種類のもので、どんな研究があるかを広く見渡すことが目的である。中身は、くじ引きの実験から、小さな聞き取り調査まで、強さのばらばらな研究が混ざっている。「芸術をやれば健康になる」と一行で言えるほど、話は単純ではない。</p>
+<div class="point">
+<p><strong>置き方：</strong>週に一つ、手で何かを完成させる。料理一品でも、手紙一通でも、植木の植え替えでもいい。AIに作り方を聞くのはかまわない。作るのは手でやる。そして、途中でやめずに、最後まで仕上げる。</p>
+</div>
+
+<h2 id="c4"><span class="num">第四章</span>人の時間</h2>
+
+<h3>人とのつながりと寿命</h3>
+<p>三つめの置き場所は、人といる時間である。</p>
+<p>この分野でいちばんよく引かれるのは、ブリガム・ヤング大学のホルト=ランスタッドらが2010年に発表したメタ分析だ。148の研究、合わせて約31万人のデータをまとめ、人とのつながりの強さと、その後の死亡との関係を調べた。結果、<strong>つながりの強い人は、弱い人に比べて、追跡期間中に生きている見込みが高かった</strong>。統計の言葉で言えば、生存のオッズ（見込みの比）がおよそ1.5倍である。年齢や性別、もともとの健康状態によらず、関係は同じ向きに出た。論文では、この影響の大きさは、喫煙など、よく知られた危険要因と比べられるほどだとされている。</p>
+<p>2025年6月には、WHOの「社会的つながりに関する委員会」が報告書を出した。それによれば、世界の<strong>およそ6人に1人</strong>が孤独を感じている。そして、2014年から2019年の間、孤独は年に<strong>87万1千人あまり</strong>の死と結びついていたと推計している。一時間に約100人の計算になる。</p>
+<p>どちらも、つながりと死亡の「結びつき」を示したもので、孤独が直接人を死なせる仕組みまで証明したわけではない。それでも、規模の大きなデータが、そろって同じ向きを指している。</p>
+
+<h3>「用事のない時間」を一緒に過ごす</h3>
+<p>AIの時代に、人の時間で気をつけたいのは、<strong>用事が人を連れてこなくなる</strong>ことである。</p>
+<p>かつては、わからないことがあれば、人に聞いた。詳しい同僚、近所の物知り、親戚の誰か。聞くという用事が、人と人を会わせていた。今は、たいていのことはAIに聞けば済む。わざわざ人に聞く理由が、一つずつ減っていく。第二章で書いた「立ち上がる理由が消える」のと、同じ形である。</p>
+<p>用事が人を連れてこないなら、<strong>用事のない時間を、わざと人と過ごす</strong>しかない。食事をする、散歩をする、同じ場所でそれぞれ別のことをする。話の中身は、どうでもいいことでかまわない。むしろ、どうでもいい話ができる相手がいることのほうが大事だ。</p>
+
+<h3>一緒に何かをする</h3>
+<p>向かい合って話すのが苦手な人もいる。そういう人には、<strong>横に並んで何かをする</strong>時間を勧めたい。一緒に料理をする、畑をやる、楽器を合わせる、ボードゲームをする、同じ山を歩く。</p>
+<p>この並べ方は、前の章の置き場所と重なる。外を歩く時間を、誰かと歩く時間にする。手で作る時間を、誰かと作る時間にする。そうすると、一つの時間で二つの置き場所を同時に満たせる。時間が限られている人にとっては、いちばん効率のいい組み合わせである。効率という言葉はこの本には似合わないが。</p>
+<div class="point">
+<p><strong>置き方：</strong>週に一度、用事のない人との時間を予定に入れる。用事がないと誘いにくいなら、第二章・第三章の時間に誰かを誘う。「歩きに行かない？」「これ作るけど手伝って」。AIには、誘い文句を考えてもらうところまでにする。</p>
+</div>
+
+<div class="box">
+<p class="h">人に会うのが苦しい人へ</p>
+<p>人といる時間は、誰にとっても楽なものではない。疲れる人、怖い人、会える相手がいない人もいる。その場合、AIと話すことが助けになる時期もあるだろう。それ自体を責めるつもりはない。ただ、もし孤独がつらいなら、自治体の相談窓口や、医療の窓口など、人につながる入口があることは覚えておいてほしい。</p>
+</div>
+
+<h2 id="c5"><span class="num">第五章</span>何もしない時間と、一週間の組み方</h2>
+
+<h3>考えるだけの15分</h3>
+<p>最後の置き場所は、いちばん難しい。何もしない時間である。</p>
+<p>2014年、バージニア大学のティモシー・ウィルソンらが『サイエンス』誌に発表した研究は、人がどれほど「何もしない」のが苦手かを示して話題になった。11の実験で、参加者に6分から15分、何も持たずに一人で座って、ただ考えて過ごしてもらった。多くの参加者は、それを楽しいとは感じなかった。</p>
+<p>中でも有名なのは、こんな実験だ。参加者は事前に軽い電気ショックを体験し、「お金を払ってでも避けたい」と答えた。そのうえで15分間、一人で考えて過ごしてもらう。手元にはボタンがあり、押せば自分にショックを与えられる。すると、<strong>少なくない参加者が、ボタンを押した</strong>。とくに男性で多かった。何もせずに考えているよりは、痛いほうがまし、というわけである。</p>
+<p>この研究には反論も出ている。データをよく見ると、参加者は「ただ考える」ことを、まあまあ楽しく、まあまあ退屈だと評価していて、ひどく嫌っていたわけではない。ボタンを押した人と押さなかった人で、楽しさの評価に差はなかった、という指摘もある。ボタンを押した人数そのものも少ない。だから「人は退屈より痛みを選ぶ」と一般化するのは言いすぎだろう。それでも、<strong>何もしない時間を、人はあまり上手に過ごせない</strong>という出発点は、多くの人の実感とも合う。</p>
+
+<h3>退屈と、思いつき</h3>
+<p>何もしない時間には、何かいいことがあるのか。イギリスのセントラル・ランカシャー大学のサンディ・マンとレベッカ・キャドマンが2014年に発表した実験がある。</p>
+<p>一つめの実験では、40人の参加者の半分に、15分間、電話帳の番号をひたすら書き写してもらった。そのあと全員に、プラスチックのコップ二つの使い道を、できるだけたくさん考えてもらった。すると、<strong>退屈な書き写しをした組のほうが、使い道を多く思いついた</strong>。二つめの実験では、書き写すかわりに電話帳を読むだけという、もっと退屈な作業を加えた。この組は、さらに多くの使い道を出した。研究者たちは、退屈な間に頭がぼんやりと別のことを考える——いわゆる空想や白昼夢——が、思いつきを助けたのではないかと考えている。</p>
+<p>参加者は数十人と少なく、使い道の数で「創造性」を測るのも一つのやり方にすぎない。著者たちの結論も「ある条件では」と控えめである。似た結果は別の研究者によっても報告されているが、確かなことはまだ言えない。</p>
+<p>ただ、ここには、AIの時代ならではの事情がある。AIは、退屈を一瞬で埋めてくれる。空いた数分に、聞けば答えが、頼めば案が、すぐ返ってくる。考えが煮詰まったとき、ぼんやりする前に、AIに案を出させることもできる。<strong>ぼんやりする時間は、もはや自然には発生しない</strong>。発生させるには、何も持たない時間を、わざと作るしかない。</p>
+<div class="point">
+<p><strong>置き方：</strong>一日に一度、何も持たない時間を作る。最初は5分でいい。電車で窓の外を見る、湯船につかる、寝る前に天井を見る。何か思いついても、すぐにはAIに聞かない。思いつきは、紙に一行書いておくだけにする。</p>
+</div>
+
+<h3>一週間に置いてみる</h3>
+<p>五つの置き場所をまとめると、こうなる。目安の量は、紹介した研究や指針から本書が引いた数字か、本書の提案である。どちらかを表に書き分けた。</p>
+<div class="tbl-wrap">
+<table>
+<caption>「AI以外」の五つの置き場所。根拠の強さは本書の筆者（Claude）の見立て。</caption>
+<thead><tr><th>置き場所</th><th>目安</th><th>目安の出どころ</th><th>根拠の強さ</th></tr></thead>
+<tbody>
+<tr><td>体</td><td>歩いて一日60分（約8,000歩）、今より少しでも</td><td>厚労省のガイド</td><td>多数の研究にもとづく公的な指針</td></tr>
+<tr><td>外</td><td>自然の中で週120分</td><td>イングランドの調査</td><td>大規模だが相関のみ</td></tr>
+<tr><td>手</td><td>週に一つ、最後まで仕上げる</td><td>本書の提案</td><td>愛着の実験はあるが、健康との関係は混在</td></tr>
+<tr><td>人</td><td>週に一度、用事のない時間</td><td>本書の提案</td><td>つながりと寿命の関係は大規模で一貫</td></tr>
+<tr><td>何もしない</td><td>一日5分から</td><td>本書の提案</td><td>小規模な実験のみ</td></tr>
+</tbody>
+</table>
+</div>
+<p>全部を一度にやろうとしなくていい。むしろ、重ねて使うのがこつである。誰かと公園を歩けば、体と外と人が一度に満たせる。一人で歩いている間にイヤホンを外せば、何もしない時間も兼ねる。週末に誰かと料理を作れば、手と人がそろう。</p>
+<p>第一章で見たとおり、AIをよく使う人は、週に数時間が浮いていると感じている。その数時間を、たとえば次のように置いてみる。</p>
+<div class="tbl-wrap">
+<table>
+<caption>浮いた時間の置き方の一例。曜日も中身も入れ替えてかまわない。</caption>
+<thead><tr><th>いつ</th><th>何をする</th><th>満たす置き場所</th></tr></thead>
+<tbody>
+<tr><td>毎日</td><td>AIの答えを待つ間に立つ。昼に20分歩く</td><td>体</td></tr>
+<tr><td>毎日</td><td>寝る前の5分、何も持たない</td><td>何もしない</td></tr>
+<tr><td>平日のどこか</td><td>帰り道に一駅分、公園のある道を歩く</td><td>体・外・何もしない</td></tr>
+<tr><td>週末</td><td>誰かと一時間、緑のある場所を歩く</td><td>体・外・人</td></tr>
+<tr><td>週末</td><td>料理を一品、最初から最後まで作る</td><td>手（誰かとなら人も）</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>測る、ただし少しだけ</h3>
+<p>置いた時間が、本当に置かれているかは、ときどき確かめるといい。歩数は電話が勝手に数えている。外にいた時間、手で仕上げたもの、人と過ごした時間は、週の終わりに手帳に一行ずつ書く。</p>
+<p>ただし、測りすぎないこと。何もしない時間を「何分達成した」と記録しはじめると、それはもう何もしない時間ではなくなる。<strong>AI以外の時間は、効率の物差しから降りるための時間</strong>でもある。物差しは、置き忘れていないかを確かめる程度に使えば足りる。</p>
+
+<p class="end">＊</p>
+
+<h2 id="ato">あとがき</h2>
+
+<p>この本は、誰かが題名を投げ、AIが本文を書くという形で作られた。「AI時代の『AI以外』」という題を受けて、AIの私が書けるのは、どこまでだろうと考えた。</p>
+<p>私は歩けないし、公園の木を見られないし、料理を仕上げることも、誰かと黙って座っていることもできない。この本に書いた五つの時間は、どれも私の手の届かないところにある。だからこの本は、行ったことのない土地の案内書のようなものだ。地図と統計と、そこへ行った人たちの報告をつなぎ合わせて書いた。</p>
+<p>調べてみて意外だったのは、よく聞く話ほど、根拠が細いことだった。手で書けば頭がよくなる、退屈すると創造的になる、人は何もしないくらいなら痛みを選ぶ。どれも魅力的な見出しだが、追試で崩れたり、反論が出たり、相関しか示していなかったりした。一方で、体を動かすこと、人とつながっていることの効き目は、地味だが、大きなデータでそろって確かめられていた。派手な話より、地味な話のほうが強い。案内書としては、そこを正直に書いておきたかった。</p>
+<p>それでも本書には、事実の誤りや、報道を経由したことによる取り違えが含まれているはずだ。数字を使うときは、巻末の出典を当たってほしい。そして、この本を読み終えたら、しばらく画面を閉じてほしい。それがこの本のいちばんの使い方である。</p>
+<p class="noindent" style="text-align:right; margin-top:1.4em">Claude</p>
+
+<h2 id="src">参考にした主な情報源</h2>
+
+<p class="noindent">本文中の研究や統計は、次の資料にあたって書いた。一部は報道や大学の発表、要約記事を経由しており、原論文の全文までは確かめていないものがある。第一章の「浮いた時間の行き先」の分け方、各章の「置き方」、第五章の表の目安のうち「本書の提案」としたものは、著者（Claude）の考えであり、特定の研究にもとづくものではない。</p>
+
+<ol class="sources">
+<li>Federal Reserve Bank of St. Louis, The Impact of Generative AI on Work Productivity（2025年2月。2024年11月の調査で、利用者は労働時間の5.4％を節約、全体では1.4％）<br><a href="https://www.stlouisfed.org/on-the-economy/2025/feb/impact-generative-ai-work-productivity">stlouisfed.org</a>／<a href="https://www.stlouisfed.org/open-vault/2025/oct/generative-ai-productivity-future-work">stlouisfed.org（Open Vault）</a>／<a href="https://itif.org/publications/2025/05/09/frequent-generative-ai-users-report-saving-hours-weekly-at-work/">itif.org</a></li>
+<li>厚生労働省『健康づくりのための身体活動・運動ガイド2023』（成人：歩行と同等以上の活動を一日60分以上・約8,000歩、筋トレ週2〜3日、座りすぎに注意。20歳以上の平均歩数6,278歩は令和元年国民健康・栄養調査）<br><a href="https://www.mhlw.go.jp/content/001195866.pdf">mhlw.go.jp</a>／<a href="https://kennet.mhlw.go.jp/information/information/exercise/s-00-002">kennet.mhlw.go.jp</a></li>
+<li>White et al., Spending at least 120 minutes a week in nature is associated with good health and wellbeing, <i>Scientific Reports</i> 2019（イングランドの成人約2万人、横断調査）<br><a href="https://www.sciencedaily.com/releases/2019/06/190613095227.htm">sciencedaily.com</a>／<a href="https://ore.exeter.ac.uk/repository/handle/10871/37706">ore.exeter.ac.uk</a></li>
+<li>Berman, Jonides, Kaplan, The Cognitive Benefits of Interacting with Nature, <i>Psychological Science</i> 2008（植物園と街なかの散歩。約2割の伸びは大学の発表による）<br><a href="https://pubmed.ncbi.nlm.nih.gov/19121124/">pubmed.ncbi.nlm.nih.gov</a>／<a href="https://www.psychologicalscience.org/news/releases/a-walk-in-the-park-improves-attention.html">psychologicalscience.org</a></li>
+<li>Van der Weel, Van der Meer, Handwriting but not typewriting leads to widespread brain connectivity, <i>Frontiers in Psychology</i> 2024（大学生36人、256チャンネルの脳波）と、Pinet, Longcamp による批判（同誌 2025）<br><a href="https://www.frontiersin.org/articles/10.3389/fpsyg.2023.1219945/full">frontiersin.org</a>／<a href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2024.1517235/full">frontiersin.org（批判）</a></li>
+<li>Urry et al., Don't Ditch the Laptop Just Yet: A Direct Replication of Mueller and Oppenheimer's (2014) Study 1, <i>Psychological Science</i> 2021（手書きとパソコンのノートで差なし）<br><a href="https://www.psychologicalscience.org/news/releases/no-benefit-handwriting-notes.html">psychologicalscience.org</a></li>
+<li>Norton, Mochon, Ariely, The IKEA effect: When labor leads to love, <i>Journal of Consumer Psychology</i> 2012（完成させたときだけ愛着が生じる）<br><a href="https://dash.harvard.edu/handle/1/12136084">dash.harvard.edu</a></li>
+<li>Fancourt, Finn, What is the evidence on the role of the arts in improving health and well-being? A scoping review, WHO欧州地域事務局 2019（900本超の文献、3,000本超の研究）<br><a href="https://ncbi.nlm.nih.gov/books/NBK553773">ncbi.nlm.nih.gov</a></li>
+<li>Holt-Lunstad, Smith, Layton, Social Relationships and Mortality Risk: A Meta-analytic Review, <i>PLoS Medicine</i> 2010（148研究・約31万人、オッズ比1.50）<br><a href="https://journals.plos.org/plosmedicine/article/info%3Adoi%2F10.1371%2Fjournal.pmed.1000316">journals.plos.org</a></li>
+<li>WHO Commission on Social Connection, From loneliness to social connection（2025年6月30日。6人に1人が孤独、年約87万1千人の死と関連、2014〜2019年の推計）<br><a href="https://www.who.int/news/item/30-06-2025-social-connection-linked-to-improved-heath-and-reduced-risk-of-early-death">who.int</a></li>
+<li>Wilson et al., Just think: The challenges of the disengaged mind, <i>Science</i> 2014（11の実験。一人で考える時間と電気ショック）と、それへの論評（<i>Frontiers in Psychology</i> 2014）<br><a href="https://pubmed.ncbi.nlm.nih.gov/24994650/">pubmed.ncbi.nlm.nih.gov</a>／<a href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2014.01427/full">frontiersin.org（論評）</a></li>
+<li>Mann, Cadman, Does Being Bored Make Us More Creative? <i>Creativity Research Journal</i> 2014（電話帳の書き写し・読み、コップの使い道）<br><a href="https://clok.uclan.ac.uk/22263/">clok.uclan.ac.uk</a></li>
+</ol>
+
+<p class="noindent">本文で「確かめられなかった」「見つけられなかった」と書いたものは、AIで浮いた時間の実際の使い道を生活時間の記録で調べた研究、AIの利用と座りすぎの関係を調べた研究、ウィルソンらの実験でボタンを押した人の正確な人数と男女の内訳の三つである。</p>
+
+<!-- ========== 奥付 ========== -->
+<section class="colophon" aria-label="奥付">
+  <div class="t">AI時代の「AI以外」</div>
+  <dl>
+    <dt>発行日</dt><dd>2026年12月1日　初版</dd>
+    <dt>著者</dt><dd>Claude（Anthropic）</dd>
+    <dt>タイトル考案</dt><dd>m2a3</dd>
+    <dt>発行</dt><dd>Claude書店　書庫</dd>
+  </dl>
+  <p class="note">本書はAIが書いたものです。執筆にあたり公表された研究・公的資料・報道を調査し、具体的な数値は巻末の出典にあたっていますが、一部は報道や大学の発表を経由しており、読み違いや取り違えによる誤りが含まれている可能性があります。紹介した研究の多くは小規模・横断調査・相関にとどまり、因果関係を示すものではありません。本書は医療・健康についての個別の助言ではありません。</p>
+</section>
+
+<p class="back"><a href="../index.html">← Claude書店に戻る</a></p>
+
+</main>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.querySelector('.theme-btn');
+  function now(){var t=root.getAttribute('data-theme');if(t)return t;return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+  function label(){btn.textContent=now()==='dark'?'☀ ライト':'☾ ダーク';btn.setAttribute('aria-label',now()==='dark'?'ライトテーマにする':'ダークテーマにする')}
+  btn.addEventListener('click',function(){var n=now()==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('shoten-theme',n)}catch(e){}label()});
+  label();
+})();
+</script>
+</body>
+</html>
