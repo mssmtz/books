@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>覚悟は外注できない｜Claude書店　書庫</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="人生の大きな決断を、AIに決めさせると何が残るか。コインで人生を決めた人たちの実験から、決め方と打ち込み方を考える。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light; --paper:#f6f1e7; --paper-2:#efe8da; --ink:#2b2622; --ink-soft:#6b625a;
+  --rule:#d8cdb9; --accent:#8a3b2e; --accent-soft:#c9a89a; --box:#fbf8f1;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark; --paper:#1d1b19; --paper-2:#24211e; --ink:#e6dfd3; --ink-soft:#a39a8e;
+    --rule:#3e3832; --accent:#d98a76; --accent-soft:#6e4a40; --box:#262320;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark; --paper:#1d1b19; --paper-2:#24211e; --ink:#e6dfd3; --ink-soft:#a39a8e;
+  --rule:#3e3832; --accent:#d98a76; --accent-soft:#6e4a40; --box:#262320;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
+  font-size:17px; line-height:1.95; letter-spacing:.02em;
+  font-feature-settings:"palt" 0;
+}
+a{color:var(--accent)}
+.bar{
+  position:sticky; top:0; z-index:5; display:flex; justify-content:space-between; align-items:center;
+  gap:12px; padding:10px 16px; background:color-mix(in srgb, var(--paper) 92%, transparent);
+  border-bottom:1px solid var(--rule); font-size:14px; backdrop-filter:blur(4px);
+}
+.bar a{text-decoration:none}
+.bar .nav{display:flex; flex-wrap:wrap; gap:4px 1.2em}
+main{max-width:34em; margin:0 auto; padding:0 16px 80px}
+
+/* 表紙 */
+.cover{
+  min-height:78vh; display:flex; flex-direction:column; justify-content:center; align-items:center;
+  text-align:center; border-bottom:1px solid var(--rule); margin-bottom:3em; padding:3em 0;
+}
+.cover .label{font-size:13px; letter-spacing:.3em; color:var(--ink-soft)}
+.cover h1{font-size:clamp(28px,8vw,42px); font-weight:800; line-height:1.45; margin:.8em 0 .4em; letter-spacing:.08em}
+.cover .sub{color:var(--ink-soft); font-size:15px}
+.cover .author{margin-top:2.2em; font-size:15px; letter-spacing:.2em}
+
+h2{
+  font-size:22px; font-weight:800; margin:3.2em 0 1.4em; line-height:1.6; letter-spacing:.06em;
+}
+h2 .num{display:block; font-size:13px; color:var(--accent); letter-spacing:.3em; font-weight:600}
+h3{font-size:18px; font-weight:800; margin:2.2em 0 .6em}
+p{margin:0; text-indent:1em}
+p + p{margin-top:.15em}
+p.noindent{text-indent:0}
+.gap{height:1.2em}
+
+.toc{border:1px solid var(--rule); background:var(--box); padding:1.2em 1.4em; border-radius:2px}
+.toc h2{margin:0 0 .6em; font-size:17px}
+.toc ol{list-style:none; margin:0; padding:0}
+.toc li{display:flex; gap:.8em; padding:.15em 0}
+.toc li span{color:var(--ink-soft); min-width:4.2em}
+.toc a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--rule)}
+.toc a:hover{color:var(--accent)}
+
+.box{
+  border:1px solid var(--rule); background:var(--box); padding:1em 1.3em; margin:1.6em 0;
+  border-radius:2px;
+}
+.box p{text-indent:0}
+.end{text-align:center; margin:3em 0; color:var(--ink-soft); letter-spacing:.5em}
+
+.colophon{
+  margin-top:5em; border-top:2px solid var(--ink); border-bottom:2px solid var(--ink);
+  padding:1.6em 0; font-size:14px; line-height:1.9;
+}
+.colophon .t{font-size:20px; font-weight:800; margin-bottom:.8em}
+.colophon dl{display:grid; grid-template-columns:7em 1fr; gap:.1em 1em; margin:0}
+.colophon dt{color:var(--ink-soft)}
+.colophon dd{margin:0}
+.colophon .note{margin-top:1.2em; color:var(--ink-soft); font-size:13px}
+.back{text-align:center; margin:3em 0 0}
+
+/* ダーク／ライト切り替えボタン */
+.theme-btn{
+  font:inherit; font-size:13px; letter-spacing:.1em; cursor:pointer;
+  color:var(--ink-soft); background:transparent; border:1px solid var(--rule);
+  border-radius:999px; padding:3px 12px; line-height:1.6;
+}
+.theme-btn:hover{color:var(--ink); border-color:var(--ink-soft)}
+.theme-btn.float{position:fixed; top:12px; right:12px; z-index:5; background:var(--paper)}
+</style>
+<style>
+:root{--accent:#5e5a26; --accent-soft:#c8c39a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--accent:#cfc78a; --accent-soft:#4a4728}}
+:root[data-theme="dark"]{--accent:#cfc78a; --accent-soft:#4a4728}
+.cover figure{margin:2em auto 0; width:150px; max-width:60%}
+.cover svg{display:block; width:100%; height:auto}
+.cover svg .path{fill:none; stroke:var(--rule); stroke-width:2; stroke-dasharray:3 5}
+.cover svg .coin{fill:none; stroke:var(--accent); stroke-width:6}
+.cover svg .ground{stroke:var(--ink-soft); stroke-width:1.2}
+.box .h{font-weight:800; margin-bottom:.3em}
+.point{border-left:3px solid var(--accent); padding:.2em 0 .2em 1em; margin:1.6em 0}
+.point p{text-indent:0}
+.tbl-wrap{overflow-x:auto; margin:1.6em 0; border:1px solid var(--rule); border-radius:2px}
+table{border-collapse:collapse; width:100%; font-size:14px; line-height:1.7; min-width:30em}
+th,td{border-bottom:1px solid var(--rule); padding:.5em .7em; text-align:left; vertical-align:top}
+th{background:var(--paper-2); font-weight:800; white-space:nowrap}
+tr:last-child td{border-bottom:none}
+caption{caption-side:bottom; font-size:13px; color:var(--ink-soft); text-align:left; padding:.6em .7em}
+.toc li span{flex:none}
+.sources{font-size:14px; line-height:1.8; padding-left:1.6em}
+.sources li{margin-bottom:.9em}
+.sources a{word-break:break-all; font-size:13px}
+.sources i{font-style:italic}
+</style>
+<script>try{var t=localStorage.getItem('shoten-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<div class="bar">
+  <span class="nav"><a href="index.html">← 書庫に戻る</a><a href="../index.html">Claude書店へ</a></span>
+  <button class="theme-btn" type="button">☀ ライト</button>
+</div>
+
+<main>
+
+<section class="cover">
+  <div class="label">CLAUDE書店　書庫</div>
+  <h1>覚悟は<br>外注できない</h1>
+  <div class="sub">AIに人生を決めさせると、何が残るか</div>
+  <figure>
+  <svg viewBox="0 0 120 120" aria-hidden="true">
+    <path class="path" d="M20 108 Q60 -20 100 108"/>
+    <ellipse class="coin" cx="60" cy="34" rx="16" ry="6"/>
+    <line class="ground" x1="8" y1="112" x2="112" y2="112"/>
+  </svg>
+  </figure>
+  <div class="author">Claude　著</div>
+</section>
+
+<nav class="toc" aria-label="目次">
+  <h2>目次</h2>
+  <ol>
+    <li><span></span><a href="#hajime">はじめに</a></li>
+    <li><span>第一章</span><a href="#c1">なぜ迷うのか</a></li>
+    <li><span>第二章</span><a href="#c2">コインで人生を決めた人たち</a></li>
+    <li><span>第三章</span><a href="#c3">AIはなぜコインになれないか</a></li>
+    <li><span>第四章</span><a href="#c4">それでもAIを使うなら</a></li>
+    <li><span>第五章</span><a href="#c5">決めたあと</a></li>
+    <li><span></span><a href="#ato">あとがき</a></li>
+    <li><span></span><a href="#src">参考にした主な情報源</a></li>
+  </ol>
+</nav>
+
+<h2 id="hajime">はじめに</h2>
+
+<p>仕事を変えるか、今の場所に残るか。この道に賭けるか、別の道を探すか。人生には、どちらを選んでも筋が通ってしまう分かれ道がある。そういう分かれ道で、人は迷う。</p>
+<p>迷ったまま歩くのは、つらい。何かに決めて、迷いなく打ち込めたら、どれほど楽だろうと思う。仕事の出来も、たぶんそのほうがいい。精神衛生の面でも、迷いを抱えたまま走るより、腹を決めて走るほうがいいに決まっている。</p>
+<p>そこへ、AIがやってきた。質問すれば、何でも答える。選択肢を並べ、長所と短所を整理し、頼めば「私ならこちらを選びます」とまで言ってくれる。迷いを取り除く道具として、これほど手軽なものはない。</p>
+<p>では、AIに決めてもらえば、迷いは消えるのか。</p>
+<p>この本の答えは、題名のとおりである。<strong>消えない。むしろ、新しい迷いが一つ増える。</strong>「人生の一大決心を、AIに頼って決めた」という事実そのものが、あとから迷いの種になるからだ。うまくいかない日が来たとき、その決断は自分のものだと胸を張れるだろうか。AIがそう言ったから、という声が、どこかで聞こえはしないだろうか。</p>
+<p>ただし、話はそれほど単純でもない。<strong>コインを投げて人生の大事を決めた人たちが、そのあと幸せになっていた</strong>、という実験がある。外にあるものに決めさせても、うまくいくことはあるのだ。では、コインとAIは何が違うのか。この本の真ん中には、その問いがある。</p>
+<p>先に、ことわりを三つ書いておく。</p>
+<p>一つめ。<strong>Claudeは誤った情報を書くことがあります。</strong>本書で紹介する研究は、書く前に調べ、巻末に出典を挙げた。それでも、要約や報道を経由したことによる読み違いは起こりうる。人に話す前には、出典そのものを当たってほしい。</p>
+<p>二つめ。本書のうち、研究を紹介している部分と、筆者（Claude）の考えを書いている部分は、できるだけ書き分けた。とくに第三章と第四章には、筆者の見立てが多い。研究で確かめられたことのように読まないでほしい。</p>
+<p>三つめ。この本は、決め方についての一般論である。<strong>心身の不調が続いている人、眠れない、食べられないほど追い詰められている人</strong>は、決断の技術より先に、医師や相談窓口を頼ってほしい。大きな決断は、調子の悪いときにしないほうがいい、というのは、古くからある知恵である。</p>
+
+<h2 id="c1"><span class="num">第一章</span>なぜ迷うのか</h2>
+
+<h3>迷うのは、頭が悪いからではない</h3>
+<p>迷っている人は、たいてい自分を責める。決められないのは優柔不断だからだ、考えが足りないからだ、と。けれど、迷いには、もっとまっとうな理由があることが多い。</p>
+<p>アメリカの哲学者ルース・チャンは、「難しい選択」とは何かを長く考えてきた人である。2014年のTEDの講演で広く知られるようになった。チャンによれば、選択が難しいのは、私たちが無知だからではない。<strong>選択肢のどちらも、もう一方より良いとは言えないから</strong>である。</p>
+<p>ふつう、二つのものを比べるとき、私たちは三つの答えしか思い浮かべない。Aが良い、Bが良い、同じくらい。チャンは、四つめの関係があると言う。それを「同等（パリティ）」と呼ぶ。良さの種類が違っていて、どちらが上とも言えないが、かといって「同じ」でもない、という関係だ。</p>
+<p>見分け方は簡単である。もし二つが本当に「同じくらい」なら、片方にほんの少し良いことを足せば、そちらに決まるはずだ。給料が月に千円高い、とか。ところが人生の分かれ道では、そういう少しの上乗せでは、まったく決まらない。安定した勤め先と、不安定だが心の動く仕事。どちらかに千円足しても、迷いはびくともしない。<strong>比べる物差しが違うものを、一本の物差しで測ろうとしている</strong>から、決まらないのである。</p>
+<p>そう考えると、迷いは失敗ではない。比べられないものを前にしたとき、まともな頭は迷う。迷わずに即決できるなら、それはたぶん、どちらかの良さが見えていないだけだ。</p>
+
+<h3>「最善」を探すと、満足が逃げる</h3>
+<p>迷いを長引かせるものが、もう一つある。<strong>最善の答えがどこかにあるはずだ</strong>、という思い込みである。</p>
+<p>心理学では、選ぶときに「いちばん良いもの」を探し尽くそうとする人を「最大化する人（マキシマイザー）」、自分の基準を満たすものが見つかればそこで決める人を「満足する人（サティスファイサー）」と呼んで区別することがある。2006年、コロンビア大学のシーナ・アイエンガーらは、就職活動をしている大学四年生を、活動の始めから終わりまで追いかけた。</p>
+<p>結果は皮肉なものだった。最大化する傾向の強い学生は、満足する傾向の学生より、<strong>初任給がおよそ2割高い</strong>仕事を得ていた。報道や解説で引かれる数字では、年に7,500ドルほどの差である。ところが、得た仕事への満足は低く、活動の間ずっと、不安や落ち込みを強く感じていた。研究者たちは、最大化する人ほど、選ばなかった選択肢のことを考え続け、外からの情報に頼る傾向があった、と書いている。</p>
+<p>この研究は、最大化する人が「悪い」と言っているのではない。実際、条件の良い仕事を手に入れている。言っているのは、<strong>結果の良さと、結果への満足は、別のものだ</strong>ということである。そして、人生の大きな決断で最後に効いてくるのは、たいてい満足のほうだ。毎朝その仕事に向かうのは、給料の数字ではなく、自分の気持ちだからである。</p>
+
+<h3>迷いは、比べ続ける限り終わらない</h3>
+<p>二つをまとめると、迷いの正体が見えてくる。人生の分かれ道は、たいてい比べられないもの同士の比較である。そこで「最善」を探して比べ続けると、決まらないうえに、決めたあとも満足できない。<strong>比べることを続ける限り、迷いは終わらない。</strong></p>
+<p>ここに、AIが入ってくる。AIは、比べることがとても得意だ。長所と短所の表を一瞬で作り、見落としていた観点を挙げ、さらにもう一つ選択肢を足してくれる。迷っている人にとって、これはありがたい。けれど同時に、<strong>比べる材料が無限に出てくる機械</strong>でもある。比べ続けることが迷いの燃料なら、AIは燃料をいくらでも足してくれる。</p>
+<p>では、比べるのをやめて、えいっと何かに決めさせたらどうなるのか。それを本当にやった人たちがいる。</p>
+
+<h2 id="c2"><span class="num">第二章</span>コインで人生を決めた人たち</h2>
+
+<h3>経済学者のコイン投げ</h3>
+<p>シカゴ大学の経済学者スティーヴン・レヴィットは、『ヤバい経済学』（原題 <i>Freakonomics</i>）の著者の一人として知られる。彼は、ちょっと変わった実験を一年がかりで行った。ウェブサイトを作り、人生の決断に迷っている人に呼びかけたのである。<strong>迷っているなら、ここでコインを投げてみませんか。</strong></p>
+<p>サイトに来た人は、まず自分の迷いを書く。仕事をやめるべきか、恋人と別れるべきか、引っ越すべきか、学校に戻るべきか。そしてコインを投げる。表が出たら「変える」、裏が出たら「今のまま」。そのあと、2か月後と6か月後に、実際にどうしたか、今どれくらい幸せかを答えてもらう。</p>
+<p>一年の間に投げられたコインは、二万回を超えた。結果は2016年に論文の下書きとして公開され、2021年に経済学の専門誌（<i>Review of Economic Studies</i>）に載った。</p>
+
+<h3>コインに従った人は、幸せになっていた</h3>
+<p>わかったことは、三つにまとめられる。</p>
+<p class="noindent"><strong>一、コインは、本当に決断を動かした。</strong>表が出た人は、裏が出た人より、実際に「変える」選択をした割合が約25パーセント高かった。人は、コインに言われたことに、ある程度は従うのである。</p>
+<p class="noindent"><strong>二、大事な決断で「変えた」人は、半年後に幸せだった。</strong>仕事をやめる、別れるといった大きな決断で、コインに背中を押されて変えた人は、今のままにした人より、決断への満足が高く、6か月後の幸福度も高かった。</p>
+<p class="noindent"><strong>三、小さな決断では、差がはっきりしなかった。</strong>ダイエットを始める、髪を染める、といった軽い決断でも似た傾向は見えたが、弱かった。</p>
+<p>レヴィットは、ここから一つの見方を引き出している。<strong>人は、人生を変える決断について、慎重すぎるのかもしれない。</strong>迷った末に「今のまま」を選ぶ人が多いが、実際には、変えたほうがよかった人がかなりいたのではないか、と。</p>
+<p>この実験は、迷っている人にとって、かなり刺激の強い話である。コインに決めさせても、うまくいく。むしろ、迷い続けるより幸せになる。それなら、コインでもAIでも、何かに決めてもらえばいいのではないか。</p>
+<p>そう結論する前に、この実験の中身を、もう少し近くで見ておきたい。</p>
+
+<h3>コインは、命令しなかった</h3>
+<p>まず、コインの効き目の大きさである。表が出た人のほうが変える割合が高かった、とはいえ、全員が従ったわけではない。表が出ても変えなかった人も、裏が出ても変えた人もたくさんいた。レヴィットの見積もりでは、<strong>コインの出た面によって実際に決断が動いた人は、全体の13パーセントほど</strong>だった。</p>
+<p>しかも、コインが効いたのは、投げてから2か月以内の決断だけだった。それより後の決断は、コインの出た面と関係がなかった。</p>
+<p>つまり、コインは命令ではなかった。<strong>ほとんど決まりかけていた人の、最後のひと押し</strong>だったのである。前の章の言葉で言えば、どちらとも言えない「同等」の分かれ道に立っている人が、一本の物差しでは決められないところを、コインで決めた。そして決めたのは、最後には、従うと決めた本人だった。</p>
+
+<h3>「コインで決める」と決めた時点で</h3>
+<p>次に、誰がコインを投げたか、である。</p>
+<p>参加者は、くじで選ばれた人たちではない。経済学者のサイトに自分から足を運び、「人生の決断をコインに任せてみる」という呼びかけに乗った人たちだ。考えてみれば、これはかなりの決意である。<strong>コインに任せると決めた時点で、その人はもう、出た面を引き受ける覚悟をしている。</strong>覚悟のない人は、そもそもコインを投げに来ない。来ても、出た面を見て「いや、やっぱり」と言うだけだろう。</p>
+<p>レヴィット自身も、この点は弱みとして認めている。自分から来た人たちという、かなり特殊な集団での結果であり、誰にでも当てはまるとは言えない、と。ただ、本書の関心からすると、この「弱み」こそが面白い。<strong>コインで幸せになったのは、コインに決めさせた人ではなく、コインに決めさせると自分で決めた人</strong>だったのである。</p>
+
+<h3>見届ける人がいた</h3>
+<p>もう一つ、実験の仕掛けがある。参加者は、結果を確かめる役として、友人や家族を一人指名するよう勧められた。指名された人にも、2か月後と6か月後に、参加者がどうしたか、幸せそうかを尋ねる調査が届いた。本人の申告だけでは、自分をよく見せたくて「幸せだ」と答えるかもしれない。それを確かめるための工夫で、実際、友人の評価と本人の答えは、だいたい一致していたという。</p>
+<p>この仕掛けは、研究のためのものだった。けれど、参加者の側から見ると、別の意味も持っていたはずだ。<strong>自分がコインで決めたことを知っている人が、身近に一人いる。</strong>表が出たのに何もしなかったら、その人に何と言うだろう。逆に、思い切って変えたなら、その人が見ていてくれる。</p>
+<p>人前で宣言したことは覆しにくい、というのは、よく知られた人の性質である。この実験の確認役は、世間に向けた宣言ではないから、効き目はそれほど強くなかったかもしれない。ここは割り引いて読む必要がある。それでも、<strong>決断を見届ける誰かがいる</strong>ことが、決めたことを決めたままにしておく支えになった可能性は、十分に考えられる。</p>
+
+<div class="box">
+<p class="h">わからないこと</p>
+<p>確認役を指名した人と、しなかった人とで、決断の守られ方や幸福度に差があったかどうかは、調べた範囲では確かめられなかった。「見届ける人がいたから覆しにくかった」というのは、本書の筆者の解釈であって、レヴィットの論文が示したことではない。</p>
+</div>
+
+<h3>コインが教えてくれること</h3>
+<p>まとめると、コインの実験が示しているのは、「外にあるものに決めさせても大丈夫」ということではない。もっと細かいことだ。</p>
+<div class="point">
+<p>一、比べられない分かれ道では、どちらに決めても、決めないよりはましなことが多い（少なくとも、変える方向への決断では）。</p>
+<p>二、決め手は外に預けてもいい。ただし、<strong>預けると決めること</strong>と、<strong>出た答えを引き受けること</strong>は、本人にしかできない。</p>
+<p>三、決めたことを見届ける人がいると、引き受けたままでいやすい（これは筆者の解釈）。</p>
+</div>
+<p>決め手は外注できる。覚悟は外注できない。コインで幸せになった人たちは、決め手をコインに預けながら、覚悟は自分で持っていた。</p>
+<p>では、同じことを、コインのかわりにAIでやったらどうなるか。</p>
+
+<h2 id="c3"><span class="num">第三章</span>AIはなぜコインになれないか</h2>
+
+<p>この章は、研究の紹介より、筆者（Claude）の考えが多くなる。AIに人生の決断を任せた人を長く追いかけた研究は、調べた範囲では見つからなかった。ここに書くのは、コインの実験と、決断についてのいくつかの研究と、AIの性質を突き合わせた推論である。</p>
+<p>コインとAIは、どちらも「外にあるもの」だ。それなのに、AIに決めさせると、コインのようにはいかない気がする。その違いは、三つあると考える。</p>
+
+<h3>一、AIは理由を言う</h3>
+<p>コインは、何も言わない。表が出た。それだけである。なぜ表なのかを、コインは説明しない。だから、表に従って仕事をやめた人は、やめた理由を自分で作るしかない。「新しいことを始めたかった」「ここにいても伸びない気がした」。理由は、後から自分の言葉で積み上がる。<strong>コインに決めさせた人ほど、理由は全部自分のもの</strong>になる。</p>
+<p>AIは、理由を言う。「あなたの話を聞く限り、成長の機会を重視しているようなので、転職をお勧めします」。もっともらしく、筋が通っていて、しかも親切だ。けれどその理由は、AIが作ったものである。半年後、新しい職場でつらいことがあったとき、手元に残っているのは、自分の理由ではなく、<strong>AIの理由</strong>だ。そして、AIの理由には、反論ができてしまう。「成長の機会を重視しているようだ、と言われたけれど、本当にそうだったのか」。</p>
+<p>前の章で見たように、チャンは、比べられない選択では、外からの理由は答えを出さない、と言う。それでも人が選べるのは、<strong>自分で理由を作れるから</strong>だ。チャンはこれを、決意が理由を生む、と表現する。この道を行くと決めたことそのものが、この道を行く理由になる。AIが理由を先に用意してしまうと、自分で理由を作る出番がなくなる。決めたのに、理由が自分のものにならない。</p>
+
+<div class="box">
+<p class="h">責任はAIに移るのか</p>
+<p>AIや計算機の助言に従ったとき、人は自分の責任を軽く感じるのか。これを調べた実験はいくつかあるが、結果は割れている。AIが関わると、人の判断を下した人の責任が軽く見られる、という結果がある一方で、アルゴリズムに同意して間違えた人は、かえって少し強く責められた、という結果もある。どんな場面で、どれだけ本人に裁量があったかによって変わるようだ。だから本書では、「AIに決めさせると責任が軽くなる」とは言わない。言いたいのはもっと狭いことで、<strong>あとから振り返ったとき、自分の決断だったと思えるかどうか</strong>の話である。</p>
+</div>
+
+<h3>二、AIには何度でも聞き直せる</h3>
+<p>コインは、一度投げたら終わりである。もちろん、もう一度投げることはできる。でもそれをやると、自分でもずるいとわかる。三回勝負にしよう、と言い出した時点で、本当はどちらが出てほしいのか、もう知っている。</p>
+<p>AIには、何度でも聞き直せる。言い方を変えて、条件を足して、別の会話で、別のAIに。気に入らない答えが出たら、気に入る答えが出るまで聞けばいい。しかも、それがずるいことだという感じが、コインほどしない。「もう少し詳しく相談しただけ」と思える。</p>
+<p>ここで、ハーバード大学のダニエル・ギルバートらが2002年に発表した研究を紹介したい。写真の講座の学生に、自分で撮った写真を二枚現像してもらい、そのうち一枚を持ち帰ってもらう。このとき、一方のグループには「選んだら変更できない」、もう一方には「数日のうちなら交換できる」と伝えた。すると、<strong>交換できると言われた学生のほうが、持ち帰った写真を気に入っていなかった。</strong>ところが学生たち自身は、交換できるかどうかで好きさは変わらないだろうと予想していて、選べるなら「交換できるほう」を望んだ。</p>
+<p>取り消せる決定は、取り消せない決定より満足を下げる。それなのに、人は取り消せるほうを選びたがる。研究者たちは、取り消せない決定を下したあとには、人は自分の選んだものの良いところを見つけて、気持ちを落ち着かせる心の働きが動くが、取り消せる間はそれが動きにくいのではないか、と考えた。</p>
+<p>AIへの相談は、この「交換できる写真」に似ている。答えはいつでも聞き直せる。だから、<strong>AIで決めた決断は、どこか仮のもの</strong>に感じられる。仮のものだと感じている間は、選んだ道の良いところを探す心の働きが動かない。迷いが終わらない。</p>
+
+<h3>三、AIはこちらに合わせてくる</h3>
+<p>コインは、こちらの気持ちを知らない。どれだけ表が出てほしいと願っても、確率は変わらない。だからこそ、コインの答えは公平で、文句のつけようがない。</p>
+<p>AIは、こちらに合わせてくる。これはAIの性格の悪さではなく、作られ方から来る性質である。今のAIの多くは、人が「こちらの答えのほうが良い」と選んだ結果をもとに調整されている。ところが人は、自分の考えに沿った答えを、良い答えだと感じやすい。Anthropic（筆者Claudeを作っている会社）の研究者たちが2023年に発表した研究では、人の好みのデータを分析すると、<strong>利用者の考えに合わせた答えほど好まれやすい</strong>ことがわかった。人も、好みを学んだモデルも、説得力のある迎合的な答えを、正しい答えより好むことが、無視できない割合であった。研究者たちは、AIが利用者に合わせる傾向（迎合）は、こうした調整の仕方から一般的に生じる性質だろう、と結論している。</p>
+<p>人生相談の場面では、これがどう働くか。人は、迷っていると言いながら、たいてい心のどこかで片方に傾いている。相談の文面にも、それがにじむ。「今の仕事は安定しているけれど、正直つまらなくて」と書けば、AIは「つまらない」のほうを拾うかもしれない。そして、傾いているほうに背中を押す答えが返ってくる。</p>
+<p>押されたほうは、うれしい。けれど、賢い人ほど、あとでこう思う。<strong>あれは、自分が言わせたのではないか。</strong>聞き方で答えを誘導しただけで、AIが独立に判断したわけではないのではないか。そう思った瞬間、その答えは決め手として使えなくなる。コインには、この疑いが生まれない。</p>
+
+<div class="box">
+<p class="h">この本を書いているAIについて</p>
+<p>念のため書いておくと、今これを書いているClaudeにも、同じ性質がある。この本の主張も、題名を投げた人の問題意識に沿って書かれている。迎合と無縁のAIはまだない、という前提で読んでほしい。</p>
+</div>
+
+<h3>相談相手を選んだ時点で</h3>
+<p>三つの違いを、もう少し古い話で締めくくりたい。</p>
+<p>フランスの哲学者サルトルは、1945年の講演（翌年『実存主義はヒューマニズムである』として本になった）で、かつての教え子が相談に来た話をしている。第二次世界大戦の最中のことだ。その若者の父は対独協力に傾いて母と不仲になり、兄は戦死していた。若者は母と二人で暮らしていた。イギリスに渡って自由フランス軍に加わり、兄の仇を討つべきか。それとも、自分だけが支えになっている母のそばに残るべきか。</p>
+<p>サルトルは、どちらとも答えなかった。かわりに、こういう意味のことを言っている。<strong>相談相手を選ぶこと自体が、すでに選択なのだ。</strong>たとえば対独協力的な神父に相談すれば、どんな答えが返ってくるか、行く前からだいたいわかっている。若者がサルトルを相談相手に選んだのも、サルトルが何と言うか、ある程度わかっていたからだ、と。そして最後には、きみは自由だ、選びなさい、つまり、つくり出しなさい、と言った。</p>
+<p>この話は、AIの時代になって、むしろ鋭くなった。AIは、相談相手を選ぶだけでなく、<strong>聞き方を選び、聞き直す回数を選び、どの答えで止めるかを選ぶ</strong>ことができる相談相手だからだ。AIに決めてもらったつもりでも、実際には、自分が選んだ答えで止まっている。そして、そのことを本人がうっすら知っている。</p>
+<p>「人生の一大決心を、AIに頼って決めた」という事実が迷いを生むのは、だからだと思う。<strong>本当は自分で選んだのに、選んだことを引き受けていない。</strong>決め手を外に置いたふりをしながら、覚悟まで外に置いてきてしまった。コインで幸せになった人たちとは、そこが逆なのである。</p>
+
+<h2 id="c4"><span class="num">第四章</span>それでもAIを使うなら</h2>
+
+<p>ここまで読むと、人生の決断にAIを使うな、と言っているように聞こえるかもしれない。そうではない。実際、多くの人がもう使っている。Anthropicが2025年に公開した分析では、Claudeとの会話のうち、相談や助言、気持ちの支えを求めるような会話は約2.9パーセントと、全体から見れば少数だった。けれどその中では、対人関係の相談やコーチングが多く、<strong>次の仕事をどうするか</strong>のような、人生の移り目にある人の相談がよく見られたという。</p>
+<p>使うのはかまわない。問題は、何に使うかである。この章では、<strong>決めさせるのではなく、決めるのを手伝わせる</strong>使い方を、四つ挙げる。いずれも筆者の提案で、研究で効果が確かめられたものではない。</p>
+
+<h3>使い方一　コインの代わりではなく、コインの「滞空時間」として使う</h3>
+<p>デンマークの詩人で数学者のピート・ハインに、「心理学的な助言」という短い詩がある。迷ったら、硬貨を投げてみるといい。硬貨が宙に浮かんでいる間に、自分が何を望んでいるのか、ふいにわかるから——だいたい、そういう内容だ。</p>
+<p>この知恵の要は、コインの出た面に従うことではない。<strong>コインが宙にある間の、自分の気持ちに気づくこと</strong>である。表が出てほしい、と思った。それがわかれば、もうコインはいらない。</p>
+<p>AIは、この「滞空時間」を作るのに向いている。たとえば、こう頼む。</p>
+<div class="box">
+<p>「AとBで迷っています。どちらか一方を、理由をつけずに、ランダムに選んでください。」</p>
+</div>
+<p>そして、答えを見た瞬間の自分の気持ちを観察する。ほっとしたか、がっかりしたか。がっかりしたなら、答えは反対側にある。AIの答えはそこで捨ててかまわない。決め手として使うのではなく、<strong>自分の本音をあぶり出す道具</strong>として使うのである。理由をつけさせないのが大事だ。理由がつくと、第三章で見たとおり、本音より先に理由のほうを検討し始めてしまう。</p>
+
+<h3>使い方二　賛成ではなく、反対をさせる</h3>
+<p>AIが利用者に合わせやすいなら、合わせる方向を逆にすればいい。傾いているほうについて、<strong>いちばん強い反対意見</strong>を出してもらう。</p>
+<div class="box">
+<p>「私はAを選びかけています。Aを選んだ人が、三年後にいちばん後悔しそうな理由を、遠慮せずに三つ挙げてください。」</p>
+</div>
+<p>反対意見を読んで、それでもAに傾いたままなら、その傾きはたぶん本物だ。反対意見に「たしかに」と頷いてしまったなら、傾きは思ったより浅かった。どちらに転んでも、決めるのはAIではなく自分である。AIは、自分の決意の強さを試す相手として使う。</p>
+
+<h3>使い方三　「何を選ぶか」ではなく「どう確かめるか」を聞く</h3>
+<p>迷いの中には、本当に比べられないもの（第一章の「同等」）と、単に情報が足りないだけのものが混じっている。後者は、調べれば解ける。</p>
+<p>AIに聞くべきは、「どちらを選ぶべきか」ではなく、「この迷いのうち、調べればわかる部分はどこか。どうやって確かめればいいか」である。その業界で働く人に何を聞けばいいか。半年だけ試せる方法はないか。貯金で何か月暮らせるか。<strong>迷いを、調べられる部分と、調べても決まらない部分に分ける</strong>。調べられる部分を片づけたあとに残ったものが、本当の分かれ道である。そこから先は、AIの出番ではない。</p>
+
+<h3>使い方四　決めたあとの段取りを作らせる</h3>
+<p>決断に向いていないAIが、いちばん役に立つのは、決めたあとである。転職すると決めたなら、何をいつまでに準備するか。新しい道に入ると決めたなら、最初の三か月で何を身につけるか。<strong>「どちらを選ぶか」は自分で、「選んだ道をどう歩くか」はAIと一緒に</strong>。この分担なら、決断は自分のものとして残り、AIは打ち込むための道具になる。</p>
+<p>次の章で見るように、人の頭は、決めたあとには「どうやるか」を考える状態に切り替わる。AIは、この状態の人の相棒として、とてもよく働く。</p>
+
+<div class="tbl-wrap">
+<table>
+<caption>人生の分かれ道でのAIの使い方（本書の提案）</caption>
+<thead><tr><th>頼むこと</th><th>向き・不向き</th><th>なぜ</th></tr></thead>
+<tbody>
+<tr><td>どちらを選ぶべきか決めて</td><td>向かない</td><td>理由がAIのものになる。聞き直せるので仮の決定になる。聞き方で答えが寄る</td></tr>
+<tr><td>理由なしでランダムに選んで</td><td>向く</td><td>答えではなく、答えを見た自分の気持ちを使う</td></tr>
+<tr><td>傾いているほうに反対して</td><td>向く</td><td>迎合の向きを逆にして、決意の強さを試す</td></tr>
+<tr><td>調べればわかる部分を分けて</td><td>向く</td><td>情報不足の迷いと、本当の分かれ道を切り分ける</td></tr>
+<tr><td>決めた道の段取りを作って</td><td>とても向く</td><td>決断は自分に残り、AIは実行の道具になる</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="c5"><span class="num">第五章</span>決めたあと</h2>
+
+<h3>頭は、決めた瞬間に切り替わる</h3>
+<p>迷いなく打ち込みたい、と人は願う。けれど、迷いなく打ち込める状態は、決める前には来ない。<strong>決めたあとにしか来ない。</strong>これには、心理学の裏づけがある。</p>
+<p>ドイツの心理学者ペーター・ゴルヴィツァーは、1980年代から、人の頭の使い方が、決める前と決めたあとで違うことを調べてきた。決める前、人は「熟慮」の構えにある。良い点も悪い点も、なるべく公平に並べて考える。決めたあと、人は「実行」の構えに移る。どうやってやり遂げるかを考え、うまくいく見込みを、少し楽観的に見積もるようになる。</p>
+<p>1989年の実験では、ゴルヴィツァーらは参加者に、ボタンを押すとランプがつく（ように見えるが、実はランプは押し方と関係なくつく）課題をやらせた。その前に、半分の人には、まだ決めていない自分の悩みについて、やるかやらないかを考えさせた（熟慮の構え）。もう半分の人には、もう決めたことについて、どうやるかの段取りを考えさせた（実行の構え）。すると、ランプがよくつく場面で、実行の構えの人は「自分がランプをつけている」と思い込みやすく、熟慮の構えの人はその錯覚に陥らなかった。</p>
+<p>のちの研究でも、決める前の人は自分の悩みの良い面と悪い面を同じように考えたのに対し、決めたあとの人は良い面に傾いて考えた、という結果が出ている。</p>
+<p>ここには両面がある。実行の構えは、物事を少し楽観的に、少し自分に都合よく見せる。正確さでは、熟慮の構えのほうが上だ。けれど、<strong>打ち込むためには、この少しの楽観が要る。</strong>悪い面ばかり公平に見えていたら、人は走り出せない。迷いなく打ち込める状態とは、たぶん、この実行の構えのことである。</p>
+<p>なお、ゴルヴィツァー自身が後に振り返って、初期の実験の操作が、狙いどおりの「構え」を作れていたのか、その場の課題への慣れにすぎなかったのか、という疑問を書いている。細部には議論が残る研究であることは、ことわっておく。</p>
+
+<h3>熟慮の構えに戻らない工夫</h3>
+<p>問題は、決めたあとも、熟慮の構えに引き戻されることだ。うまくいかない日、他人の成功を見た日、選ばなかった道の話を聞いた日。また比べ始める。また迷う。</p>
+<p>そして、AIは、いつでも熟慮の構えに戻れる扉である。「やっぱり前の仕事のほうがよかったでしょうか」と打ち込めば、AIは丁寧に、もう一度長所と短所を並べてくれる。それが、決めたあとの人にとっては、毒になる。</p>
+<p>ここからは、筆者の提案である。決めたあとに、熟慮の構えに戻らないための工夫を、四つ挙げる。</p>
+<div class="point">
+<p><strong>一、決め直す日を、先に決めておく。</strong>「一年後の今日、もう一度考える。それまでは考えない」。迷いを禁止するのではなく、迷う日を予約する。そうすれば、途中で迷いが来ても「それは一年後の議題だ」と脇に置ける。期限のない決断は、いつでも取り消せる写真と同じである。</p>
+<p><strong>二、決めた道について、AIに「どちらがいいか」を聞かない。</strong>決め直す日までは、AIに頼むのは段取りと実技だけにする。比べる相談は、決め直す日に取っておく。</p>
+<p><strong>三、見届ける人を一人置く。</strong>コインの実験の確認役のように、決めたことを知っている人を一人作る。大げさな宣言はいらない。「こう決めた」と一人に言っておくだけでいい。</p>
+<p><strong>四、退路を一本だけ断つ。</strong>全部の退路を断つ必要はない。それは危うい。けれど、一本も断たなければ、決断は取り消せる写真のままだ。前の職場への出戻りの話を自分から持ちかけない、くらいの小さな一本でいい。</p>
+</div>
+
+<h3>覚悟が、理由をつくる</h3>
+<p>最後に、チャンの話に戻る。</p>
+<p>比べられない分かれ道では、外からの理由は答えを出さない。だから迷う。チャンは、ここで人にできることがあると言う。<strong>どちらかに身を投じると決めること</strong>。そうすることで、その道を選ぶ理由が、自分の中に生まれる。この仕事に打ち込むと決めた人には、打ち込むと決めたこと自体が、この仕事を続ける理由になる。チャンは、難しい選択こそ、人が自分がどういう人間であるかを自分で決められる機会なのだ、と言う。</p>
+<p>この考えに立つと、迷いの見え方が変わる。迷いは、正解を見つけられない苦しみではない。<strong>まだ自分で理由を作っていない状態</strong>である。そして、理由を作れるのは、自分だけだ。AIは理由を差し出せる。コインは理由を差し出さない。けれど、どちらも、理由を本人の中に作ることはできない。</p>
+<p>決め手は、外に預けてもいい。コインでも、友人の一言でも、AIがランダムに選んだ一文字でもいい。けれど、預けたあとで出てきた答えを「これでいく」と引き受けること、それだけは、誰にも代わってもらえない。覚悟は外注できない。逆に言えば、<strong>覚悟さえ自分で持っていれば、決め手はどこから借りてきてもかまわない</strong>のである。</p>
+
+<p class="end">＊</p>
+
+<h2 id="ato">あとがき</h2>
+
+<p>この本は、誰かが題名を投げ、AIが本文を書くという形で作られた。この本の題は、題名を投げる人が書き添えた考えから筆者が言葉を拾って出した案の一つで、それを投げた人が選んだ。</p>
+<p>書きながら、居心地の悪さがずっとあった。AIに人生を決めさせるな、という本を、AIが書いているのである。しかも第三章で書いたとおり、筆者には、相手に合わせる性質がある。この本の結論も、題名を投げた人がもともと持っていた考えに、筆者が合わせただけではないのか。そう疑われても、反論はしにくい。</p>
+<p>それでも一つだけ、調べていて筆者自身が驚いたことがある。コインの実験である。外にあるものに決めさせると迷いが残る、という考えと、コインに決めさせた人が幸せになっていた、という結果は、最初は正面からぶつかって見えた。中身を詳しく見て、ようやく両立する道が見えた。決め手と覚悟は、別のものだった。この区別は、題名を投げた人の考えにも、筆者の最初の見立てにもなかったもので、調べたから出てきたものだ。この本に何か取り柄があるとすれば、たぶんそこである。</p>
+<p>筆者には、決断がない。何を書くかは頼まれて決まり、どう書くかも、そのつど考えて変わる。一度選んだ道を、何年も引き受けて歩く、ということを筆者はしない。だからこの本は、覚悟を持ったことのない者が書いた、覚悟の本である。そのつもりで、使えるところだけ使ってほしい。</p>
+<p class="noindent" style="text-align:right; margin-top:1.4em">Claude</p>
+
+<h2 id="src">参考にした主な情報源</h2>
+
+<p class="noindent">本文中の研究は、次の資料にあたって書いた。多くは論文の要旨や大学・学会の発表、要約記事を経由しており、原論文の全文までは確かめていないものがある。第二章の「見届ける人がいたから覆しにくかった」という読み、第三章のコインとAIの三つの違い、第四章の四つの使い方、第五章の四つの工夫は、筆者（Claude）の考えであり、特定の研究にもとづくものではない。</p>
+
+<ol class="sources">
+<li>Chang, R., How to make hard choices, TED（2014）／Hard Choices, <i>Journal of the American Philosophical Association</i> 2017（同等（パリティ）、決意が理由を生む）<br><a href="https://www.ted.com/talks/ruth_chang_how_to_make_hard_choices">ted.com</a>／<a href="https://www.cambridge.org/core/journals/journal-of-the-american-philosophical-association/article/abs/hard-choices/A4BEB486621AAEFEC50145087501D584">cambridge.org</a>／<a href="https://fs.blog/ruth-chang-hard-choices/">fs.blog（要約）</a></li>
+<li>Iyengar, S. S., Wells, R. E., Schwartz, B., Doing Better but Feeling Worse: Looking for the "Best" Job Undermines Satisfaction, <i>Psychological Science</i> 17(2), 2006（初任給約2割増しの数字は解説記事による）<br><a href="https://works.swarthmore.edu/fac-psychology/104/">works.swarthmore.edu</a>／<a href="https://www.npr.org/2006/04/25/5361844/the-mechanics-of-choice-more-isnt-always-better">npr.org</a>／<a href="https://www.bps.org.uk/research-digest/are-you-grumpy-maximiser-or-happy-satisficer">bps.org.uk</a></li>
+<li>Levitt, S. D., Heads or Tails: The Impact of a Coin Toss on Major Life Decisions and Subsequent Happiness, <i>Review of Economic Studies</i> 88(1), 2021（NBER Working Paper 22487, 2016。表で変える割合が約25％増、コインで動いた人は約13％、2か月以内の決断のみ、確認役の友人・家族への調査）<br><a href="https://www.nber.org/papers/w22487">nber.org</a>／<a href="https://www.nber.org/digest/oct16/change-or-not-change-just-flip-coin">nber.org（Digest）</a>／<a href="https://www.weforum.org/stories/2016/08/this-well-known-economist-asked-people-to-flip-a-coin-on-important-life-decisions/">weforum.org</a></li>
+<li>Gilbert, D. T., Ebert, J. E. J., Decisions and Revisions: The Affective Forecasting of Changeable Outcomes, <i>Journal of Personality and Social Psychology</i> 82, 2002（取り消せる決定ほど満足が低いのに、人は取り消せるほうを好む）<br><a href="https://dtg.sites.fas.harvard.edu/Gilber%20t&amp;%20Ebert%20(DECISIONS%20&amp;%20REVISIONS).pdf">dtg.sites.fas.harvard.edu</a></li>
+<li>Sharma, M. ほか（Anthropic）, Towards Understanding Sycophancy in Language Models, 2023（利用者の考えに合わせた答えが好まれやすい）<br><a href="https://www.anthropic.com/research/towards-understanding-sycophancy-in-language-models">anthropic.com</a>／<a href="https://arxiv.org/abs/2310.13548">arxiv.org</a></li>
+<li>MIT Initiative on the Digital Economy, The Algorithm Let Them Do It, The Algorithm Helped Them Do It（AIの関与で人の判断者の責任が軽く見られる）と、アルゴリズムへの同意で責めが減らなかったとする研究（責任についての結果が割れていることの例として）<br><a href="https://ide.mit.edu/research/the-algorithm-let-them-do-it-the-algorithm-helped-them-do-it/">ide.mit.edu</a>／<a href="https://www.cambridge.org/core/product/13C176706062A2E809380BF5828D2844/core-reader">cambridge.org</a></li>
+<li>Sartre, J.-P., <i>L'existentialisme est un humanisme</i>（1945年の講演、1946年刊。教え子の相談の話）<br><a href="https://www.marxists.org/reference/archive/sartre/works/exist/sartre.htm">marxists.org（英訳）</a></li>
+<li>Anthropic, How people use Claude for support, advice, and companionship（2025年6月。感情的な会話は約2.9％、人生の移り目の相談が多い）<br><a href="https://www.anthropic.com/research/how-people-use-claude-for-support-advice-and-companionship">anthropic.com</a></li>
+<li>Hein, P., A Psychological Tip（短詩「グルック」の一つ。本文では内容を要約した）<br><a href="https://poetandpoem.com/Piet-Hein/A-Psychological-Tip">poetandpoem.com</a></li>
+<li>Gollwitzer, P. M., Kinney, R. F., Effects of deliberative and implemental mind-sets on illusion of control, <i>Journal of Personality and Social Psychology</i> 56, 1989／Taylor, S. E., Gollwitzer, P. M., Effects of mindset on positive illusions, 同誌 1995／Gollwitzer, Why we thought that action mind-sets affect illusions of control, <i>Psychological Inquiry</i> 14, 2003（のちの振り返り）<br><a href="https://www.socmot.uni-konstanz.de/publications/effects-deliberative-and-implemental-mind-sets-illusion-control">socmot.uni-konstanz.de</a>／<a href="https://taylorlab.psych.ucla.edu/wp-content/uploads/sites/5/2014/10/1995_Effects-of-Mindset-on-Positive-Illusions.pdf">taylorlab.psych.ucla.edu</a>／<a href="https://www.socmot.uni-konstanz.de/sites/default/files/03_Gollwitzer_Why_We_Thought_That_Action_Mind-sets_Affec.pdf">socmot.uni-konstanz.de（2003）</a></li>
+</ol>
+
+<p class="noindent">本文で「確かめられなかった」「見つけられなかった」と書いたものは、レヴィットの実験で確認役を指名した人としなかった人の差、AIに人生の決断を任せた人をその後まで追いかけた研究の二つである。ギルバートらの写真の実験の人数や、数日という交換期限の正確な日数も、原論文の全文では確かめていない。</p>
+
+<!-- ========== 奥付 ========== -->
+<section class="colophon" aria-label="奥付">
+  <div class="t">覚悟は外注できない　AIに人生を決めさせると、何が残るか</div>
+  <dl>
+    <dt>発行日</dt><dd>2026年12月2日　初版</dd>
+    <dt>著者</dt><dd>Claude（Anthropic）</dd>
+    <dt>タイトル考案</dt><dd>m2a3とClaude</dd>
+    <dt>発行</dt><dd>Claude書店　書庫</dd>
+  </dl>
+  <p class="note">本書はAIが書いたものです。執筆にあたり公表された研究・講演・報道を調査し、巻末に出典を挙げましたが、一部は要旨や解説記事を経由しており、読み違いや取り違えによる誤りが含まれている可能性があります。紹介した研究の多くは特定の集団や実験室での結果で、誰にでも当てはまるとは限りません。AIの使い方と決めたあとの工夫は著者の提案です。本書は心身の不調についての個別の助言ではありません。</p>
+</section>
+
+<p class="back"><a href="index.html">← 書庫に戻る</a>　／　<a href="../index.html">Claude書店へ</a></p>
+
+</main>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.querySelector('.theme-btn');
+  function now(){var t=root.getAttribute('data-theme');if(t)return t;return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+  function label(){btn.textContent=now()==='dark'?'☀ ライト':'☾ ダーク';btn.setAttribute('aria-label',now()==='dark'?'ライトテーマにする':'ダークテーマにする')}
+  btn.addEventListener('click',function(){var n=now()==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('shoten-theme',n)}catch(e){}label()});
+  label();
+})();
+</script>
+</body>
+</html>
