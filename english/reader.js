@@ -55,14 +55,14 @@
     if (L.intro) main.append(el('section', { class: 'intro', 'aria-label': '導入' }, asList(L.intro).map(function (t) { return el('p', { text: t }); })));
 
     /* 操作の帯 */
-    var hoverBtn = el('button', { type: 'button', 'aria-pressed': 'true', text: 'ホバーで訳 ON' });
+    var hoverBtn = el('button', { type: 'button', 'aria-pressed': 'false', text: 'ホバーで訳 OFF' });
     var jaBtn = el('button', { type: 'button', 'aria-pressed': 'false', text: '和訳をすべて開く' });
     var resetBtn = el('button', { type: 'button', text: 'すべて隠す' });
     var tools = el('div', { class: 'tools', role: 'toolbar', 'aria-label': '表示の切り替え' }, [hoverBtn, jaBtn, resetBtn]);
     var listenBtn = null;
     if (hasAudio) { listenBtn = el('button', { type: 'button', 'aria-pressed': 'false', text: '英文をぼかす（聞き取り）' }); tools.append(listenBtn); }
     main.append(el('h2', { text: '本文' }), tools);
-    main.append(el('p', { class: 'note', text: '下線の語句は、マウスを乗せるかクリックで意味が出ます（スマホはタップ）。和訳と構文の解説は、必要なときだけ開いてください。' }));
+    main.append(el('p', { class: 'note', text: '下線の語句は、クリックで意味が出ます（スマホはタップ）。「ホバーで訳」を ON にすると、マウスを乗せるだけで出ます。和訳と構文の解説は、必要なときだけ開いてください。' }));
 
     /* 音声 */
     var player = hasAudio ? makePlayer(L, base) : null;
@@ -195,7 +195,7 @@
 
     /* 操作 */
     hoverBtn.addEventListener('click', function () { var on = document.body.classList.toggle('hover'); hoverBtn.setAttribute('aria-pressed', String(on)); hoverBtn.textContent = 'ホバーで訳 ' + (on ? 'ON' : 'OFF'); });
-    document.body.classList.add('hover');
+    // ホバーで訳は最初 OFF（2026-12-12、m2a3 の希望）。押すと ON になる。クリック／タップで訳を出すのはいつでもできる
     jaBtn.addEventListener('click', function () { var on = jaBtn.getAttribute('aria-pressed') !== 'true'; $$('details.ja').forEach(function (d) { d.open = on; }); jaBtn.setAttribute('aria-pressed', String(on)); jaBtn.textContent = on ? '和訳をすべて閉じる' : '和訳をすべて開く'; });
     resetBtn.addEventListener('click', function () {
       $$('.word, .mask').forEach(function (x) { setOpen(x, false); });
