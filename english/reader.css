@@ -47,7 +47,6 @@ main{max-width:38em; margin:0 auto; padding:0 16px 80px}
 .head .label{font-size:12px; letter-spacing:.3em; color:var(--accent); font-weight:600}
 .head h1{font-size:clamp(24px,6vw,34px); font-weight:800; line-height:1.5; margin:.4em 0 .3em; letter-spacing:.05em}
 .head .meta{font-size:13px; color:var(--ink-soft)}
-.caution{font-size:13px; color:var(--ink-soft); margin:1.2em 0 0}
 
 /* 日本語の導入（予告編） */
 .intro{border-left:3px solid var(--accent); padding:.3em 0 .3em 1.1em; margin:2em 0}

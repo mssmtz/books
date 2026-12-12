@@ -47,8 +47,7 @@
     var head = el('header', { class: 'head' }, [
       L.label ? el('div', { class: 'label', text: L.label }) : null,
       el('h1', { text: L.title }),
-      L.meta ? el('div', { class: 'meta', text: L.meta }) : null,
-      el('p', { class: 'caution', text: 'この教材はAI（Claude）が資料を調べて書いたものです。Claudeは誤った情報を書くことがあります。確かめたいときは、下の出典にあたってください。' })
+      L.meta ? el('div', { class: 'meta', text: L.meta }) : null
     ]);
     main.append(head);
 
