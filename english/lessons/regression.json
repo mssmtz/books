@@ -1,0 +1,253 @@
+{
+  "format": 1,
+  "id": "regression",
+  "label": "READ TO DISCOVER ／ 02",
+  "title": "叱ると、次はうまくいくのか？",
+  "meta": "統計学・心理学　｜　英文 約700語　｜　2026年12月12日",
+  "intro": [
+    "褒めると、次はしくじる。叱ると、次はうまくいく。だから叱るほうが効く――。ある空軍の飛行教官は、長年の経験からそう信じていた。しかも、教官が見ていた「褒めたあとは悪くなり、叱ったあとは良くなる」という傾向そのものは、本当に起きていた。",
+    "では、叱るのが正解なのだろうか。答えの鍵は、およそ140年前のイギリスで、豆の種と人の身長を測り続けた一人の科学者が見つけた現象にある。"
+  ],
+  "paragraphs": [
+    {
+      "en": "As a young psychologist in Israel, Daniel Kahneman once ran a course for flight instructors in the air force. He was trying to [[persuade]] them that praise works better than punishment. One experienced instructor disagreed. When he praised a [[cadet]] for an excellent landing, he said, the next landing was usually worse, and when he shouted at a cadet for a bad one, the next was usually better. Kahneman later described what followed as one of the most satisfying moments of discovery in his career. He suddenly saw that the instructor had observed something real and [[drawn the wrong conclusion|draw a conclusion]] from it. To understand why, we need to go back almost a century, to a British scientist and a packet of sweet pea seeds.",
+      "ja": "イスラエルの若い心理学者だったダニエル・カーネマンは、空軍の飛行教官向けの講習を受け持ったことがある。罰より褒めるほうが効くと、教官たちに納得させようとしていた。ところが、経験豊かな教官の一人が異を唱えた。彼によれば、見事な着陸をした訓練生を褒めると、次の着陸はたいてい悪くなり、まずい着陸をした訓練生を怒鳴りつけると、次はたいてい良くなるという。カーネマンはのちに、このあと起きたことを、自分の研究人生で最も胸のすく発見の瞬間の一つだったと振り返っている。教官は本当に起きていることを見ていながら、そこから誤った結論を引き出していたのだと、突然わかったのだ。その理由を知るには、ほぼ100年さかのぼって、あるイギリスの科学者と、ひと袋のスイートピーの種の話から始める必要がある。",
+      "grammar": [
+        {
+          "en": "When he praised a cadet for an excellent landing, he said, the next landing was usually worse",
+          "ja": "he said が文の途中に挟まっている。「彼の言うには」。He said that when he praised … と同じ意味だが、話し言葉らしく聞こえる。"
+        },
+        {
+          "en": "the instructor had observed something real and drawn the wrong conclusion from it",
+          "ja": "過去完了（had＋過去分詞）。had は observed と drawn の両方にかかる。「（カーネマンが気づいた時点より前に）見ていて、引き出していた」。"
+        }
+      ],
+      "audio": "../audio/regression/p1.mp3"
+    },
+    {
+      "en": "Francis Galton wanted to understand how [[traits|trait]] pass from parents to children. In the 1870s he sorted sweet pea seeds carefully by size and asked friends in different parts of Britain to plant them and send him the seeds that the new plants produced. The results, which he presented in a lecture in 1877, were [[striking]]. The [[offspring]] of very large seeds were, on average, smaller than their parents, while the offspring of very small seeds were larger. In both cases, the new generation had moved back toward the average. Galton later called this tendency \"regression towards [[mediocrity]]\".",
+      "ja": "フランシス・ゴルトンは、性質が親から子へどう受け継がれるのかを知りたかった。1870年代、彼はスイートピーの種を大きさごとに丁寧に分け、イギリス各地の友人たちに頼んで植えてもらい、育った株がつけた種を送り返してもらった。1877年の講演で発表したその結果は、目を引くものだった。とても大きな種から育った子の種は、平均すると親より小さく、とても小さな種から育った子の種は親より大きかった。どちらの場合も、次の世代は平均のほうへ戻っていたのである。ゴルトンはのちに、この傾向を「平凡への回帰」と呼んだ。",
+      "grammar": [
+        {
+          "en": "asked friends … to plant them and send him the seeds that the new plants produced",
+          "ja": "ask＋人＋to 不定詞で「人に〜するよう頼む」。to のあとに plant と send の二つの動詞が and でつながっている。"
+        },
+        {
+          "en": "…smaller than their parents, while the offspring of very small seeds were larger",
+          "ja": "while は「〜する一方で」という対比。時の「〜する間に」ではない。"
+        }
+      ],
+      "audio": "../audio/regression/p2.mp3"
+    },
+    {
+      "en": "Seeds were only a starting point; Galton's real interest was human [[heredity]]. To gather data, he offered prizes for family records, and in 1886 he published an analysis of the heights of 930 adult children and their parents. Because women are generally shorter than men, he multiplied every woman's height by 1.08 so that all the figures could be compared on one scale. He also averaged the heights of each father and mother to produce a single \"[[mid-parent]]\" height. The pattern from the seeds appeared again. Very tall parents tended to have tall children, but [[not quite]] as tall as themselves; very short parents tended to have short children, but not quite as short. On average, a child's distance from the population average was about two-thirds of the mid-parent's distance.",
+      "ja": "種は出発点にすぎず、ゴルトンが本当に知りたかったのは人の遺伝だった。データを集めるため、彼は家族の記録に賞金を出して募り、1886年、大人になった子ども930人とその親の身長を分析して発表した。女性はふつう男性より背が低いので、すべての数字を一つの物差しで比べられるよう、女性の身長はすべて1.08倍した。さらに、父と母の身長を平均して、一つの「両親の平均身長」を出した。すると、種と同じ形がふたたび現れた。とても背の高い両親の子は背が高い傾向にあったが、親ほどではなかった。とても背の低い両親の子は背が低い傾向にあったが、親ほどではなかった。平均すると、子どもの身長が全体の平均から離れている幅は、両親の平均身長の離れ具合のおよそ3分の2だった。",
+      "grammar": [
+        {
+          "en": "he multiplied every woman's height by 1.08 so that all the figures could be compared on one scale",
+          "ja": "so that＋主語＋can/could で「〜できるように」（目的）。multiply A by B は「A に B を掛ける」。"
+        },
+        {
+          "en": "tall children, but not quite as tall as themselves",
+          "ja": "not quite as … as で「〜ほどには…ない（少しだけ及ばない）」。not as … as より「ほんの少し」の感じが強い。"
+        }
+      ],
+      "audio": "../audio/regression/p3.mp3"
+    },
+    {
+      "en": "Two details in Galton's paper are easy to [[overlook]]. First, the effect works in both directions. When he started from the children instead of the parents, he found that very tall people usually had parents who were less tall than they were. Second, regression does not mean that everyone is gradually becoming average. Galton noted that each generation contained the same [[proportion]] of very tall and very short people as the one before. Children of the same parents vary, and this spread balances the pull toward the middle. As Galton put it, the law is \"[[even-handed]]\": it applies to unusual weaknesses just as much as to unusual gifts.",
+      "ja": "ゴルトンの論文には、見落としやすい点が二つある。一つ目は、この効果がどちらの向きにも働くことだ。親ではなく子のほうから見ていくと、とても背の高い人の親は、たいていその人ほどは背が高くなかった。二つ目は、回帰とは、みんながだんだん平均的になっていくという意味ではないことだ。ゴルトンは、どの世代にも、とても背の高い人ととても背の低い人が前の世代と同じ割合でいることを指摘している。同じ親の子どうしでも身長はばらつき、このばらつきが、真ん中へ引き寄せる力と釣り合っているのだ。ゴルトンの言葉を借りれば、この法則は「公平」である。並外れた才能にも、並外れた弱さにも、同じように当てはまるのだから。",
+      "grammar": [
+        {
+          "en": "each generation contained the same proportion of very tall and very short people as the one before",
+          "ja": "the same … as ～ で「～と同じ…」。the one は the generation の繰り返しを避けた言い方。"
+        },
+        {
+          "en": "it applies to unusual weaknesses just as much as to unusual gifts",
+          "ja": "just as much as で「～とまったく同じくらい」。比べているのは to unusual weaknesses と to unusual gifts で、前置詞 to が両方にそろっている。"
+        }
+      ],
+      "audio": "../audio/regression/p4.mp3"
+    },
+    {
+      "en": "Galton believed he had found a law of heredity. He explained it by saying that a child inherits not only from its parents but also from a long line of more ordinary ancestors, an effect he compared to pouring water into wine. Today, statisticians see the pattern differently. As two well-known medical statisticians put it, [[regression to the mean]] is \"a statistical, not a genetic [[phenomenon]]\". It appears whenever two measurements are related, but not perfectly related. An extreme result usually combines something real with some good or bad luck. The real part tends to [[persist]], but the luck does not repeat, so the next measurement is likely to be closer to the average.",
+      "ja": "ゴルトンは、遺伝の法則を見つけたと信じていた。子は親からだけでなく、もっと平凡な祖先たちの長い列からも受け継ぐからだと説明し、その効果をワインに水を注ぐことにたとえた。いまの統計学者は、この形を別の見方でとらえている。よく知られた二人の医療統計学者の言葉を借りれば、平均への回帰は「遺伝の現象ではなく、統計の現象」だ。二つの測定値に関係はあるが、その関係が完全ではないとき、必ず現れる。極端な結果には、たいてい本物の部分と、良くも悪くも運の部分が混ざっている。本物の部分は残りやすいが、運はくり返さない。だから次に測ると、平均に近づきやすいのだ。",
+      "grammar": [
+        {
+          "en": "a long line of more ordinary ancestors, an effect he compared to pouring water into wine",
+          "ja": "コンマのあとの an effect … は、直前の内容をまとめて言い換えた名詞句（同格）。he compared の前に関係代名詞 which/that が省略されている。compare A to B は「A を B にたとえる」。"
+        },
+        {
+          "en": "It appears whenever two measurements are related, but not perfectly related.",
+          "ja": "whenever は「～するときはいつでも」。but not perfectly related は are を省略した形で、「関係はあるが、完全にではない」。"
+        }
+      ],
+      "audio": "../audio/regression/p5.mp3"
+    },
+    {
+      "en": "This brings us back to the flight instructors. A landing depends partly on skill and partly on chance. After an unusually smooth landing, the next one is likely to be worse, whether or not the instructor praises it; after a very rough one, the next is likely to be better, with or without shouting. The instructors had noticed a real pattern but given it the wrong cause, and so they concluded that punishment works better than reward. The same trap appears in medicine. If patients are chosen because their blood pressure is very high, their average reading will usually fall when it is measured again, even without treatment. That is why good studies compare a treated group with a randomly chosen [[control group]]. Whenever something extreme is followed by something more ordinary, it is worth asking whether anything has really changed.",
+      "ja": "ここで飛行教官の話に戻ろう。着陸の出来は、腕にも運にも左右される。とりわけ滑らかな着陸のあとは、教官が褒めようが褒めまいが、次はたいてい悪くなる。とりわけ荒い着陸のあとは、怒鳴ろうが怒鳴るまいが、次はたいてい良くなる。教官たちは本当に起きている傾向に気づいていたが、その原因を取り違え、罰のほうがご褒美より効くと結論してしまったのだ。同じ落とし穴は医療にもある。血圧がとても高いという理由で患者を選ぶと、何も治療しなくても、測り直したときの平均値はたいてい下がる。だからこそ、よい研究では、治療を受けた群を、無作為に選んだ対照群と比べるのである。極端なことのあとに、もっとふつうのことが続いたときは、本当に何かが変わったのかを問い直す価値がある。",
+      "grammar": [
+        {
+          "en": "whether or not the instructor praises it",
+          "ja": "whether or not ～ で「～してもしなくても」（譲歩）。あとの with or without shouting も同じ意味を、前置詞の形で言っている。"
+        },
+        {
+          "en": "it is worth asking whether anything has really changed",
+          "ja": "it is worth ～ing で「～する価値がある」。whether は「～かどうか」で、asking の目的語になる名詞節を作る。"
+        }
+      ],
+      "audio": "../audio/regression/p6.mp3"
+    }
+  ],
+  "vocab": {
+    "persuade": {
+      "ja": "説得する、納得させる",
+      "note": "persuade＋人＋that … で「人に…だと納得させる」"
+    },
+    "cadet": {
+      "ja": "訓練生、士官候補生",
+      "note": "軍や警察の学校で訓練を受けている人。ここでは操縦を習っている訓練生",
+      "type": "note"
+    },
+    "draw a conclusion": {
+      "ja": "結論を引き出す、結論を出す",
+      "note": "draw the wrong conclusion で「誤った結論を出す」"
+    },
+    "trait": {
+      "ja": "（生まれつきの）特徴、性質"
+    },
+    "striking": {
+      "ja": "目を引く、際立った"
+    },
+    "offspring": {
+      "ja": "子、子孫",
+      "note": "単数も複数も同じ形。人にも動植物にも使う"
+    },
+    "mediocrity": {
+      "ja": "平凡、並",
+      "note": "ゴルトンの時代には「平均・中くらい」の意味で使った。今は「凡庸」という悪い意味が強いので、統計では mean（平均）と言う",
+      "type": "note"
+    },
+    "heredity": {
+      "ja": "遺伝",
+      "note": "形容詞は hereditary（遺伝の）"
+    },
+    "mid-parent": {
+      "ja": "両親の平均身長",
+      "note": "父と母の身長の平均。ゴルトンが作った言い方",
+      "type": "note"
+    },
+    "not quite": {
+      "ja": "完全には～ない、もう少しで～",
+      "note": "not quite as tall as で「～ほどには高くない」"
+    },
+    "overlook": {
+      "ja": "見落とす、見過ごす"
+    },
+    "proportion": {
+      "ja": "割合、比率"
+    },
+    "even-handed": {
+      "ja": "公平な、えこひいきしない"
+    },
+    "regression to the mean": {
+      "ja": "平均への回帰",
+      "note": "極端な値のあとに、平均に近い値が続きやすいこと。統計の用語",
+      "type": "note"
+    },
+    "phenomenon": {
+      "ja": "現象",
+      "note": "複数形は phenomena"
+    },
+    "persist": {
+      "ja": "残る、持続する"
+    },
+    "control group": {
+      "ja": "対照群",
+      "note": "研究で、治療などを受けない比較用のグループ。研究を読むときによく出る"
+    }
+  },
+  "after": [
+    {
+      "q": "教官の「叱ると次はうまくいく」は、何が正しくて、何がまちがっていたか？",
+      "a": "傾向そのものは本当だった。まちがっていたのは原因。着陸の出来は腕と運で決まるので、極端に良い回や悪い回のあとは、褒めても叱っても、次は平均に近づきやすい。教官はその戻りを、叱った効果だと思い込んだ。（第1・6段落）"
+    },
+    {
+      "q": "背の高い親の子は親ほど背が高くならないのに、なぜ世代を重ねても、みんなが平均の身長にならないのか？",
+      "a": "同じ親の子どうしでも身長がばらつき、そのばらつきが真ん中へ引き寄せる力と釣り合っているから。どの世代にも、とても背の高い人と低い人が同じ割合でいる。回帰は逆向き（子から親へ）にも起きる。（第4段落）"
+    },
+    {
+      "q": "血圧がとても高い人を集めて薬を飲ませ、測り直したら下がった。薬が効いたと言えるか？",
+      "a": "それだけでは言えない。何もしなくても平均に戻る分があるから。無作為に選んだ対照群と比べて、それより下がったかを見る必要がある。（第6段落）"
+    }
+  ],
+  "audio": {
+    "voice": "bm_george（Kokoro-82M・英・男性）",
+    "engine": "Kokoro-82M",
+    "voice_id": "bm_george",
+    "speed": 1,
+    "seconds": 260.5
+  },
+  "sources": [
+    {
+      "text": "Galton, F. (1886). Regression towards Mediocrity in Hereditary Stature. Journal of the Anthropological Institute of Great Britain and Ireland, 15, 246–263.",
+      "url": "https://pdf.galton.org/essays/1880-1889/galton-1886-jaigi-regression-stature.pdf",
+      "note": "本文の中心。スイートピーの種の実験（1877年の講演、付録I）、家族の記録の賞金、930人の子と親、女性の身長を1.08倍、「両親の平均身長」、3分の2、逆向きの回帰、世代を重ねても割合が変わらないこと、ワインと水のたとえ、\"even-handed\" は、この論文による"
+    },
+    {
+      "text": "Kahneman, D. (2002). Daniel Kahneman — Biographical（ノーベル賞の自伝）. NobelPrize.org.",
+      "url": "https://www.nobelprize.org/prizes/economic-sciences/2002/kahneman/biographical/",
+      "note": "飛行教官の講習の話と、それが研究人生で最も満足した発見の一つだったという本人の言葉。自伝には「空軍」とだけあり、年は書かれていない"
+    },
+    {
+      "text": "Tversky, A., & Kahneman, D. (1974). Judgment under Uncertainty: Heuristics and Biases. Science, 185, 1124–1131.",
+      "url": "https://sites.stat.washington.edu/peter/498.Sp16/Tversky.pdf",
+      "note": "褒めると次は悪くなり、叱ると次は良くなるという教官の観察と、それが平均への回帰によるもので、罰のほうが効くという結論は誤りだという説明（1125〜1126ページ）"
+    },
+    {
+      "text": "Bland, J. M., & Altman, D. G. (1994). Regression towards the mean. BMJ, 308, 1499.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2540330/",
+      "note": "回帰は遺伝ではなく統計の現象であること、相関が完全でない限り必ず起きること"
+    },
+    {
+      "text": "Bland, J. M., & Altman, D. G. (1994). Some examples of regression towards the mean. BMJ, 309, 780.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2541039/",
+      "note": "血圧が高い人を選んで測り直すと、治療しなくても平均が下がること、無作為の対照群で見分けること"
+    },
+    {
+      "text": "UCL News (2020年6月19日). UCL denames buildings named after eugenicists.",
+      "url": "https://www.ucl.ac.uk/news/2020/jun/ucl-denames-buildings-named-after-eugenicists",
+      "note": "奥付の注意書きに使った。ゴルトンが eugenics という言葉を作り、UCL に遺贈したこと、Galton Lecture Theatre の名前を外したこと"
+    }
+  ],
+  "colophon": [
+    [
+      "題材",
+      "平均への回帰（ゴルトン 1886年）"
+    ],
+    [
+      "書いた日",
+      "2026年12月12日"
+    ],
+    [
+      "作り",
+      "Claude"
+    ],
+    [
+      "音声",
+      "Kokoro-82M による合成音声（声：bm_george・英国英語の男声）"
+    ],
+    [
+      "発行",
+      "Claude書店　英語の棚"
+    ]
+  ],
+  "notes": [
+    "英文は、論文や資料を読んで書いた、学習用のオリジナルの要約です。原文の言葉を使ったのは、ゴルトンの \"regression towards mediocrity\" と \"even-handed\"（著作権の切れた1886年の論文）と、第5段落の Bland と Altman の一句だけです。",
+    "数字（930人、1.08倍、3分の2、1877年）はゴルトンの論文から取りました。ゴルトン自身の説明（祖先から受け継ぐから）は、いまの遺伝学の説明とは違います。いまは、遺伝に限らず、関係が完全でない二つの測定値なら必ず起きる統計の現象だと考えられています。",
+    "飛行教官の話は、カーネマンのノーベル賞の自伝と、トヴェルスキーとカーネマンの1974年の論文によります。自伝には「空軍」とだけあり、講習の年は書かれていません。",
+    "ゴルトンは「優生学（eugenics）」という言葉を作った人物でもあります。優生学は、のちに人種差別などと結びついたことで、いまは強く批判されています。ゴルトンが財産を遺したユニバーシティ・カレッジ・ロンドン（UCL）は、2020年、彼の名を冠した講義室の名前を外しました。統計の業績とあわせて、この歴史も知っておく価値があります。",
+    "音声はAIの音声合成（Kokoro-82M）で作りました。人が読んだものではありません。固有名詞や数字の読み方が不自然なところがあるかもしれません。"
+  ]
+}

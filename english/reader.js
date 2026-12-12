@@ -61,7 +61,7 @@
     var tools = el('div', { class: 'tools', role: 'toolbar', 'aria-label': '表示の切り替え' }, [hoverBtn, jaBtn, resetBtn]);
     var listenBtn = null;
     if (hasAudio) { listenBtn = el('button', { type: 'button', 'aria-pressed': 'false', text: '英文をぼかす（聞き取り）' }); tools.append(listenBtn); }
-    main.append(el('h2', { text: '本文' }), tools);
+    main.append(el('h2', { class: 'sec sec-reading', 'data-en': 'Reading', text: '本文' }), tools);
     main.append(el('p', { class: 'note', text: '下線の語句は、クリックで意味が出ます（スマホはタップ）。色の付いた線は覚えたい重要表現（下の単語帳にも載せた）、灰色の点線はこの分野ならではの言い方の注です。「ホバーで訳」を ON にすると、マウスを乗せるだけで出ます。和訳と構文の解説は、必要なときだけ開いてください。' }));
 
     /* 音声 */
@@ -160,7 +160,7 @@
         mask.addEventListener('click', function () { setOpen(mask, !mask.classList.contains('open')); syncAll(); });
         tbody.append(el('tr', null, [el('td', { lang: 'en', text: k }), el('td', null, [mask])]));
       });
-      main.append(el('h2', { text: '単語帳' }), el('div', { class: 'tools' }, [allBtn]),
+      main.append(el('h2', { class: 'sec sec-vocab', 'data-en': 'Vocabulary', text: '単語帳' }), el('div', { class: 'tools' }, [allBtn]),
         el('table', { class: 'vocab' }, [el('thead', null, [el('tr', null, [el('th', { scope: 'col', text: 'English' }), el('th', { scope: 'col', text: '日本語' })])]), tbody]));
       allBtn.addEventListener('click', function () { var on = allBtn.getAttribute('aria-pressed') !== 'true'; $$('.mask').forEach(function (x) { setOpen(x, on); }); syncAll(); });
       var syncAll = function () { var on = $$('.mask').every(function (x) { return x.classList.contains('open'); }); allBtn.setAttribute('aria-pressed', String(on)); allBtn.textContent = on ? '訳をすべて隠す' : '訳をすべて表示'; };
@@ -168,7 +168,7 @@
 
     /* 読んだあとに */
     // 文字列ならそのまま一文、{q, a} なら問いと、開くと出る答え
-    if (L.after) main.append(el('h2', { text: '読んだあとに' }), el('div', { class: 'after' }, asList(L.after).map(function (t) {
+    if (L.after) main.append(el('h2', { class: 'sec sec-after', 'data-en': 'Check', text: '読んだあとに' }), el('div', { class: 'after' }, asList(L.after).map(function (t) {
       if (typeof t === 'string') return el('p', { text: t });
       return el('details', { class: 'qa' }, [el('summary', { text: t.q }), el('div', { class: 'body', text: t.a })]);
     })));
@@ -182,7 +182,7 @@
         if (s.note) li.append(el('br'), el('span', { class: 'note', text: s.note }));
         ol.append(li);
       });
-      main.append(el('h2', { text: '出典' }), ol);
+      main.append(el('h2', { class: 'sec sec-sources', 'data-en': 'Sources', text: '出典' }), ol);
     }
 
     /* 奥付 */
@@ -193,7 +193,7 @@
       asList(L.notes).forEach(function (t) { col.append(el('p', { class: 'note', text: t })); });
       main.append(col);
     }
-    main.append(el('p', { class: 'back' }, [el('a', { href: 'index.html', text: '← 英語の棚に戻る' }), document.createTextNode('　／　'), el('a', { href: '../index.html', text: 'Claude書店へ' })]));
+    main.append(el('p', { class: 'back' }, [el('a', { href: 'index.html', text: '← 英語の棚に戻る' })]));
 
     /* 操作 */
     hoverBtn.addEventListener('click', function () { var on = document.body.classList.toggle('hover'); hoverBtn.setAttribute('aria-pressed', String(on)); hoverBtn.textContent = 'ホバーで訳 ' + (on ? 'ON' : 'OFF'); });
