@@ -81,6 +81,20 @@ h2{font-size:15px; letter-spacing:.25em; color:var(--ink-soft); font-weight:600;
 }
 .en{scroll-margin-top:64px; border-left:3px solid transparent; margin-left:-14px; padding-left:11px; transition:border-color .2s}
 .en.playing{border-left-color:var(--accent)}
+.en.paused{border-left-color:var(--accent-soft)}   /* 一時停止中は薄い線で場所を残す */
+/* 段落番号：左の余白に出す（「読んだあとに」の答えの「第○段落」と結びつける目印。音声の有無に関係なく出る） */
+main{counter-reset:para}
+.en{position:relative; counter-increment:para}
+.en::before{
+  content:counter(para); position:absolute; right:calc(100% + 10px); top:.55em;
+  font:600 13px/1 "Shippori Mincho","Yu Mincho",serif; color:var(--ink-soft); letter-spacing:0;
+}
+@media (max-width:720px){   /* 余白が狭い画面では、段落の頭に小さく出す */
+  .en::before{position:static; display:inline-block; margin-right:.5em; vertical-align:.15em}
+}
+.say-group{white-space:nowrap; margin-right:.6em}
+.say-group .say{margin-right:.3em}
+.say.stop{padding:1px 8px}
 body.listen .en .w-text, body.listen .en .plain{filter:blur(5px); transition:filter .15s}
 body.listen .en:hover .w-text, body.listen .en:hover .plain, body.listen .en.peek .w-text, body.listen .en.peek .plain{filter:none}
 .word{

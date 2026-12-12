@@ -74,9 +74,7 @@
     (L.paragraphs || []).forEach(function (p, i) {
       var para = el('p', { class: 'en', lang: 'en' });
       if (player && (p.audio || (L.audio && L.audio.full && p.start != null))) {
-        var say = el('button', { type: 'button', class: 'say', 'aria-label': '第' + (i + 1) + '段落を再生', text: '▶ ' + (i + 1) });
-        say.addEventListener('click', function () { player.playPara(i); });
-        para.append(say);
+        para.append(player.paraControls(i));
       }
       var last = 0, m, text = p.en || '';
       marker.lastIndex = 0;
@@ -107,17 +105,8 @@
     });
     main.append(reading);
 
-    // 読み上げ中の段落に印を付ける。全文再生で段落が変わったら、その段落まで画面を送る
-    if (player) {
-      var paraEls = $$('.en');
-      player.onPara = function (i, follow) {
-        paraEls.forEach(function (x, j) { x.classList.toggle('playing', j === i); });
-        if (follow && paraEls[i]) {
-          var r = paraEls[i].getBoundingClientRect();
-          if (r.top < 60 || r.bottom > innerHeight) paraEls[i].scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      };
-    }
+    // 読み上げ中の段落に印を付ける（濃い線＝再生中、薄い線＝一時停止中）。印の付け外しは makePlayer の render がする
+    if (player) player.setParas($$('.en'));
 
     function makeWord(surface, key) {
       var v = vocab[key] || vocab[key.toLowerCase()];
@@ -219,11 +208,20 @@
     var A = L.audio || {}, P = L.paragraphs || [];
     var chain = !A.full && P.length > 0 && P.every(function (p) { return p.audio; });
     var audio = new Audio(); audio.preload = 'none';
+    // mode：null＝止まっている／'all'＝全文再生／'one'＝段落ひとつ。cur＝今の段落（なければ -1）
+    // 押したときの動き：再生中は「一時停止」と「停止」の二つのボタンが出る。一時停止は続きから、停止は頭から（2026-12-12、m2a3 の決定）
     var mode = null, cur = -1, stopAt = null, loop = false, rate = 1;
-    var api = { onPara: null };
+    var api = {}, paraEls = [], paraBtns = [];
     function url(src) { return new URL(src, base).href; }
     function fmt(t) { if (!isFinite(t)) return '--:--'; t = Math.floor(t); return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2); }
-    function mark(i) { cur = i; if (api.onPara) api.onPara(i, mode === 'all'); }
+    function mark(i) {
+      cur = i;
+      if (mode === 'all' && paraEls[i]) {   // 全文再生で段落が変わったら、その段落まで画面を送る
+        var r = paraEls[i].getBoundingClientRect();
+        if (r.top < 60 || r.bottom > innerHeight) paraEls[i].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      render();
+    }
     function start(src, t) {
       var u = url(src);
       if (audio.src !== u) audio.src = u;
@@ -239,9 +237,10 @@
       else { stopAt = p.end != null ? p.end : null; start(A.full, p.start); }
       mark(i);
     }
-    function finish() { audio.pause(); mode = null; stopAt = null; mark(-1); label(); }
+    function finish() { audio.pause(); mode = null; stopAt = null; cur = -1; render(); }   // 停止：印もボタンも元に戻す
 
     var playBtn = el('button', { type: 'button', text: '▶ 全文を再生' });
+    var stopAllBtn = el('button', { type: 'button', class: 'stop', text: '■ 停止', hidden: '' });
     var loopBtn = el('button', { type: 'button', 'aria-pressed': 'false', text: '繰り返し' });
     var time = el('span', { class: 'time', text: '' });
     var rates = el('span', { class: 'rates', role: 'group', 'aria-label': '再生速度' });
@@ -250,19 +249,38 @@
       b.addEventListener('click', function () { rate = r; audio.playbackRate = r; rates.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); });
       rates.append(b);
     });
-    var bar = el('div', { class: 'audio', 'aria-label': '音声' }, [(A.full || chain) ? playBtn : null, loopBtn, rates, time]);
+    var bar = el('div', { class: 'audio', 'aria-label': '音声' }, [(A.full || chain) ? playBtn : null, (A.full || chain) ? stopAllBtn : null, loopBtn, rates, time]);
     if (A.voice) bar.append(el('span', { class: 'time', text: '声：' + A.voice }));
-    function label() { playBtn.textContent = (mode === 'all' && !audio.paused) ? '❚❚ 止める' : '▶ 全文を再生'; }
+
+    // ボタンの文字と段落の印を、今の状態から全部描き直す（状態とずれないように、変わるたびにここを通す）
+    function render() {
+      var playing = !!mode && !audio.paused;
+      playBtn.textContent = mode === 'all' ? (playing ? '❚❚ 一時停止' : '▶ 続きを再生') : '▶ 全文を再生';
+      stopAllBtn.hidden = mode !== 'all';
+      paraBtns.forEach(function (b, j) {
+        var mine = mode === 'one' && cur === j;
+        var on = mine && playing;
+        b.play.textContent = on ? '❚❚' : '▶';   // 段落番号はボタンではなく余白に出す（reader.css の .en::before）
+        b.play.setAttribute('aria-label', '第' + (j + 1) + '段落を' + (on ? '一時停止' : mine ? '続きから再生' : '再生'));
+        b.stop.hidden = !mine;
+      });
+      paraEls.forEach(function (x, j) {
+        var here = !!mode && cur === j;
+        x.classList.toggle('playing', here && playing);
+        x.classList.toggle('paused', here && !playing);
+      });
+    }
 
     playBtn.addEventListener('click', function () {
-      if (mode === 'all' && !audio.paused) { audio.pause(); return; }
-      if (mode === 'all' && cur >= 0) { audio.play(); return; }          // 止めたところから
+      if (mode === 'all') { if (audio.paused) audio.play(); else audio.pause(); return; }   // 一時停止／続きから
+      finish();
       mode = 'all';
       if (chain) playIndex(0); else { stopAt = null; start(A.full, 0); mark(0); }
     });
+    stopAllBtn.addEventListener('click', finish);
     loopBtn.addEventListener('click', function () { loop = !loop; loopBtn.setAttribute('aria-pressed', String(loop)); });
-    audio.addEventListener('play', label);
-    audio.addEventListener('pause', label);
+    audio.addEventListener('play', render);
+    audio.addEventListener('pause', render);
     audio.addEventListener('timeupdate', function () {
       var t = audio.currentTime;
       if (mode === 'all' && !chain) {   // 全文1ファイル：今どの段落かを秒から割り出す
@@ -288,10 +306,21 @@
     });
 
     api.bar = bar;
-    api.playPara = function (i) {
-      if (mode === 'one' && cur === i && !audio.paused) { audio.pause(); return; }   // 同じ段落をもう一度押すと止まる
-      mode = 'one'; playIndex(i);
+    // 段落の頭に置くボタン（再生／一時停止 と 停止）を作って返す
+    api.paraControls = function (i) {
+      var play = el('button', { type: 'button', class: 'say', text: '▶' });
+      var stop = el('button', { type: 'button', class: 'say stop', 'aria-label': '第' + (i + 1) + '段落の再生を停止', text: '■', hidden: '' });
+      play.addEventListener('click', function () {
+        if (mode === 'one' && cur === i) { if (audio.paused) audio.play(); else audio.pause(); return; }   // 一時停止／続きから
+        finish();                     // ほかの段落や全文再生は止めてから
+        mode = 'one'; playIndex(i);  // この段落を頭から
+      });
+      stop.addEventListener('click', finish);
+      paraBtns[i] = { play: play, stop: stop };
+      render();
+      return el('span', { class: 'say-group' }, [play, stop]);
     };
+    api.setParas = function (els) { paraEls = els; render(); };
     return api;
   }
 })();
