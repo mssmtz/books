@@ -72,7 +72,11 @@ h2{font-size:15px; letter-spacing:.25em; color:var(--ink-soft); font-weight:600;
 .audio{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:1em 0 0; font-size:13px}
 .audio .rates{display:flex; gap:4px}
 .audio .time{color:var(--ink-soft); font-variant-numeric:tabular-nums}
-.say{font-size:12px; padding:1px 10px; margin-right:.6em}
+/* 段落の再生・一時停止・停止ボタンは、どれも同じ大きさの枠に同じ大きさの図（.icon）を真ん中に置く */
+.say{display:inline-flex; align-items:center; justify-content:center; width:34px; height:22px; padding:0; margin-right:.6em; vertical-align:3px}
+.icon{width:10px; height:10px; flex:none; display:block}
+.with-icon{display:inline-flex; align-items:center; gap:.45em}
+.with-icon .icon{width:9px; height:9px}
 
 /* 英文 */
 .en{
@@ -94,7 +98,6 @@ main{counter-reset:para}
 }
 .say-group{white-space:nowrap; margin-right:.6em}
 .say-group .say{margin-right:.3em}
-.say.stop{padding:1px 8px}
 body.listen .en .w-text, body.listen .en .plain{filter:blur(5px); transition:filter .15s}
 body.listen .en:hover .w-text, body.listen .en:hover .plain, body.listen .en.peek .w-text, body.listen .en.peek .plain{filter:none}
 .word{

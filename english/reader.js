@@ -28,6 +28,21 @@
     return e;
   }
   function $$(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
+  // 再生・一時停止・停止の記号。文字（▶❚❚■）だとフォントごとに大きさがばらつくので、同じ枠（12×12）の図で描く
+  var ICONS = {
+    play: 'M3 1.5 L11 6 L3 10.5 Z',
+    pause: 'M2.5 1.5 H5 V10.5 H2.5 Z M7 1.5 H9.5 V10.5 H7 Z',
+    stop: 'M2 2 H10 V10 H2 Z'
+  };
+  function icon(name) {
+    var ns = 'http://www.w3.org/2000/svg';
+    var s = document.createElementNS(ns, 'svg');
+    s.setAttribute('viewBox', '0 0 12 12'); s.setAttribute('class', 'icon'); s.setAttribute('aria-hidden', 'true');
+    var p = document.createElementNS(ns, 'path'); p.setAttribute('d', ICONS[name]); p.setAttribute('fill', 'currentColor');
+    s.append(p);
+    return s;
+  }
+  function setBtn(b, name, label) { b.replaceChildren(icon(name)); if (label) b.append(document.createTextNode(label)); }
   function setOpen(x, on) { x.classList.toggle('open', on); x.setAttribute('aria-expanded', String(on)); }
   function asList(v) { return v == null ? [] : Array.isArray(v) ? v : [v]; }
 
@@ -239,8 +254,9 @@
     }
     function finish() { audio.pause(); mode = null; stopAt = null; cur = -1; render(); }   // 停止：印もボタンも元に戻す
 
-    var playBtn = el('button', { type: 'button', text: '▶ 全文を再生' });
-    var stopAllBtn = el('button', { type: 'button', class: 'stop', text: '■ 停止', hidden: '' });
+    var playBtn = el('button', { type: 'button', class: 'with-icon' });
+    var stopAllBtn = el('button', { type: 'button', class: 'with-icon stop', hidden: '' });
+    setBtn(playBtn, 'play', '全文を再生'); setBtn(stopAllBtn, 'stop', '停止');
     var loopBtn = el('button', { type: 'button', 'aria-pressed': 'false', text: '繰り返し' });
     var time = el('span', { class: 'time', text: '' });
     var rates = el('span', { class: 'rates', role: 'group', 'aria-label': '再生速度' });
@@ -255,12 +271,13 @@
     // ボタンの文字と段落の印を、今の状態から全部描き直す（状態とずれないように、変わるたびにここを通す）
     function render() {
       var playing = !!mode && !audio.paused;
-      playBtn.textContent = mode === 'all' ? (playing ? '❚❚ 一時停止' : '▶ 続きを再生') : '▶ 全文を再生';
+      if (mode === 'all') setBtn(playBtn, playing ? 'pause' : 'play', playing ? '一時停止' : '続きを再生');
+      else setBtn(playBtn, 'play', '全文を再生');
       stopAllBtn.hidden = mode !== 'all';
       paraBtns.forEach(function (b, j) {
         var mine = mode === 'one' && cur === j;
         var on = mine && playing;
-        b.play.textContent = on ? '❚❚' : '▶';   // 段落番号はボタンではなく余白に出す（reader.css の .en::before）
+        setBtn(b.play, on ? 'pause' : 'play');   // 段落番号はボタンではなく余白に出す（reader.css の .en::before）
         b.play.setAttribute('aria-label', '第' + (j + 1) + '段落を' + (on ? '一時停止' : mine ? '続きから再生' : '再生'));
         b.stop.hidden = !mine;
       });
@@ -308,8 +325,9 @@
     api.bar = bar;
     // 段落の頭に置くボタン（再生／一時停止 と 停止）を作って返す
     api.paraControls = function (i) {
-      var play = el('button', { type: 'button', class: 'say', text: '▶' });
-      var stop = el('button', { type: 'button', class: 'say stop', 'aria-label': '第' + (i + 1) + '段落の再生を停止', text: '■', hidden: '' });
+      var play = el('button', { type: 'button', class: 'say' });
+      var stop = el('button', { type: 'button', class: 'say stop', 'aria-label': '第' + (i + 1) + '段落の再生を停止', hidden: '' });
+      setBtn(play, 'play'); setBtn(stop, 'stop');
       play.addEventListener('click', function () {
         if (mode === 'one' && cur === i) { if (audio.paused) audio.play(); else audio.pause(); return; }   // 一時停止／続きから
         finish();                     // ほかの段落や全文再生は止めてから
