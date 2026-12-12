@@ -10,7 +10,7 @@
   ],
   "paragraphs": [
     {
-      "en": "Grind a coffee bean into smaller pieces, and you expose more of its surface to water. More surface should mean faster dissolving, so it seems obvious that finer coffee will put more flavor in the cup. Coffee scientists measure this with a number called the [[extraction yield]]: the mass of coffee that [[dissolves|dissolve]] into the drink, divided by the mass of dry coffee you started with. According to the Specialty Coffee Association, coffee most often tastes best when this number falls between 17 and 23 percent. Below that [[range]], it [[tends to|tend to]] taste sour; above it, bitter.",
+      "en": "Grind a coffee bean into smaller pieces, and you [[expose]] more of its surface to water. More surface should mean faster dissolving, so it seems obvious that finer coffee will put more flavor in the cup. Coffee scientists measure this with a number called the [[extraction yield]]: the mass of coffee that dissolves into the drink, divided by the mass of dry coffee you started with. According to the Specialty Coffee Association, coffee most often tastes best when this number falls between 17 and 23 percent. Below that range, it tends to taste sour; above it, bitter.",
       "ja": "コーヒー豆を小さく挽けば、それだけ多くの表面が水に触れる。表面が多ければ溶けるのも速いはずだから、細かい粉ほどカップに多くの味が出るのは当然に思える。コーヒーの研究者は、これを「抽出率」という数字で測る。飲み物に溶け出したコーヒーの質量を、使った乾いた粉の質量で割ったものだ。スペシャルティコーヒー協会によれば、コーヒーはこの数字が17〜23％に収まるとき、いちばんおいしいことが多い。それより低いと酸っぱく、高いと苦くなりがちだ。",
       "grammar": [
         {
@@ -25,7 +25,7 @@
       "audio": "../audio/coffee-grind/p1.mp3"
     },
     {
-      "en": "In 2020, an international team of researchers published a study of espresso in the journal Matter. They first built a mathematical model of how water flows through a tightly packed bed of ground coffee and carries [[soluble]] material out of it. The model made a clear [[prediction]]: the finer the grind, the higher the extraction yield. There were good reasons to expect this. Finer grinding produces more tiny particles, which add surface area; it makes the larger pieces smaller, so dissolved material has a shorter distance to travel; and it slows the water down, giving it more time in contact with the coffee. But the model [[rested on|rest on]] one important [[assumption]]: that water flows [[evenly]] through every part of the bed.",
+      "en": "In 2020, an international team of researchers published a study of espresso in the journal Matter. They first built a mathematical model of how water flows through a tightly packed [[bed]] of ground coffee and carries [[soluble]] material out of it. The model made a clear prediction: the finer the grind, the higher the extraction yield. There were good reasons to expect this. Finer grinding produces more tiny particles, which add surface area; it makes the larger pieces smaller, so dissolved material has a shorter distance to travel; and it slows the water down, giving it more time in contact with the coffee. But the model [[rested on|rest on]] one important [[assumption]]: that water flows [[evenly]] through every part of the bed.",
       "ja": "2020年、国際的な研究チームが、エスプレッソについての研究を学術誌『Matter』に発表した。チームはまず、ぎっしり詰まった粉の層を水がどう流れ、溶ける成分をどう運び出すかを表す数学モデルを作った。モデルははっきりした予測を出した。細かく挽くほど、抽出率は高くなる。そう考える理由は十分にあった。細かく挽けば微粒子が増えて表面積が増える。大きな粒も小さくなるので、溶けた成分が外へ出るまでの距離が短くなる。そして水の流れが遅くなり、粉に触れている時間が長くなる。だがこのモデルは、一つの重要な仮定の上に立っていた。水が粉の層のどこでも均一に流れる、という仮定である。",
       "grammar": [
         {
@@ -44,7 +44,7 @@
       "audio": "../audio/coffee-grind/p2.mp3"
     },
     {
-      "en": "To test the prediction, the team pulled real espresso shots in a café in Brisbane, Australia. They kept the recipe fixed, with 20 grams of dry coffee in and 40 grams of drink out, and changed only the grind setting. They used a pressure of 6 bar, lower than the usual 9 bar, because at 9 bar the finest grinds [[clogged|clog]]. At first, the results matched the model: finer coffee gave a higher yield. Past a certain point, however, the trend [[reversed|reverse]]. At the finest settings, the yield dropped, and it also became less [[consistent]] from one shot to the next. The highest yields came not from the finest grind but from a setting somewhere in the middle.",
+      "en": "To test the prediction, the team [[pulled|pull a shot]] real espresso shots in a café in Brisbane, Australia. They kept the recipe fixed, with 20 grams of dry coffee in and 40 grams of drink out, and changed only the [[grind setting]]. They used a pressure of 6 [[bar]], lower than the usual 9 bar, because at 9 bar the finest grinds [[clogged|clog]]. At first, the results matched the model: finer coffee gave a higher yield. Past a certain point, however, the trend [[reversed|reverse]]. At the finest settings, the yield dropped, and it also became less [[consistent]] from one shot to the next. The highest yields came not from the finest grind but from a setting somewhere in the middle.",
       "ja": "予測を確かめるため、チームはオーストラリアのブリスベンのカフェで、本物のエスプレッソを淹れた。レシピは「乾いた粉20グラムを入れて、飲み物40グラムを出す」に固定し、変えたのは挽き目だけ。圧力は普通の9バールより低い6バールにした。9バールでは、いちばん細かい粉が詰まってしまったからだ。はじめのうち、結果はモデルどおりだった。細かい粉ほど抽出率が高い。ところがある点を越えると、その傾向は逆転した。いちばん細かい設定では抽出率が下がり、しかも一杯ごとのばらつきも大きくなった。最も高い抽出率が出たのは、いちばん細かい挽き目ではなく、その中ほどのどこかの設定だった。",
       "grammar": [
         {
@@ -59,7 +59,7 @@
       "audio": "../audio/coffee-grind/p3.mp3"
     },
     {
-      "en": "The researchers' explanation is that very fine particles get in the way of the water. When there are too many of them, they can form clumps and make some parts of the coffee bed denser than others. Water, like any liquid, follows the easiest path. It rushes through some regions and largely [[bypasses|bypass]] others, which stay almost untouched. The result is a single cup that is partly [[over-extracted|over-extract]] and partly under-extracted, a combination that can taste bitter and sour at the same time. [[In effect|in effect]], much of the extra surface area created by fine grinding becomes [[inaccessible]] to the water.",
+      "en": "The researchers' explanation is that very fine particles [[get in the way of]] the water. When there are too many of them, they can form [[clumps|clump]] and make some parts of the coffee bed denser than others. Water, like any liquid, follows the easiest path. It rushes through some regions and largely [[bypasses|bypass]] others, which stay almost untouched. The result is a single cup that is partly [[over-extracted|over-extract]] and partly under-extracted, a combination that can taste bitter and sour at the same time. [[In effect|in effect]], much of the extra surface area created by fine grinding becomes [[inaccessible]] to the water.",
       "ja": "研究チームの説明はこうだ。とても細かい粒が、水の邪魔をする。細かい粒が多すぎると、固まりを作ったり、粉の層の一部をほかより密にしたりする。水は、ほかの液体と同じく、いちばん通りやすい道を通る。ある場所は勢いよく流れ抜け、別の場所はほとんど素通りして、そこはほぼ手つかずのまま残る。その結果、一杯のカップの中で、出すぎた部分と出足りない部分が混ざる。苦くて酸っぱい、という組み合わせになりうる。結局のところ、細かく挽いて増やした表面積の多くに、水が届かなくなるのである。",
       "grammar": [
         {
@@ -74,7 +74,7 @@
       "audio": "../audio/coffee-grind/p4.mp3"
     },
     {
-      "en": "This finding led to a [[counterintuitive]] recommendation: use less coffee and grind it coarser. In the experiments, a shot made with 15 grams of more coarsely ground coffee reached the same extraction yield as the standard 20-gram shot. Such shots run very fast, often in under 15 seconds, and the drink is weaker and tastes different. But the results are highly [[reproducible]], and a café can use up to 25 percent less coffee. The team tried the method at a café in Eugene, Oregon, and calculated that it saved about 13 cents per drink. Scaling up, they [[estimated|estimate]] that the US coffee industry as a whole could save around 1.1 billion dollars a year, though that money would otherwise have gone to roasters and coffee producers.",
+      "en": "This finding led to a [[counterintuitive]] recommendation: use less coffee and grind it [[coarser|coarse]]. In the experiments, a shot made with 15 grams of more coarsely ground coffee reached the same extraction yield as the standard 20-gram shot. Such shots run very fast, often in under 15 seconds, and the drink is weaker and tastes different. But the results are highly [[reproducible]], and a café can use up to 25 percent less coffee. The team tried the method at a café in Eugene, Oregon, and calculated that it saved about 13 cents per drink. [[Scaling up|scale up]], they [[estimated|estimate]] that the US coffee industry as a whole could save around 1.1 billion dollars a year, though that money would otherwise have gone to [[roasters|roaster]] and coffee producers.",
       "ja": "この発見から、直感に反する勧めが生まれた。粉を減らして、粗く挽け。実験では、粗めに挽いた粉15グラムで淹れた一杯が、標準の20グラムの一杯と同じ抽出率に達した。こうした一杯はとても速く落ち、15秒かからないことも多い。飲み物は薄くなり、味も変わる。だが結果の再現性は高く、カフェは使う粉を最大25％減らせる。チームはこの方法をオレゴン州ユージーンのカフェで試し、一杯あたり約13セントの節約になると計算した。規模を広げて、アメリカのコーヒー業界全体では年に約11億ドルを節約できると見積もった。もっとも、そのお金は本来、焙煎業者やコーヒーの生産者に入るはずのものだが。",
       "grammar": [
         {
@@ -89,7 +89,7 @@
       "audio": "../audio/coffee-grind/p5.mp3"
     },
     {
-      "en": "It is important to be clear about what the study did not show. Extraction yield measures how much coffee ends up in the cup, not how good it tastes. Two shots with the same yield can contain different [[compounds|compound]] and taste quite different; the researchers noticed such differences in flavor but did not measure them. As they put it, \"The barista needs to taste the coffee.\" The experiments also used a single kind of coffee, and they concern espresso, not drip coffee. What the study does offer is a broader lesson: when liquid moves through a pile of particles, how it flows can matter as much as how much surface the particles have.",
+      "en": "It is important to be clear about what the study did not show. Extraction yield measures how much coffee [[ends up|end up]] in the cup, not how good it tastes. Two shots with the same yield can contain different [[compounds|compound]] and taste quite different; the researchers noticed such differences in flavor but did not measure them. [[As they put it|as someone puts it]], \"The barista needs to taste the coffee.\" The experiments also used a single kind of coffee, and they concern espresso, not drip coffee. What the study does offer is a broader lesson: when liquid moves through a pile of particles, how it flows can matter as much as how much surface the particles have.",
       "ja": "この研究が何を示さなかったかは、はっきりさせておく必要がある。抽出率が測るのは、どれだけのコーヒーがカップに入ったかであって、どれだけおいしいかではない。抽出率が同じ二杯でも、含まれる成分が違い、味がかなり違うことがある。研究チームはそうした味の違いに気づいたが、それを測定してはいない。チームの言葉を借りれば、「バリスタはコーヒーを味見する必要がある」。また実験に使ったコーヒーは一種類だけで、対象はエスプレッソであり、ドリップコーヒーではない。それでもこの研究が与えてくれるのは、もっと広い教訓だ。液体が粒の山を通り抜けるとき、どう流れるかは、粒がどれだけ表面を持っているかと同じくらい大事になりうる。",
       "grammar": [
         {
@@ -105,26 +105,23 @@
     }
   ],
   "vocab": {
+    "expose": {
+      "ja": "（光・空気・水などに）さらす、触れさせる",
+      "note": "expose A to B で「A を B にさらす」"
+    },
     "extraction yield": {
       "ja": "抽出率",
-      "note": "使った乾いた粉の質量に対する、飲み物に溶け出した質量の割合"
-    },
-    "dissolve": {
-      "ja": "溶ける、溶かす"
-    },
-    "range": {
-      "ja": "範囲、幅"
-    },
-    "tend to": {
-      "ja": "〜しがちである、〜する傾向がある"
+      "note": "使った乾いた粉の質量に対する、飲み物に溶け出した質量の割合",
+      "type": "note"
     },
     "soluble": {
       "ja": "溶ける、可溶性の",
       "note": "反対は insoluble（溶けない）"
     },
-    "prediction": {
-      "ja": "予測",
-      "note": "動詞は predict"
+    "bed": {
+      "ja": "（粉や粒の）層",
+      "note": "ここではフィルターの中にぎっしり詰めた粉の層のこと。ふだんの「ベッド」ではない",
+      "type": "note"
     },
     "rest on": {
       "ja": "〜に基づく、〜を前提にしている"
@@ -136,6 +133,21 @@
     "evenly": {
       "ja": "均一に、むらなく"
     },
+    "pull a shot": {
+      "ja": "エスプレッソを1杯淹れる",
+      "note": "バリスタの言い方。昔のレバー式マシンでレバーを引いて淹れたことから",
+      "type": "note"
+    },
+    "grind setting": {
+      "ja": "挽き目の設定",
+      "note": "グラインダー（豆を挽く機械）の目盛り。細かい〜粗い",
+      "type": "note"
+    },
+    "bar": {
+      "ja": "バール（圧力の単位）",
+      "note": "1バールはほぼ1気圧。エスプレッソは普通9バールで淹れる",
+      "type": "note"
+    },
     "clog": {
       "ja": "詰まる、詰まらせる"
     },
@@ -145,12 +157,20 @@
     "consistent": {
       "ja": "一貫した、ばらつきのない"
     },
+    "get in the way of": {
+      "ja": "〜の邪魔をする"
+    },
+    "clump": {
+      "ja": "塊、固まり",
+      "note": "動詞で「固まる」の意味もある"
+    },
     "bypass": {
       "ja": "〜を迂回する、素通りする"
     },
     "over-extract": {
       "ja": "抽出しすぎる",
-      "note": "反対は under-extract（抽出が足りない）"
+      "note": "反対は under-extract（抽出が足りない）。コーヒーの言い方",
+      "type": "note"
     },
     "in effect": {
       "ja": "事実上、結局のところ"
@@ -162,14 +182,33 @@
     "counterintuitive": {
       "ja": "直感に反する"
     },
+    "coarse": {
+      "ja": "粗い",
+      "note": "反対は fine（細かい）。副詞は coarsely"
+    },
     "reproducible": {
       "ja": "再現できる、毎回同じ結果が出る"
+    },
+    "scale up": {
+      "ja": "規模を大きくする、規模を広げて考える"
     },
     "estimate": {
       "ja": "見積もる、推定する"
     },
+    "roaster": {
+      "ja": "焙煎業者",
+      "note": "コーヒー豆を焙煎して卸す店や会社。焙煎機そのものも roaster と言う",
+      "type": "note"
+    },
+    "end up": {
+      "ja": "最後には〜になる、行き着く"
+    },
     "compound": {
       "ja": "化合物、成分"
+    },
+    "as someone puts it": {
+      "ja": "（〜の）言葉を借りれば",
+      "note": "As they put it, … ＝「彼らの言い方では…」"
     }
   },
   "after": [

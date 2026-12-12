@@ -62,7 +62,7 @@
     var listenBtn = null;
     if (hasAudio) { listenBtn = el('button', { type: 'button', 'aria-pressed': 'false', text: '英文をぼかす（聞き取り）' }); tools.append(listenBtn); }
     main.append(el('h2', { text: '本文' }), tools);
-    main.append(el('p', { class: 'note', text: '下線の語句は、クリックで意味が出ます（スマホはタップ）。「ホバーで訳」を ON にすると、マウスを乗せるだけで出ます。和訳と構文の解説は、必要なときだけ開いてください。' }));
+    main.append(el('p', { class: 'note', text: '下線の語句は、クリックで意味が出ます（スマホはタップ）。色の付いた線は覚えたい重要表現（下の単語帳にも載せた）、灰色の点線はこの分野ならではの言い方の注です。「ホバーで訳」を ON にすると、マウスを乗せるだけで出ます。和訳と構文の解説は、必要なときだけ開いてください。' }));
 
     /* 音声 */
     var player = hasAudio ? makePlayer(L, base) : null;
@@ -123,9 +123,10 @@
       var v = vocab[key] || vocab[key.toLowerCase()];
       if (!v) { console.warn('単語帳にない語句：', key); return el('span', { class: 'plain', text: surface }); }
       if (typeof v === 'string') v = { ja: v };
-      var tip = el('span', { class: 'tip', role: 'tooltip' }, [el('b', { text: v.ja })]);
+      var isNote = v.type === 'note';   // 分野・業界独特の語の注（単語帳には入れない）
+      var tip = el('span', { class: 'tip', role: 'tooltip' }, [isNote ? el('span', { class: 'tag', text: '分野の言い方' }) : null, el('b', { text: v.ja })]);
       if (v.note) tip.append(el('small', { text: v.note }));
-      var b = el('button', { type: 'button', class: 'word', 'aria-expanded': 'false' }, [el('span', { class: 'w-text', text: surface }), tip]);
+      var b = el('button', { type: 'button', class: isNote ? 'word field' : 'word', 'aria-expanded': 'false' }, [el('span', { class: 'w-text', text: surface }), tip]);
       b.addEventListener('click', function (e) {
         e.stopPropagation();
         var on = !b.classList.contains('open');
@@ -147,7 +148,8 @@
     }
 
     /* 単語帳 */
-    var keys = Object.keys(vocab);
+    // 単語帳に並べるのは重要表現だけ。分野の注（type: "note"）は本文の吹き出しにだけ出す
+    var keys = Object.keys(vocab).filter(function (k) { return !(vocab[k] && vocab[k].type === 'note'); });
     if (keys.length) {
       var allBtn = el('button', { type: 'button', 'aria-pressed': 'false', text: '訳をすべて表示' });
       var tbody = el('tbody');
