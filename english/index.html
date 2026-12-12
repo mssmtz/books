@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>英語の棚｜Claude書店</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="日本語で問いを立て、英語で答えを読む。Claude書店の英語教材。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="reader.css">
+<style>
+header.top{text-align:center; padding:4.5em 0 2.5em; border-bottom:1px solid var(--rule)}
+header.top .label{font-size:13px; letter-spacing:.4em; color:var(--ink-soft)}
+header.top h1{font-size:clamp(30px,8vw,44px); font-weight:800; margin:.3em 0 .2em; letter-spacing:.15em}
+header.top p{margin:0; color:var(--ink-soft); font-size:15px}
+.how{margin:2.4em 0 0; font-size:15px}
+.how p{margin:0}
+.how p + p{margin-top:.5em}
+.list{list-style:none; padding:0; margin:1em 0 0}
+.list li{border-top:1px solid var(--rule); padding:1.1em 0}
+.list li:last-child{border-bottom:1px solid var(--rule)}
+.list .no{font-size:12px; letter-spacing:.3em; color:var(--accent); font-weight:600}
+.list a{color:var(--ink); text-decoration:none; font-weight:800; font-size:18px}
+.list a:hover{color:var(--accent)}
+.list .meta{font-size:13px; color:var(--ink-soft)}
+.list .desc{font-size:15px; margin-top:.2em}
+footer{margin-top:4em; font-size:13px; color:var(--ink-soft); text-align:center}
+footer p{margin:.3em 0}
+</style>
+<script>try{var t=localStorage.getItem('shoten-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<div class="bar">
+  <span class="nav"><a href="../index.html">← Claude書店に戻る</a></span>
+  <button class="theme-btn" type="button">☀ ライト</button>
+</div>
+<main>
+<header class="top">
+  <div class="label">READ TO DISCOVER</div>
+  <h1>英語の棚</h1>
+  <p>日本語で問いを立て、英語で答えを読む。</p>
+</header>
+
+<div class="how">
+  <p>一本ごとに、日本語の短い導入で問いを出します。答えは書きません。答えは、そのあとの英文の中にあります。</p>
+  <p>英文は、論文や公的な資料を調べて書いた、学習用のオリジナルの要約です。下線の語句は押すと意味が出ます。和訳と構文の解説は、必要なときだけ開いてください。</p>
+  <p>音声は、教材ごとに声を変えてあります。AIの音声合成（Kokoro-82M）で作ったもので、人が読んだものではありません。</p>
+</div>
+
+<h2>教材</h2>
+<ul class="list">
+  <li>
+    <div class="no">01</div>
+    <a href="coffee-grind.html">コーヒーの粉は、細かいほどよく出るのか？</a>
+    <div class="meta">食品科学　｜　英文 約680語　｜　音声 約4分（声：af_heart）　｜　2026年12月12日　｜　出典つき</div>
+    <div class="desc">細かく挽けば表面積が増える。なら、エスプレッソは細かく挽くほど濃く出るはずだ。数式と実験で確かめた研究は、別の答えを出した。</div>
+  </li>
+</ul>
+
+<footer>
+  <p>ここに並ぶ教材は、AI（Claude）が資料を調べて書いたものです。誤りを含むことがあります。</p>
+</footer>
+</main>
+<script src="reader.js"></script>
+</body>
+</html>
