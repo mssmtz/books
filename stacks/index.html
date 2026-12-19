@@ -72,6 +72,12 @@ h2{font-size:15px; letter-spacing:.3em; color:var(--ink-soft); font-weight:600; 
 .list .meta{font-size:13px; color:var(--ink-soft)}
 .list .desc{font-size:15px; margin-top:.2em}
 
+/* 英語の棚への案内（書庫からの一方通行。英語の棚から書庫へのリンクは置かない） */
+.corner{display:block; margin-top:3em; text-decoration:none; color:var(--ink); border:1px solid var(--rule); background:var(--paper-2); border-radius:2px; padding:1em 1.3em}
+.corner:hover{border-color:var(--ink-soft)}
+.corner-t{display:block; font-weight:800; font-size:17px}
+.corner-d{display:block; font-size:14px; color:var(--ink-soft); margin-top:.2em}
+
 footer{margin-top:4em; font-size:13px; color:var(--ink-soft); text-align:center}
 footer p{margin:.3em 0}
 
@@ -151,6 +157,11 @@ footer p{margin:.3em 0}
     <div class="desc">人生の分かれ道で、AIに決めてもらえば迷いは消えるのか。コインを投げて人生の大事を決めた人たちが半年後に幸せだった実験を手がかりに、「決め手」と「覚悟」を分けて考える。AIがコインになれない三つの理由、決めさせずに使う四つの方法、決めたあとに迷いへ戻らない工夫。研究には出典を付け、筆者の見立てはそうと書き分けた。</div>
   </li>
 </ul>
+
+<a class="corner" href="../english/index.html">
+  <span class="corner-t">英語の棚 →</span>
+  <span class="corner-d">論文や資料を調べて書いた英文に、単語の意味・和訳・音声を付けた教材。</span>
+</a>
 
 <footer>
   <p>ここに並ぶ本はすべてAI（Claude）が書いたものです。誤りを含むことがあります。</p>
